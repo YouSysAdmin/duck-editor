@@ -663,7 +663,6 @@ func (x *explorer) confirmDelete(cx *Context) {
 	}
 
 	e := cx.Editor
-	e.closePicker()
 	what := strings.TrimSuffix(targets[0].Label, "/")
 	if len(targets) > 1 {
 		what = fmt.Sprintf("%d entries", len(targets))
@@ -674,7 +673,6 @@ func (x *explorer) confirmDelete(cx *Context) {
 		e := cx.Editor
 		if ch, ok := key.Char(); !ok || ch != 'y' && ch != 'Y' {
 			e.SetStatus("not deleted")
-			x.reload(e)
 
 			return
 		}

@@ -463,15 +463,8 @@ func (e *Editor) HandleKey(key keymap.Key) {
 	switch {
 	case len(e.JumpLabels) > 0:
 		e.handleJumpKey(key)
-	case e.Menu != nil && e.Menu.handleKey(cx, key):
-		// handled by the menu
-	case e.Picker != nil:
-		e.Picker.handleKey(cx, key, e.pickerPageSize())
-	case e.Prompt != nil:
-		e.Prompt.handleKey(cx, key)
-	case e.Completion != nil && e.Mode == Insert && !e.tabSupersedesMenu(key) && e.Completion.handleKey(cx, key):
-		// handled by the completion menu
 	case e.onNextKey != nil:
+		// A question asked over a picker or menu takes the answer first.
 		fn := e.onNextKey
 		e.onNextKey = nil
 		if e.infoTransient {
@@ -482,6 +475,14 @@ func (e *Editor) HandleKey(key keymap.Key) {
 		cx.count = e.count
 		fn(cx, key)
 		e.count = 0
+	case e.Menu != nil && e.Menu.handleKey(cx, key):
+		// handled by the menu
+	case e.Picker != nil:
+		e.Picker.handleKey(cx, key, e.pickerPageSize())
+	case e.Prompt != nil:
+		e.Prompt.handleKey(cx, key)
+	case e.Completion != nil && e.Mode == Insert && !e.tabSupersedesMenu(key) && e.Completion.handleKey(cx, key):
+		// handled by the completion menu
 	case e.Mode == Insert:
 		e.Info = nil
 		e.insertMode(cx, key)

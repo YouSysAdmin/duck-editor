@@ -232,7 +232,12 @@ func TestExplorerFileOperations(t *testing.T) {
 	e.feedJobs(t, "<esc>")
 	fileExplorer(&Context{Editor: e}, dir)
 	runJobs(e)
-	e.feedJobs(t, "sub<C-x>n")
+	e.feedJobs(t, "sub<C-x>")
+	if e.Picker == nil {
+		t.Fatal("explorer closed while asking")
+	}
+
+	e.feedJobs(t, "n")
 	if _, err := os.Stat(filepath.Join(dir, "sub")); err != nil {
 		t.Fatal(err)
 	}
