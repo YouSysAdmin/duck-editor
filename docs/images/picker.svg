@@ -9,11 +9,15 @@
 <text x="142.0" y="49.5" fill="#f9e2af" font-style="italic" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
 <text x="32.8" y="67.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  2</text>
 <text x="32.8" y="85.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  3</text>
-<text x="66.4" y="85.5" fill="#7f849c" textLength="907.2" lengthAdjust="spacingAndGlyphs">┌─ Files ────────────────────────────────────────────┐┌─ internal/host/agent.go ───────────────────────────┐</text>
+<text x="66.4" y="85.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">┌─</text>
+<text x="83.2" y="85.5" fill="#b4befe" font-weight="bold" textLength="58.8" lengthAdjust="spacingAndGlyphs"> Files </text>
+<text x="142.0" y="85.5" fill="#7f849c" textLength="394.8" lengthAdjust="spacingAndGlyphs">────────────────────────────────────────────┐┌─</text>
+<text x="536.8" y="85.5" fill="#b4befe" font-weight="bold" textLength="201.6" lengthAdjust="spacingAndGlyphs"> internal/host/agent.go </text>
+<text x="738.4" y="85.5" fill="#7f849c" textLength="235.2" lengthAdjust="spacingAndGlyphs">───────────────────────────┐</text>
 <text x="32.8" y="103.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  4</text>
 <text x="66.4" y="103.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="74.8" y="103.5" fill="#cdd6f4" textLength="378.0" lengthAdjust="spacingAndGlyphs"> host                                        </text>
-<text x="452.8" y="103.5" fill="#7f849c" textLength="50.4" lengthAdjust="spacingAndGlyphs">19/947</text>
+<text x="74.8" y="103.5" fill="#cdd6f4" textLength="369.6" lengthAdjust="spacingAndGlyphs"> host                                       </text>
+<text x="444.4" y="103.5" fill="#7f849c" textLength="58.8" lengthAdjust="spacingAndGlyphs">24/1010</text>
 <text x="511.6" y="103.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="103.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  1</text>
 <text x="595.6" y="103.5" fill="#cba6f7" textLength="58.8" lengthAdjust="spacingAndGlyphs">package</text>
@@ -58,7 +62,7 @@
 <text x="66.4" y="193.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="74.8" y="193.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
 <text x="175.6" y="193.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
-<text x="209.2" y="193.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/host.go                            </text>
+<text x="209.2" y="193.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/home.go                            </text>
 <text x="511.6" y="193.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="193.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  6</text>
 <text x="629.2" y="193.5" fill="#a6e3a1" textLength="67.2" lengthAdjust="spacingAndGlyphs">&quot;errors&quot;</text>
@@ -67,7 +71,7 @@
 <text x="66.4" y="211.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="74.8" y="211.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
 <text x="175.6" y="211.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
-<text x="209.2" y="211.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/local.go                           </text>
+<text x="209.2" y="211.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/host.go                            </text>
 <text x="511.6" y="211.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="211.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  7</text>
 <text x="629.2" y="211.5" fill="#a6e3a1" textLength="42.0" lengthAdjust="spacingAndGlyphs">&quot;fmt&quot;</text>
@@ -76,7 +80,7 @@
 <text x="66.4" y="229.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="74.8" y="229.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
 <text x="175.6" y="229.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
-<text x="209.2" y="229.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/pipe.go                            </text>
+<text x="209.2" y="229.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/local.go                           </text>
 <text x="511.6" y="229.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="229.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  8</text>
 <text x="629.2" y="229.5" fill="#a6e3a1" textLength="33.6" lengthAdjust="spacingAndGlyphs">&quot;io&quot;</text>
@@ -85,7 +89,7 @@
 <text x="66.4" y="247.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="74.8" y="247.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
 <text x="175.6" y="247.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
-<text x="209.2" y="247.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/remote.go                          </text>
+<text x="209.2" y="247.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/pipe.go                            </text>
 <text x="511.6" y="247.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="247.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  9</text>
 <text x="629.2" y="247.5" fill="#a6e3a1" textLength="42.0" lengthAdjust="spacingAndGlyphs">&quot;net&quot;</text>
@@ -94,7 +98,7 @@
 <text x="66.4" y="265.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="74.8" y="265.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
 <text x="175.6" y="265.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
-<text x="209.2" y="265.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/agentbin.go                        </text>
+<text x="209.2" y="265.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/remote.go                          </text>
 <text x="511.6" y="265.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="265.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 10</text>
 <text x="629.2" y="265.5" fill="#a6e3a1" textLength="33.6" lengthAdjust="spacingAndGlyphs">&quot;os&quot;</text>
@@ -103,7 +107,7 @@
 <text x="66.4" y="283.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="74.8" y="283.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
 <text x="175.6" y="283.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
-<text x="209.2" y="283.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/agentbin_test.go                   </text>
+<text x="209.2" y="283.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/agentbin.go                        </text>
 <text x="511.6" y="283.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="283.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 11</text>
 <text x="629.2" y="283.5" fill="#a6e3a1" textLength="50.4" lengthAdjust="spacingAndGlyphs">&quot;sync&quot;</text>
@@ -112,7 +116,7 @@
 <text x="66.4" y="301.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="74.8" y="301.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
 <text x="175.6" y="301.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
-<text x="209.2" y="301.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/env_test.go                        </text>
+<text x="209.2" y="301.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/agentbin_test.go                   </text>
 <text x="511.6" y="301.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="301.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 12</text>
 <text x="629.2" y="301.5" fill="#a6e3a1" textLength="50.4" lengthAdjust="spacingAndGlyphs">&quot;time&quot;</text>
@@ -121,7 +125,7 @@
 <text x="66.4" y="319.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="74.8" y="319.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
 <text x="175.6" y="319.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
-<text x="209.2" y="319.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/local_test.go                      </text>
+<text x="209.2" y="319.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/env_test.go                        </text>
 <text x="511.6" y="319.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="319.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 13</text>
 <text x="965.2" y="319.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
@@ -129,7 +133,7 @@
 <text x="66.4" y="337.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="74.8" y="337.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
 <text x="175.6" y="337.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
-<text x="209.2" y="337.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/protocol.go                        </text>
+<text x="209.2" y="337.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/group_other.go                     </text>
 <text x="511.6" y="337.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="337.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 14</text>
 <text x="629.2" y="337.5" fill="#a6e3a1" textLength="327.6" lengthAdjust="spacingAndGlyphs">&quot;github.com/YouSysAdmin/duck-editor/int</text>
@@ -138,7 +142,7 @@
 <text x="66.4" y="355.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="74.8" y="355.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
 <text x="175.6" y="355.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
-<text x="209.2" y="355.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/remote_test.go                     </text>
+<text x="209.2" y="355.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/group_unix.go                      </text>
 <text x="511.6" y="355.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="355.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 15</text>
 <text x="595.6" y="355.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">)</text>
@@ -147,7 +151,7 @@
 <text x="66.4" y="373.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="74.8" y="373.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
 <text x="175.6" y="373.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
-<text x="209.2" y="373.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/shared_other.go                    </text>
+<text x="209.2" y="373.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/home_test.go                       </text>
 <text x="511.6" y="373.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="373.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 16</text>
 <text x="965.2" y="373.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
@@ -155,7 +159,7 @@
 <text x="66.4" y="391.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="74.8" y="391.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
 <text x="175.6" y="391.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
-<text x="209.2" y="391.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/shared_unix.go                     </text>
+<text x="209.2" y="391.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/local_test.go                      </text>
 <text x="511.6" y="391.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="391.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 17</text>
 <text x="595.6" y="391.5" fill="#9399b2" font-style="italic" textLength="361.2" lengthAdjust="spacingAndGlyphs">// streamBatch is how many paths or matches</text>
@@ -164,7 +168,7 @@
 <text x="66.4" y="409.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="74.8" y="409.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
 <text x="175.6" y="409.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
-<text x="209.2" y="409.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/transport.go                       </text>
+<text x="209.2" y="409.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/protocol.go                        </text>
 <text x="511.6" y="409.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="409.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 18</text>
 <text x="595.6" y="409.5" fill="#cba6f7" textLength="42.0" lengthAdjust="spacingAndGlyphs">const</text>
@@ -176,36 +180,42 @@
 <text x="66.4" y="427.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="74.8" y="427.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
 <text x="175.6" y="427.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
-<text x="209.2" y="427.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/transport_test.go                  </text>
+<text x="209.2" y="427.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/remote_test.go                     </text>
 <text x="511.6" y="427.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="427.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 19</text>
 <text x="965.2" y="427.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="32.8" y="445.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 23</text>
 <text x="66.4" y="445.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="74.8" y="445.5" fill="#cdd6f4" textLength="159.6" lengthAdjust="spacingAndGlyphs">   runtime/queries/</text>
-<text x="234.4" y="445.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
-<text x="268.0" y="445.5" fill="#cdd6f4" textLength="243.6" lengthAdjust="spacingAndGlyphs">s/highlights.scm             </text>
+<text x="74.8" y="445.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
+<text x="175.6" y="445.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
+<text x="209.2" y="445.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/shared_other.go                    </text>
 <text x="511.6" y="445.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="445.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 20</text>
 <text x="595.6" y="445.5" fill="#9399b2" font-style="italic" textLength="361.2" lengthAdjust="spacingAndGlyphs">// Serve answers the requests read from r w</text>
 <text x="965.2" y="445.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="32.8" y="463.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 24</text>
 <text x="66.4" y="463.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="74.8" y="463.5" fill="#cdd6f4" textLength="193.2" lengthAdjust="spacingAndGlyphs">   internal/editor/diff</text>
-<text x="268.0" y="463.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
-<text x="301.6" y="463.5" fill="#cdd6f4" textLength="210.0" lengthAdjust="spacingAndGlyphs">.go                      </text>
+<text x="74.8" y="463.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
+<text x="175.6" y="463.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
+<text x="209.2" y="463.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/shared_unix.go                     </text>
 <text x="511.6" y="463.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="463.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 21</text>
 <text x="595.6" y="463.5" fill="#9399b2" font-style="italic" textLength="361.2" lengthAdjust="spacingAndGlyphs">// running every operation on this machine.</text>
 <text x="965.2" y="463.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="32.8" y="481.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 25</text>
 <text x="66.4" y="481.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="481.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
+<text x="175.6" y="481.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
+<text x="209.2" y="481.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/transport.go                       </text>
 <text x="511.6" y="481.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="481.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 22</text>
 <text x="595.6" y="481.5" fill="#9399b2" font-style="italic" textLength="285.6" lengthAdjust="spacingAndGlyphs">// kills the processes it started.</text>
 <text x="965.2" y="481.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="32.8" y="499.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 26</text>
 <text x="66.4" y="499.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="499.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
+<text x="175.6" y="499.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
+<text x="209.2" y="499.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/transport_test.go                  </text>
 <text x="511.6" y="499.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="499.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 23</text>
 <text x="595.6" y="499.5" fill="#cba6f7" textLength="33.6" lengthAdjust="spacingAndGlyphs">func</text>
@@ -225,6 +235,9 @@
 <text x="965.2" y="499.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="32.8" y="517.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 27</text>
 <text x="66.4" y="517.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="517.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">   internal/</text>
+<text x="175.6" y="517.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
+<text x="209.2" y="517.5" fill="#cdd6f4" textLength="302.4" lengthAdjust="spacingAndGlyphs">/upload_test.go                     </text>
 <text x="511.6" y="517.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="517.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 24</text>
 <text x="629.2" y="517.5" fill="#cba6f7" font-style="italic" textLength="16.8" lengthAdjust="spacingAndGlyphs">if</text>
@@ -245,6 +258,9 @@
 <text x="965.2" y="517.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="32.8" y="535.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 28</text>
 <text x="66.4" y="535.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="535.5" fill="#cdd6f4" textLength="159.6" lengthAdjust="spacingAndGlyphs">   runtime/queries/</text>
+<text x="234.4" y="535.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
+<text x="268.0" y="535.5" fill="#cdd6f4" textLength="243.6" lengthAdjust="spacingAndGlyphs">s/highlights.scm             </text>
 <text x="511.6" y="535.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="535.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 25</text>
 <text x="662.8" y="535.5" fill="#cba6f7" textLength="50.4" lengthAdjust="spacingAndGlyphs">return</text>
@@ -252,6 +268,9 @@
 <text x="965.2" y="535.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="32.8" y="553.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 29</text>
 <text x="66.4" y="553.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="553.5" fill="#cdd6f4" textLength="193.2" lengthAdjust="spacingAndGlyphs">   internal/editor/diff</text>
+<text x="268.0" y="553.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
+<text x="301.6" y="553.5" fill="#cdd6f4" textLength="210.0" lengthAdjust="spacingAndGlyphs">.go                      </text>
 <text x="511.6" y="553.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
 <text x="553.6" y="553.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 26</text>
 <text x="629.2" y="553.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
