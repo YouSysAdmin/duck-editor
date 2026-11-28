@@ -100,6 +100,7 @@ The editor itself uses these:
 | `ui.statusline.normal` `ui.statusline.insert` `ui.statusline.select`                   | mode in the statusline, with `color-modes`                                         |
 | `ui.bufferline` `ui.bufferline.active` `ui.bufferline.background`                      | buffer tabs                                                                        |
 | `ui.popup` `ui.popup.info` `ui.window` `ui.picker` `ui.picker.border`                  | popups, split borders, picker body and border                                      |
+| `ui.picker.title`                                                                      | the title in the frame of pickers and key help                                     |
 | `ui.menu` `ui.menu.selected`                                                           | completion and other menus                                                         |
 | `ui.highlight` `ui.highlight.search`                                                   | picker preview line, search matches                                                |
 | `ui.virtual`                                                                           | base of the virtual text below                                                     |

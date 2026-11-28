@@ -75,6 +75,10 @@ type Theme struct {
 	// text color.
 	PickerBorder theme.Style
 
+	// PickerTitle is the title in the top border of pickers,
+	// ui.picker.title or the plain text.
+	PickerTitle theme.Style
+
 	// Picker is the body of a picker, ui.picker or the editor background.
 	Picker theme.Style
 
@@ -164,6 +168,7 @@ func FromTheme(t *theme.Theme) Theme {
 		StatusSeparator:  t.Get("ui.statusline.separator"),
 		Wrap:             t.Get("ui.virtual.wrap"),
 		PickerBorder:     t.Get("ui.picker.border"),
+		PickerTitle:      t.Get("ui.picker.title"),
 		Picker:           t.Get("ui.picker"),
 		Separator:        t.Get("ui.background.separator"),
 		TextDirectory:    t.Get("ui.text.directory"),
@@ -307,6 +312,10 @@ func FromTheme(t *theme.Theme) Theme {
 
 	if th.TextDirectory.IsZero() {
 		th.TextDirectory = th.Text
+	}
+
+	if th.PickerTitle.IsZero() {
+		th.PickerTitle = th.Text
 	}
 
 	if th.Blame.IsZero() {

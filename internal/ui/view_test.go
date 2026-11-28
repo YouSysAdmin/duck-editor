@@ -286,6 +286,23 @@ func TestPickerBorderVisible(t *testing.T) {
 	}
 }
 
+// TestPickerTitleStyled draws the picker title in ui.picker.title, apart
+// from the border.
+func TestPickerTitleStyled(t *testing.T) {
+	t.Parallel()
+
+	th := DefaultTheme()
+	if th.PickerTitle.Fg == nil || th.PickerTitle.Fg == th.PickerBorder.Fg {
+		t.Fatalf("picker title %+v looks like the border %+v", th.PickerTitle, th.PickerBorder)
+	}
+
+	top, _, _ := strings.Cut(RenderPicker(PickerView{Title: "Explorer src", Width: 40, Height: 10}, &th), "\n")
+	want := th.Render(th.Picker.Patch(th.PickerTitle), " Explorer src ")
+	if !strings.Contains(top, want) {
+		t.Fatalf("top border %q lacks the styled title %q", top, want)
+	}
+}
+
 // TestLongLineRendersVisiblePart lays out only what fits on screen and
 // draws the same as a line cut at the screen edge.
 func TestLongLineRendersVisiblePart(t *testing.T) {

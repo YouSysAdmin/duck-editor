@@ -57,7 +57,7 @@ func RenderKeyHelp(v KeyHelpView, th *Theme) string {
 	keyWidth := min(v.KeyWidth, inner/3)
 	counter := strconv.Itoa(v.Matched) + "/" + strconv.Itoa(v.Total)
 	lines := make([]string, 0, v.Height)
-	lines = append(lines, boxTop(v.Title, v.Width, th, border))
+	lines = append(lines, boxTop(v.Title, v.Width, th, border, bg.Patch(th.PickerTitle)))
 	lines = append(lines, boxRow(pickerPrompt(v.Query, counter, inner, th, base), th, border, base))
 	lines = append(lines, th.Render(border, "│")+th.Render(base.Patch(th.Separator), strings.Repeat("─", max(v.Width-2, 0)))+th.Render(border, "│"))
 	for i := range max(v.Height-4, 0) {

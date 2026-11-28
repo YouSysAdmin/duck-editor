@@ -140,7 +140,7 @@ func RenderPicker(v PickerView, th *Theme) string {
 	}
 
 	list := make([]string, 0, v.Height)
-	list = append(list, boxTop(v.Title, l.ListBox, th, border))
+	list = append(list, boxTop(v.Title, l.ListBox, th, border, bg.Patch(th.PickerTitle)))
 	list = append(list, boxRow(pickerPrompt(v.Query, counter, l.ListWidth, th, base), th, border, base))
 	list = append(list, th.Render(border, "│")+th.Render(base.Patch(th.Separator), strings.Repeat("─", max(l.ListBox-2, 0)))+th.Render(border, "│"))
 	for i := range l.ListHeight {
@@ -162,7 +162,7 @@ func RenderPicker(v PickerView, th *Theme) string {
 	// background.
 	docBase := th.Base()
 	preview := make([]string, 0, v.Height)
-	preview = append(preview, boxTop(truncateStart(v.PreviewTitle, l.PreviewBox-6), l.PreviewBox, th, border))
+	preview = append(preview, boxTop(truncateStart(v.PreviewTitle, l.PreviewBox-6), l.PreviewBox, th, border, bg.Patch(th.PickerTitle)))
 	for i := range l.PreviewHeight {
 		line := ""
 		if i < len(v.Preview) {
@@ -209,12 +209,12 @@ func pickerPrompt(query, counter string, width int, th *Theme, base theme.Style)
 }
 
 // boxTop is a top border of width cells with title set into it.
-func boxTop(title string, width int, th *Theme, border theme.Style) string {
+func boxTop(title string, width int, th *Theme, border, titleStyle theme.Style) string {
 	inner := max(width-2, 0)
 	if title != "" && inner > 2 {
 		title = ansi.Truncate(" "+title+" ", inner-1, "… ")
 
-		return th.Render(border, "┌─"+title+strings.Repeat("─", max(inner-1-lipgloss.Width(title), 0))+"┐")
+		return th.Render(border, "┌─") + th.Render(titleStyle, title) + th.Render(border, strings.Repeat("─", max(inner-1-lipgloss.Width(title), 0))+"┐")
 	}
 
 	return th.Render(border, "┌"+strings.Repeat("─", inner)+"┐")

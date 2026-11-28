@@ -197,12 +197,13 @@ ui:
   # Borders between splits.
   window: { fg: crust }
 
-  # Picker body and its frame, the frame also goes around menus and
-  # popups with popup-border.
+  # Picker body, its frame and the title in the frame, the frame also
+  # goes around menus and popups with popup-border.
   picker:
     fg: text
     bg: base
     border: { fg: overlay1 }
+    title: { fg: lavender, modifiers: [bold] }
 
   # Buffer tabs with editor.bufferline.
   bufferline:
