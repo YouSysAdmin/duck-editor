@@ -260,10 +260,16 @@ func listDir(h host.Host, dir string, opts walk.Options, asRoot bool) ([]PickerI
 
 // failed handles a directory that could not be listed: the explorer
 // goes back to the directory it showed, or closes when it showed none.
-// A permission error offers to list it as root.
+// A permission error offers to list it as root, the explorer stays open
+// while it asks.
 func (x *explorer) failed(e *Editor, dir string, err error) {
 	if errors.Is(err, fs.ErrPermission) && !x.asRoot {
-		e.closePicker()
+		if x.listed == "" {
+			e.closePicker()
+		} else {
+			x.goTo(e, x.listed, dir)
+		}
+
 		all := x.picker.showAll
 		retry := func(e *Editor) error {
 			return e.withSudo(x.host, func(e *Editor) error {

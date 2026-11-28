@@ -163,6 +163,11 @@ func TestSudoFromPickers(t *testing.T) {
 		t.Fatalf("status %+v", st)
 	}
 
+	runJobs(e)
+	if e.Picker == nil || e.Picker.explorer == nil {
+		t.Fatal("explorer closed while asking")
+	}
+
 	e.feed(t, "y")
 	runJobs(e)
 	e.feed(t, "secret<ret>")
@@ -174,6 +179,26 @@ func TestSudoFromPickers(t *testing.T) {
 	if err := os.Chmod(dir, 0); err != nil {
 		t.Fatal(err)
 	}
+
+	// Entered from its parent, the explorer stays there while it asks.
+	fileExplorer(&Context{Editor: e}, filepath.Dir(dir))
+	runJobs(e)
+	e.feed(t, "instance<ret>")
+	runJobs(e)
+	if st := e.Status(); !st.IsError || !strings.Contains(st.Text, "sudo? y/n") {
+		t.Fatalf("status %+v", st)
+	}
+
+	if e.Picker == nil || e.Picker.explorer == nil || e.Picker.explorer.dir != filepath.Dir(dir) {
+		t.Fatalf("picker %+v", e.Picker)
+	}
+
+	e.feed(t, "n")
+	if e.Picker == nil {
+		t.Fatal("explorer closed after declining")
+	}
+
+	e.feed(t, "<esc>")
 
 	fileExplorer(&Context{Editor: e}, dir)
 	runJobs(e)

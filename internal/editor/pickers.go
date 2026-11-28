@@ -156,6 +156,17 @@ func actionFor(action PickerAction) Action {
 	}
 }
 
+// reopenPicker shows p again, the explorer keeps its directory and filter.
+func reopenPicker(e *Editor, p *Picker) {
+	if p.explorer != nil {
+		p.explorer.reload(e)
+
+		return
+	}
+
+	e.openPicker(p)
+}
+
 func openItem(cx *Context, item PickerItem, action PickerAction) {
 	e := cx.Editor
 	if item.DocID != 0 {
@@ -163,8 +174,22 @@ func openItem(cx *Context, item PickerItem, action PickerAction) {
 	} else if item.Path != "" {
 		if _, err := e.Open(item.Path, actionFor(action)); err != nil {
 			path := e.absPath(item.Path)
-			if !e.offerSudo(cx, err, filepath.Base(path), func(e *Editor) error { return e.sudoOpenPath(e.Host, path) }) {
+			back := e.LastPicker
+			retry := func(e *Editor) error {
+				e.closePicker()
+
+				return e.sudoOpenPath(e.Host, path)
+			}
+
+			if !e.offerSudo(cx, err, filepath.Base(path), retry) {
 				e.SetError("%v", err)
+
+				return
+			}
+
+			// The picker that was accepted shows again while the question waits.
+			if e.Picker == nil && back != nil {
+				reopenPicker(e, back)
 			}
 
 			return
