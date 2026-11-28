@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"image/color"
 	"strconv"
+	"sync"
 
 	"charm.land/lipgloss/v2"
 
@@ -188,7 +189,7 @@ func FromTheme(t *theme.Theme) Theme {
 	}
 
 	if th.Selection.IsZero() {
-		th.Selection = theme.Style{Bg: theme.Indexed(8)}
+		th.Selection = builtinTheme().Get("ui.selection")
 	}
 
 	if th.StatuslineInact.IsZero() {
@@ -220,7 +221,7 @@ func FromTheme(t *theme.Theme) Theme {
 	}
 
 	if th.Cursorline.IsZero() {
-		th.Cursorline = theme.Style{Bg: theme.Indexed(8)}
+		th.Cursorline = builtinTheme().Get("ui.cursorline.primary")
 	}
 
 	if th.CursorlineOther.IsZero() {
@@ -232,7 +233,7 @@ func FromTheme(t *theme.Theme) Theme {
 	}
 
 	if th.Ruler.IsZero() {
-		th.Ruler = theme.Style{Bg: theme.Indexed(8)}
+		th.Ruler = builtinTheme().Get("ui.virtual.ruler")
 	}
 
 	if th.Whitespace.IsZero() {
@@ -256,7 +257,7 @@ func FromTheme(t *theme.Theme) Theme {
 	}
 
 	if th.JumpLabel.IsZero() {
-		th.JumpLabel = theme.Style{Fg: theme.Indexed(1), Add: theme.ModBold}
+		th.JumpLabel = builtinTheme().Get("ui.virtual.jump-label")
 	}
 
 	if th.PopupInfo.IsZero() {
@@ -280,15 +281,15 @@ func FromTheme(t *theme.Theme) Theme {
 	}
 
 	if th.DiffAdd.IsZero() {
-		th.DiffAdd = theme.Style{Fg: theme.Indexed(2)}
+		th.DiffAdd = builtinTheme().Get("diff.plus")
 	}
 
 	if th.DiffDelete.IsZero() {
-		th.DiffDelete = theme.Style{Fg: theme.Indexed(1)}
+		th.DiffDelete = builtinTheme().Get("diff.minus")
 	}
 
 	if th.DiffChange.IsZero() {
-		th.DiffChange = theme.Style{Fg: theme.Indexed(3)}
+		th.DiffChange = builtinTheme().Get("diff.delta")
 	}
 
 	th.SeverityText = [4]theme.Style{
@@ -332,6 +333,10 @@ func FromTheme(t *theme.Theme) Theme {
 
 	return th
 }
+
+// builtinTheme is the built in theme, it fills colored scopes a user
+// theme leaves out.
+var builtinTheme = sync.OnceValue(theme.Default)
 
 // DefaultTheme uses the built in theme.
 func DefaultTheme() Theme {

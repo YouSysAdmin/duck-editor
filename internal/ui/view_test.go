@@ -286,6 +286,33 @@ func TestPickerBorderVisible(t *testing.T) {
 	}
 }
 
+// TestThemeColorsFromBuiltin fills colored scopes a theme leaves out
+// from the built in theme, the code holds no colors of its own.
+func TestThemeColorsFromBuiltin(t *testing.T) {
+	t.Parallel()
+
+	src, err := theme.Parse("bare", "ui:\n  text: { fg: \"#ffffff\" }\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	th := FromTheme(src)
+	def := theme.Default()
+	for scope, got := range map[string]theme.Style{
+		"ui.selection":          th.Selection,
+		"ui.cursorline.primary": th.Cursorline,
+		"ui.virtual.ruler":      th.Ruler,
+		"ui.virtual.jump-label": th.JumpLabel,
+		"diff.plus":             th.DiffAdd,
+		"diff.minus":            th.DiffDelete,
+		"diff.delta":            th.DiffChange,
+	} {
+		if want := def.Get(scope); got != want || want.IsZero() {
+			t.Errorf("%s = %+v, want the built in %+v", scope, got, want)
+		}
+	}
+}
+
 // TestPickerTitleStyled draws the picker title in ui.picker.title, apart
 // from the border.
 func TestPickerTitleStyled(t *testing.T) {

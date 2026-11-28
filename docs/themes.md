@@ -86,7 +86,10 @@ Syntax scopes come from the tree-sitter queries: `keyword`, `function`,
 on. The built in theme is a complete example:
 [`runtime/themes/default.yaml`](https://github.com/YouSysAdmin/duck-editor/blob/master/runtime/themes/default.yaml).
 
-The editor itself uses these:
+The editor itself uses these. A theme may leave some out: most follow a
+related scope, such as `ui.menu` the popup, and the colored ones
+`ui.selection`, `ui.cursorline.primary`, `ui.virtual.ruler`,
+`ui.virtual.jump-label` and `diff.*` come from the built in theme.
 
 | Scope                                                                                  | Styles                                                                             |
 | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
