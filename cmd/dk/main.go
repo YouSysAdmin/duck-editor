@@ -353,6 +353,9 @@ func agent(args []string) error {
 	}
 
 	host.LoadUserEnv(*env)
+	if exe, err := os.Executable(); err == nil {
+		go host.PruneAgents(exe)
+	}
 
 	return host.Serve(os.Stdin, os.Stdout)
 }

@@ -49,6 +49,8 @@ func AgentBinary(cacheDir, version, goos, goarch string, download bool) (string,
 		return "", fmt.Errorf("no dk binary for %s/%s yet", goos, goarch)
 	}
 
+	defer pruneReleases(cacheDir, version)
+
 	err := downloadRelease(version, filepath.Base(agent), agent)
 	missing := errors.Is(err, errNoArchive)
 	switch {
@@ -79,6 +81,20 @@ func AgentBinary(cacheDir, version, goos, goarch string, download bool) (string,
 	}
 
 	return src, nil
+}
+
+// pruneReleases removes the agents downloaded for other releases.
+func pruneReleases(cacheDir, version string) {
+	entries, err := os.ReadDir(cacheDir)
+	if err != nil {
+		return
+	}
+
+	for _, e := range entries {
+		if e.IsDir() && e.Name() != version {
+			_ = os.RemoveAll(filepath.Join(cacheDir, e.Name()))
+		}
+	}
 }
 
 // downloadRelease fetches the release archive name.tar.gz, checks it
