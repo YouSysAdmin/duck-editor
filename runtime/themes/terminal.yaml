@@ -1,0 +1,50 @@
+# The colors of the terminal: the 16 colors of its palette and its own
+# foreground and background, so the theme of the terminal shows through.
+#
+# Inherits the default theme and replaces its palette. dk export theme
+# -from terminal NAME copies this file to start from.
+
+inherits: default
+
+# Without shades of the background, cursors, mode names and the focused
+# entry use reversed or plain terminal colors.
+ui.cursor: { modifiers: [reversed] }
+ui.cursor.primary: { modifiers: [reversed] }
+ui.statusline.normal: { fg: "0", bg: "5", modifiers: [bold] }
+ui.statusline.insert: { fg: "0", bg: "2", modifiers: [bold] }
+ui.statusline.select: { fg: "0", bg: "4", modifiers: [bold] }
+ui.text.focus: { modifiers: [reversed, bold] }
+ui.menu.selected: { modifiers: [reversed, bold] }
+ui.virtual.ruler: { bg: "8" }
+ui.virtual.indent-guide: "8"
+ui.cursorline.primary: { modifiers: [underlined] }
+
+palette:
+  base: default
+  blue: "4"
+  crust: "0"
+  cursorline: default
+  flamingo: "1"
+  green: "2"
+  lavender: "4"
+  mantle: "0"
+  maroon: "1"
+  mauve: "5"
+  overlay0: "8"
+  overlay1: "8"
+  overlay2: "8"
+  peach: "3"
+  pink: "5"
+  red: "1"
+  rosewater: "5"
+  sapphire: "6"
+  secondary_cursor: "8"
+  sky: "6"
+  subtext0: "7"
+  subtext1: "7"
+  surface0: default
+  surface1: "8"
+  surface2: "8"
+  teal: "6"
+  text: default
+  yellow: "3"

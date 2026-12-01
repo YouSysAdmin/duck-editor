@@ -1,0 +1,36 @@
+# Nord, an arctic, north bluish palette.
+#
+# Inherits the default theme and replaces its palette. dk export theme
+# -from nord NAME copies this file to start from.
+
+inherits: default
+
+palette:
+  base: "#2e3440"
+  blue: "#88c0d0"
+  crust: "#242933"
+  cursorline: "#343a47"
+  flamingo: "#d08770"
+  green: "#a3be8c"
+  lavender: "#5e81ac"
+  mantle: "#292e39"
+  maroon: "#d8dee9"
+  mauve: "#81a1c1"
+  overlay0: "#616e88"
+  overlay1: "#6d7a96"
+  overlay2: "#7b88a1"
+  peach: "#b48ead"
+  pink: "#b48ead"
+  red: "#bf616a"
+  rosewater: "#88c0d0"
+  sapphire: "#8fbcbb"
+  secondary_cursor: "#81a1c1"
+  sky: "#81a1c1"
+  subtext0: "#c0c8d6"
+  subtext1: "#d8dee9"
+  surface0: "#3b4252"
+  surface1: "#434c5e"
+  surface2: "#4c566a"
+  teal: "#8fbcbb"
+  text: "#d8dee9"
+  yellow: "#ebcb8b"

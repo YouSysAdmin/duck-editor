@@ -728,13 +728,24 @@ func plural(n int, noun string) string {
 func init() {
 	register("command_mode", "Enter command mode", func(cx *Context) {
 		e := cx.Editor
+		// shown is the theme on screen, :theme NAME shows NAME while typed.
+		shown := e.Config.Theme
 		e.openPrompt(":", func(cx *Context, input string, ev PromptEvent) {
-			if ev == PromptValidate {
+			e := cx.Editor
+			switch ev {
+			case PromptUpdate:
+				shown = e.previewTheme(input, shown)
+			case PromptAbort:
+				e.previewTheme("", shown)
+			case PromptValidate:
+				// The command decides the theme, a failing one keeps the
+				// current.
+				e.previewTheme("", shown)
 				if strings.TrimSpace(input) != "" {
-					cx.Editor.pushRegisterHistory(':', input)
+					e.pushRegisterHistory(':', input)
 				}
 
-				cx.Editor.runTyped(cx, input)
+				e.runTyped(cx, input)
 			}
 		}).withHistory(':')
 		e.Prompt.completer = e.completeTyped

@@ -4,6 +4,7 @@ import (
 	"image/color"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 )
 
@@ -194,5 +195,57 @@ func TestRainbowStyles(t *testing.T) {
 
 	if Default().RainbowCount() != 6 {
 		t.Fatalf("default rainbow count = %d", Default().RainbowCount())
+	}
+}
+
+// TestEveryBuiltinTheme loads every built in theme without warnings. Each
+// replaces the whole palette of the default theme, so none shows a
+// color of another.
+func TestEveryBuiltinTheme(t *testing.T) {
+	t.Parallel()
+
+	def, err := decode(defaultThemeYAML)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	defPalette := def["palette"].(map[string]any)
+	names := BuiltinNames()
+	if len(names) < 3 || names[0] != "default" || !slices.Contains(names, DefaultName) {
+		t.Fatalf("built in names = %v", names)
+	}
+
+	l := NewLoader(nil)
+	for _, name := range names {
+		th, err := l.Load(name)
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+
+		if len(th.Warnings) != 0 {
+			t.Errorf("%s: warnings %v", name, th.Warnings)
+		}
+
+		src, _ := BuiltinYAML(name)
+		values, err := decode(src)
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+
+		own, _ := values["palette"].(map[string]any)
+		for key := range defPalette {
+			if _, ok := own[key]; !ok {
+				t.Errorf("%s: palette lacks %s", name, key)
+			}
+		}
+	}
+
+	if got := slices.Contains(l.Names(), "terminal"); !got {
+		t.Fatalf("loader names = %v", l.Names())
+	}
+
+	term, _ := l.Load("terminal")
+	if !IsReset(term.Get("ui.background").Bg) {
+		t.Fatal("the terminal theme should keep the terminal background")
 	}
 }

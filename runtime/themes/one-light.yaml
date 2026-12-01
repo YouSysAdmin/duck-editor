@@ -1,0 +1,36 @@
+# One Light, the light Atom One colors.
+#
+# Inherits the default theme and replaces its palette. dk export theme
+# -from one-light NAME copies this file to start from.
+
+inherits: default
+
+palette:
+  base: "#fafafa"
+  blue: "#4078f2"
+  crust: "#e5e5e6"
+  cursorline: "#f0f0f1"
+  flamingo: "#ca1243"
+  green: "#50a14f"
+  lavender: "#526fff"
+  mantle: "#f0f0f1"
+  maroon: "#ca1243"
+  mauve: "#a626a4"
+  overlay0: "#b0b0b2"
+  overlay1: "#9d9d9f"
+  overlay2: "#a0a1a7"
+  peach: "#986801"
+  pink: "#a626a4"
+  red: "#e45649"
+  rosewater: "#526fff"
+  sapphire: "#0997b3"
+  secondary_cursor: "#9d9d9f"
+  sky: "#0184bc"
+  subtext0: "#696c77"
+  subtext1: "#4f525e"
+  surface0: "#eaeaeb"
+  surface1: "#d0d0d2"
+  surface2: "#c8c8c9"
+  teal: "#0184bc"
+  text: "#383a42"
+  yellow: "#c18401"

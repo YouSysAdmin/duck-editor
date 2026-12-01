@@ -6,26 +6,46 @@ weight: 50
 
 # Themes
 
-Duck has one built in theme. Your own go into
-`~/.config/duck/themes/<name>.yaml` and are chosen in `config.yaml`:
+Built in themes:
+
+| Name                                 | Look                                                                         |
+| ------------------------------------ | ---------------------------------------------------------------------------- |
+| `default`, `catppuccin-mocha`        | Catppuccin Mocha, dark                                                       |
+| `catppuccin-latte`                   | Catppuccin Latte, light                                                      |
+| `gruvbox-dark` `gruvbox-light`       | Gruvbox, medium contrast                                                     |
+| `tokyonight`                         | Tokyo Night, dark                                                            |
+| `nord`                               | Nord, dark                                                                   |
+| `one-dark` `one-light`               | Atom One                                                                     |
+| `rose-pine`                          | Rose Pine, dark                                                              |
+| `kanagawa`                           | Kanagawa wave, dark                                                          |
+| `everforest`                         | Everforest, dark                                                             |
+| `solarized-dark` `solarized-light`   | Solarized                                                                    |
+| `terminal`                           | the 16 colors and the background of the terminal, follows the terminal theme |
+
+Every one but the default inherits the default theme and replaces its
+palette. Your own go into `~/.config/duck/themes/<name>.yaml`, a file
+named like a built in theme takes its place. A theme is chosen in
+`config.yaml`:
 
 ```yaml
-theme: my-theme
+theme: gruvbox-dark
 ```
 
 `:theme name` switches for the session, `tab` completes the names. The
 setting also takes a table, `{ light: ..., dark: ... }`, in which case the
 dark theme is used.
 
-To start from the built in theme rather than from scratch:
+To start from the default theme rather than from scratch:
 
 ```sh
-dk export theme my-theme    # writes ~/.config/duck/themes/my-theme.yaml
+dk export theme my-theme                  # writes ~/.config/duck/themes/my-theme.yaml
+dk export theme -from nord my-theme       # the palette of nord to change
 ```
 
-The copy names every scope the editor uses and, in comments, the child
-scopes the language queries use, so a change is a matter of editing a
-color.
+The copy of the default theme names every scope the editor uses and, in
+comments, the child scopes the language queries use, so a change is a
+matter of editing a color. The copy of another built in theme holds its
+palette and `inherits: default`.
 
 ## Format
 
@@ -68,6 +88,9 @@ A scope without a style of its own takes the one of its parent:
 | terminal palette index | `208`                                                                                                                          |
 | terminal color name    | `black` `red` `green` `yellow` `blue` `magenta` `cyan` `gray` `white`, `light-` variants of all but black and white, `default` |
 
+A palette entry takes the same forms, `base: default` keeps the terminal
+background wherever the theme uses `base`.
+
 ### Styles
 
 | Key         | Value                                                                                                   |
@@ -83,8 +106,8 @@ turns them on.
 
 Syntax scopes come from the tree-sitter queries: `keyword`, `function`,
 `type`, `string`, `comment`, `variable.parameter`, `markup.heading.1` and so
-on. The built in theme is a complete example:
-[`runtime/themes/default.yaml`](https://github.com/YouSysAdmin/duck-editor/blob/master/runtime/themes/default.yaml).
+on. The default theme is a complete example:
+[`runtime/themes/catppuccin-mocha.yaml`](https://github.com/YouSysAdmin/duck-editor/blob/master/runtime/themes/catppuccin-mocha.yaml).
 
 The editor itself uses these. A theme may leave some out: most follow a
 related scope, such as `ui.menu` the popup, and the colored ones

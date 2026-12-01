@@ -1,0 +1,36 @@
+# Everforest dark, medium contrast.
+#
+# Inherits the default theme and replaces its palette. dk export theme
+# -from everforest NAME copies this file to start from.
+
+inherits: default
+
+palette:
+  base: "#2d353b"
+  blue: "#7fbbb3"
+  crust: "#1e2326"
+  cursorline: "#343f44"
+  flamingo: "#e69875"
+  green: "#a7c080"
+  lavender: "#d699b6"
+  mantle: "#232a2e"
+  maroon: "#e69875"
+  mauve: "#e67e80"
+  overlay0: "#7a8478"
+  overlay1: "#859289"
+  overlay2: "#859289"
+  peach: "#d699b6"
+  pink: "#d699b6"
+  red: "#e67e80"
+  rosewater: "#d3c6aa"
+  sapphire: "#83c092"
+  secondary_cursor: "#9da9a0"
+  sky: "#e69875"
+  subtext0: "#9da9a0"
+  subtext1: "#d3c6aa"
+  surface0: "#343f44"
+  surface1: "#475258"
+  surface2: "#56635f"
+  teal: "#83c092"
+  text: "#d3c6aa"
+  yellow: "#dbbc7f"

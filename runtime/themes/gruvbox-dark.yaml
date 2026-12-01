@@ -1,0 +1,36 @@
+# Gruvbox dark, medium contrast.
+#
+# Inherits the default theme and replaces its palette. dk export theme
+# -from gruvbox-dark NAME copies this file to start from.
+
+inherits: default
+
+palette:
+  base: "#282828"
+  blue: "#83a598"
+  crust: "#141617"
+  cursorline: "#32302f"
+  flamingo: "#d65d0e"
+  green: "#b8bb26"
+  lavender: "#fabd2f"
+  mantle: "#1d2021"
+  maroon: "#83a598"
+  mauve: "#fb4934"
+  overlay0: "#7c6f64"
+  overlay1: "#a89984"
+  overlay2: "#928374"
+  peach: "#d3869b"
+  pink: "#d3869b"
+  red: "#fb4934"
+  rosewater: "#d5c4a1"
+  sapphire: "#8ec07c"
+  secondary_cursor: "#a89984"
+  sky: "#fe8019"
+  subtext0: "#bdae93"
+  subtext1: "#d5c4a1"
+  surface0: "#3c3836"
+  surface1: "#504945"
+  surface2: "#665c54"
+  teal: "#8ec07c"
+  text: "#ebdbb2"
+  yellow: "#fabd2f"

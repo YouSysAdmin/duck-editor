@@ -1,0 +1,36 @@
+# Solarized dark.
+#
+# Inherits the default theme and replaces its palette. dk export theme
+# -from solarized-dark NAME copies this file to start from.
+
+inherits: default
+
+palette:
+  base: "#002b36"
+  blue: "#268bd2"
+  crust: "#001b23"
+  cursorline: "#073642"
+  flamingo: "#cb4b16"
+  green: "#2aa198"
+  lavender: "#6c71c4"
+  mantle: "#00212b"
+  maroon: "#93a1a1"
+  mauve: "#859900"
+  overlay0: "#586e75"
+  overlay1: "#657b83"
+  overlay2: "#586e75"
+  peach: "#d33682"
+  pink: "#d33682"
+  red: "#dc322f"
+  rosewater: "#93a1a1"
+  sapphire: "#268bd2"
+  secondary_cursor: "#657b83"
+  sky: "#859900"
+  subtext0: "#839496"
+  subtext1: "#93a1a1"
+  surface0: "#073642"
+  surface1: "#174652"
+  surface2: "#586e75"
+  teal: "#2aa198"
+  text: "#839496"
+  yellow: "#b58900"

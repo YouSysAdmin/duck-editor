@@ -1,4 +1,5 @@
-# Duck default theme, Catppuccin Mocha colors.
+# Duck default theme, Catppuccin Mocha colors, also named default. The other
+# built in themes inherit it and replace the palette.
 #
 # dk export theme NAME copies this file to ~/.config/duck/themes/NAME.yaml as
 # a starting point, theme: NAME in config.yaml selects it.

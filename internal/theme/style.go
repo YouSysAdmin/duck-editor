@@ -143,11 +143,16 @@ func newPalette(values map[string]any) (palette, []string) {
 			continue
 		}
 
-		c, err := parseColorLiteral(s)
-		if err != nil {
-			warnings = append(warnings, fmt.Sprintf("palette color %q: %v", name, err))
+		// A palette color may name a terminal color, such as default.
+		c, ok := ansiNames[s]
+		if !ok {
+			var err error
+			c, err = parseColorLiteral(s)
+			if err != nil {
+				warnings = append(warnings, fmt.Sprintf("palette color %q: %v", name, err))
 
-			continue
+				continue
+			}
 		}
 
 		p[name] = c

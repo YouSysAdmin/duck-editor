@@ -1,0 +1,36 @@
+# Kanagawa, the wave variant.
+#
+# Inherits the default theme and replaces its palette. dk export theme
+# -from kanagawa NAME copies this file to start from.
+
+inherits: default
+
+palette:
+  base: "#1f1f28"
+  blue: "#7e9cd8"
+  crust: "#121218"
+  cursorline: "#2a2a37"
+  flamingo: "#ffa066"
+  green: "#98bb6c"
+  lavender: "#938aa9"
+  mantle: "#16161d"
+  maroon: "#b8b4d0"
+  mauve: "#957fb8"
+  overlay0: "#717c7c"
+  overlay1: "#727169"
+  overlay2: "#727169"
+  peach: "#ffa066"
+  pink: "#d27e99"
+  red: "#e46876"
+  rosewater: "#c8c093"
+  sapphire: "#7fb4ca"
+  secondary_cursor: "#c8c093"
+  sky: "#c0a36e"
+  subtext0: "#c8c093"
+  subtext1: "#c8c093"
+  surface0: "#2a2a37"
+  surface1: "#363646"
+  surface2: "#54546d"
+  teal: "#7aa89f"
+  text: "#dcd7ba"
+  yellow: "#e6c384"

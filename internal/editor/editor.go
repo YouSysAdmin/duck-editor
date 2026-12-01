@@ -218,6 +218,10 @@ type Editor struct {
 	// ThemeNames lists the themes available for :theme completion.
 	ThemeNames   func() []string
 	themeRequest *string
+
+	// themePreview is a theme to show without making it current, while
+	// :theme names one in the prompt.
+	themePreview *string
 	dirStack     []string
 
 	// JumpLabels are the labels shown by goto_word until a jump happens.
@@ -446,6 +450,37 @@ func (e *Editor) TakeThemeRequest() (string, bool) {
 	e.themeRequest = nil
 
 	return name, true
+}
+
+// TakeThemePreview returns a theme to show without making it current,
+// once. An empty name is the default theme.
+func (e *Editor) TakeThemePreview() (string, bool) {
+	if e.themePreview == nil {
+		return "", false
+	}
+
+	name := *e.themePreview
+	e.themePreview = nil
+
+	return name, true
+}
+
+// previewTheme shows the theme a :theme prompt names, or the current one
+// again when it names none. It reports the theme shown.
+func (e *Editor) previewTheme(input, shown string) string {
+	name := e.Config.Theme
+	fields := strings.Fields(input)
+	if len(fields) == 2 && e.ThemeNames != nil && slices.Contains(e.ThemeNames(), fields[1]) {
+		if tc, ok := typedCommandByName(fields[0]); ok && tc.names[0] == "theme" {
+			name = fields[1]
+		}
+	}
+
+	if name != shown {
+		e.themePreview = &name
+	}
+
+	return name
 }
 
 // tabSupersedesMenu reports whether smart-tab.supersede-menu sends tab

@@ -1,0 +1,36 @@
+# Tokyo Night, the night style.
+#
+# Inherits the default theme and replaces its palette. dk export theme
+# -from tokyonight NAME copies this file to start from.
+
+inherits: default
+
+palette:
+  base: "#1a1b26"
+  blue: "#7aa2f7"
+  crust: "#101014"
+  cursorline: "#1f2335"
+  flamingo: "#ff9e64"
+  green: "#9ece6a"
+  lavender: "#9d7cd8"
+  mantle: "#16161e"
+  maroon: "#e0af68"
+  mauve: "#bb9af7"
+  overlay0: "#545c7e"
+  overlay1: "#565f89"
+  overlay2: "#737aa2"
+  peach: "#ff9e64"
+  pink: "#b4f9f8"
+  red: "#f7768e"
+  rosewater: "#7aa2f7"
+  sapphire: "#2ac3de"
+  secondary_cursor: "#a9b1d6"
+  sky: "#89ddff"
+  subtext0: "#9aa5ce"
+  subtext1: "#a9b1d6"
+  surface0: "#292e42"
+  surface1: "#3b4261"
+  surface2: "#414868"
+  teal: "#73daca"
+  text: "#c0caf5"
+  yellow: "#e0af68"

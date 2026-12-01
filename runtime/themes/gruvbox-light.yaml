@@ -1,0 +1,36 @@
+# Gruvbox light, medium contrast.
+#
+# Inherits the default theme and replaces its palette. dk export theme
+# -from gruvbox-light NAME copies this file to start from.
+
+inherits: default
+
+palette:
+  base: "#fbf1c7"
+  blue: "#076678"
+  crust: "#d5c4a1"
+  cursorline: "#f2e5bc"
+  flamingo: "#af3a03"
+  green: "#79740e"
+  lavender: "#b57614"
+  mantle: "#ebdbb2"
+  maroon: "#076678"
+  mauve: "#9d0006"
+  overlay0: "#a89984"
+  overlay1: "#7c6f64"
+  overlay2: "#928374"
+  peach: "#8f3f71"
+  pink: "#8f3f71"
+  red: "#9d0006"
+  rosewater: "#665c54"
+  sapphire: "#427b58"
+  secondary_cursor: "#928374"
+  sky: "#af3a03"
+  subtext0: "#665c54"
+  subtext1: "#504945"
+  surface0: "#ebdbb2"
+  surface1: "#d5c4a1"
+  surface2: "#bdae93"
+  teal: "#427b58"
+  text: "#3c3836"
+  yellow: "#b57614"

@@ -37,7 +37,7 @@ tasks:
       - task: grammars
   build:
     desc: Build bin/dk with a runtime link next to it
-    sources: ["**/*.go", go.mod, go.sum, runtime/languages.yaml, "runtime/queries/**/*.scm", runtime/help.md, runtime/themes/default.yaml, internal/config/default.yaml, "{{.PACK_DIR}}/*"]
+    sources: ["**/*.go", go.mod, go.sum, runtime/languages.yaml, "runtime/queries/**/*.scm", runtime/help.md, "runtime/themes/*.yaml", internal/config/default.yaml, "{{.PACK_DIR}}/*"]
     generates: ["{{.BIN}}"]
     cmds:
       - go build -o {{.BIN}} ./cmd/dk

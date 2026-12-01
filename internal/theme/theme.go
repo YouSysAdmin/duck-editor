@@ -6,7 +6,9 @@ import (
 	"io/fs"
 	"maps"
 	"os"
+	"path"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"go.yaml.in/yaml/v3"
@@ -14,20 +16,56 @@ import (
 	"github.com/YouSysAdmin/duck-editor/runtime"
 )
 
-// defaultThemeYAML is the built in theme, runtime/themes/default.yaml.
+// DefaultName is the built in theme that "default" names. Every other
+// built in theme inherits it and replaces its palette.
+const DefaultName = "catppuccin-mocha"
+
+// defaultThemeYAML is the source of the default theme.
 var defaultThemeYAML = func() string {
-	data, err := runtime.FS.ReadFile("themes/default.yaml")
-	if err != nil {
-		panic("embedded runtime/themes/default.yaml missing: " + err.Error())
+	data, ok := BuiltinYAML("default")
+	if !ok {
+		panic("embedded runtime/themes/" + DefaultName + ".yaml missing")
 	}
 
-	return string(data)
+	return data
 }()
 
-// DefaultYAML returns the source of the built in theme, comments
-// included, what dk export theme writes.
-func DefaultYAML() string {
-	return defaultThemeYAML
+// BuiltinYAML returns the source of a built in theme, "default" is the
+// default one.
+func BuiltinYAML(name string) (string, bool) {
+	if name == "default" {
+		name = DefaultName
+	}
+
+	if name == "" || strings.ContainsAny(name, "/\\") {
+		return "", false
+	}
+
+	data, err := runtime.FS.ReadFile(path.Join("themes", name+".yaml"))
+	if err != nil {
+		return "", false
+	}
+
+	return string(data), true
+}
+
+// BuiltinNames lists the built in themes, "default" first.
+func BuiltinNames() []string {
+	entries, err := runtime.FS.ReadDir("themes")
+	if err != nil {
+		return []string{"default"}
+	}
+
+	var names []string
+	for _, e := range entries {
+		if name, ok := strings.CutSuffix(e.Name(), ".yaml"); ok {
+			names = append(names, name)
+		}
+	}
+
+	slices.Sort(names)
+
+	return append([]string{"default"}, names...)
 }
 
 // Theme maps scopes such as "keyword.control" or "ui.selection" to styles.
@@ -117,10 +155,16 @@ func (l *Loader) Load(name string) (*Theme, error) {
 	return t, nil
 }
 
-// Names lists the themes available in the search directories.
+// Names lists the built in themes and the ones in the search
+// directories.
 func (l *Loader) Names() []string {
-	seen := map[string]bool{"default": true}
-	out := []string{"default"}
+	seen := map[string]bool{}
+	var out []string
+	for _, name := range BuiltinNames() {
+		seen[name] = true
+		out = append(out, name)
+	}
+
 	add := func(entries []fs.DirEntry) {
 		for _, e := range entries {
 			name, ok := strings.CutSuffix(e.Name(), ".yaml")
@@ -201,6 +245,12 @@ func (l *Loader) read(name string, visited map[string]bool) ([]byte, error) {
 
 	if cycle {
 		return nil, fmt.Errorf("cycle found in inheriting: %s", name)
+	}
+
+	if data, ok := BuiltinYAML(name); ok && !visited["builtin:"+name] {
+		visited["builtin:"+name] = true
+
+		return []byte(data), nil
 	}
 
 	return nil, fmt.Errorf("theme not found: %s", name)

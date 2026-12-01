@@ -1,0 +1,36 @@
+# One Dark, the dark Atom One colors.
+#
+# Inherits the default theme and replaces its palette. dk export theme
+# -from one-dark NAME copies this file to start from.
+
+inherits: default
+
+palette:
+  base: "#282c34"
+  blue: "#61afef"
+  crust: "#1b1f23"
+  cursorline: "#2c313c"
+  flamingo: "#be5046"
+  green: "#98c379"
+  lavender: "#c678dd"
+  mantle: "#21252b"
+  maroon: "#e06c75"
+  mauve: "#c678dd"
+  overlay0: "#5c6370"
+  overlay1: "#636d83"
+  overlay2: "#7f848e"
+  peach: "#d19a66"
+  pink: "#c678dd"
+  red: "#e06c75"
+  rosewater: "#61afef"
+  sapphire: "#56b6c2"
+  secondary_cursor: "#828997"
+  sky: "#56b6c2"
+  subtext0: "#9da5b4"
+  subtext1: "#abb2bf"
+  surface0: "#2c313a"
+  surface1: "#3e4451"
+  surface2: "#4b5263"
+  teal: "#56b6c2"
+  text: "#abb2bf"
+  yellow: "#e5c07b"

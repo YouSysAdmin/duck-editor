@@ -41,6 +41,32 @@ func (m Model) WithThemeLoader(l *theme.Loader) Model {
 	return m
 }
 
+// applyThemePreview shows a theme without making it current. A theme
+// that does not load leaves the shown one.
+func (m Model) applyThemePreview() Model {
+	name, ok := m.editor.TakeThemePreview()
+	if !ok {
+		return m
+	}
+
+	if name == "" || name == "default" {
+		th := ui.DefaultTheme()
+		m.theme = &th
+
+		return m
+	}
+
+	if m.themes == nil {
+		return m
+	}
+
+	if t, err := m.themes.Load(name); err == nil {
+		return m.WithTheme(t)
+	}
+
+	return m
+}
+
 // applyThemeRequest loads a theme the editor asked for.
 func (m Model) applyThemeRequest() Model {
 	name, ok := m.editor.TakeThemeRequest()
@@ -194,6 +220,7 @@ func (m Model) afterEditor(next ...tea.Cmd) (tea.Model, tea.Cmd) {
 		return m, tea.Quit
 	}
 
+	m = m.applyThemePreview()
 	m = m.applyThemeRequest()
 	m.theme.SetUndercurl(m.editor.Config.Editor.Undercurl)
 	m.syncLayout()

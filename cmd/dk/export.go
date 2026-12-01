@@ -20,7 +20,9 @@ import (
 )
 
 const exportUsage = `usage:
-  dk export theme NAME [-force]       built in theme as ~/.config/duck/themes/NAME.yaml, to edit
+  dk export theme [-force] [-from THEME] NAME
+                                      built in theme as ~/.config/duck/themes/NAME.yaml, to edit,
+                                      the default one unless -from names another
   dk export config [-force] [-o PATH] every option with its default, ~/.config/duck/config.yaml by default, - for stdout
   dk export queries [-force] LANG...  queries of languages into ~/.config/duck/runtime/queries, LANG/FILE for one file,
                                       each file overrides its built in one
@@ -39,8 +41,12 @@ func exportCommand(args []string) error {
 	fs.Usage = func() { _, _ = fmt.Fprint(fs.Output(), exportUsage) }
 	force := fs.Bool("force", false, "overwrite existing files")
 	out := ""
-	if what == "config" {
+	from := "default"
+	switch what {
+	case "config":
 		fs.StringVar(&out, "o", filepath.Join(config.Dir(), "config.yaml"), "file to write, - for stdout")
+	case "theme":
+		fs.StringVar(&from, "from", "default", "built in theme to copy")
 	}
 
 	switch what {
@@ -64,7 +70,12 @@ func exportCommand(args []string) error {
 			return usageError(exportUsage, "export theme needs one name")
 		}
 
-		return writeNew(filepath.Join(config.Dir(), "themes", names[0]+".yaml"), []byte(theme.DefaultYAML()), *force)
+		src, ok := theme.BuiltinYAML(from)
+		if !ok {
+			return usageError(exportUsage, "no built in theme %q, there are %s", from, strings.Join(theme.BuiltinNames(), ", "))
+		}
+
+		return writeNew(filepath.Join(config.Dir(), "themes", names[0]+".yaml"), []byte(src), *force)
 	case "config":
 		if out == "-" {
 			_, err := os.Stdout.WriteString(config.DefaultFile)
