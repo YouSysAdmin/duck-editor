@@ -21,6 +21,7 @@ func (e Editor) Validate() error {
 		{"line-number", e.LineNumber, []string{"absolute", "relative"}},
 		{"bufferline", e.Bufferline, []string{"never", "always", "multiple"}},
 		{"popup-border", e.PopupBorder, []string{"all", "none", "popup", "menu"}},
+		{"command-line", e.CommandLine, []string{"statusline", "bottom"}},
 		{"default-line-ending", e.DefaultLineEnding, []string{"native", "lf", "crlf", "cr", "ff", "nel"}},
 		{"indent-heuristic", e.IndentHeuristic, []string{"simple", "tree-sitter", "hybrid"}},
 		{"end-of-line-diagnostics", e.EndOfLineDiagnostics, severities},
@@ -56,7 +57,7 @@ func (e Editor) Validate() error {
 		}
 	}
 
-	for key, n := range map[string]int{"scrolloff": e.Scrolloff, "scroll-lines": e.ScrollLines, "text-width": e.TextWidth, "idle-timeout": e.IdleTimeout, "completion-trigger-len": e.CompletionTriggerLen, "tail-lines": e.TailLines} {
+	for key, n := range map[string]int{"scrolloff": e.Scrolloff, "scroll-lines": e.ScrollLines, "text-width": e.TextWidth, "idle-timeout": e.IdleTimeout, "completion-trigger-len": e.CompletionTriggerLen, "tail-lines": e.TailLines, "message-timeout": e.MessageTimeout} {
 		if n < 0 {
 			return fmt.Errorf("%s cannot be negative", key)
 		}

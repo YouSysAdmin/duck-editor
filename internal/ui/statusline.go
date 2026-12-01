@@ -68,6 +68,14 @@ type Status struct {
 
 	// Tasks counts the project tasks running in the background.
 	Tasks int
+
+	// PendingKeys are the keys of an unfinished binding or a count.
+	PendingKeys string
+
+	// Message is shown after the left part when it fits, over the whole
+	// line when it does not.
+	Message      string
+	MessageError bool
 }
 
 // StatuslineLayout is the element configuration.
@@ -92,6 +100,10 @@ func RenderStatusline(s Status, layout StatuslineLayout, width int, th *Theme) s
 	right := r.section(layout.Right) + r.tasks() + r.host()
 
 	lw, cw, rw := lipgloss.Width(left), lipgloss.Width(center), lipgloss.Width(right)
+	if s.Message != "" {
+		return r.message(left, right, width)
+	}
+
 	if lw+cw+rw > width {
 		// Too narrow, keep the left part and cut it hard.
 		cut := ansi.Truncate(left, width, "")
@@ -112,6 +124,31 @@ func RenderStatusline(s Status, layout StatuslineLayout, width int, th *Theme) s
 	}
 
 	return left + th.Render(line, strings.Repeat(" ", gapLeft)) + center + th.Render(line, strings.Repeat(" ", gapRight)) + right
+}
+
+// message puts the message between the left and the right part, or over
+// the whole line when it does not fit there.
+func (r statusRenderer) message(left, right string, width int) string {
+	style := r.line
+	if r.s.MessageError {
+		style = style.Patch(r.th.Error)
+	}
+
+	text := strings.ReplaceAll(r.s.Message, "\t", "    ")
+	lw, rw, mw := lipgloss.Width(left), lipgloss.Width(right), lipgloss.Width(text)
+	if lw+mw+rw+2 <= width {
+		gap := width - lw - mw - rw - 1
+		if lw == 0 {
+			gap--
+			left = r.plain(" ")
+		}
+
+		return left + r.th.Render(style, text) + r.plain(strings.Repeat(" ", gap)) + right
+	}
+
+	out := ansi.Truncate(r.th.Render(style, " "+text), width, "…")
+
+	return out + r.th.Render(style, strings.Repeat(" ", max(width-lipgloss.Width(out), 0)))
 }
 
 type statusRenderer struct {
@@ -268,6 +305,8 @@ func (r statusRenderer) element(name string) string {
 		}
 	case "current-working-directory":
 		return r.plain(s.Cwd)
+	case "pending-keys":
+		return r.plain(s.PendingKeys)
 	}
 
 	return ""

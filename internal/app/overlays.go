@@ -81,7 +81,7 @@ func (m Model) severityTextStyle(sev int) theme.Style {
 // renderPopup places hover text below the cursor, or above when there
 // is more room there.
 func (m Model) renderPopup(p *editor.Popup, cursor *tea.Cursor) *lipgloss.Layer {
-	width, height := ui.PopupSize(p.Lines, min(maxPopupWidth, m.width), min(maxPopupHeight, m.height-2))
+	width, height := ui.PopupSize(p.Lines, min(maxPopupWidth, m.width), min(maxPopupHeight, m.height-1-m.commandRows()))
 	layer, _ := m.placeOverlay(overlayBox{
 		width: width, height: height, x: cursor.X, cursorY: cursor.Y, z: 5, kind: "popup",
 		sides:  []overlaySide{sideBelow, sideAbove},
@@ -131,8 +131,7 @@ func (m Model) placeOverlay(b overlayBox) (*lipgloss.Layer, overlaySide) {
 			return b.cursorY - 2*frame
 		}
 
-		// The last row is the command line.
-		return m.height - 1 - (b.cursorY + 1) - 2*frame
+		return m.height - m.commandRows() - (b.cursorY + 1) - 2*frame
 	}
 
 	side := b.sides[0]
@@ -187,7 +186,7 @@ func (m Model) renderCompletionDoc(menu *editor.CompletionMenu, menuLayer *lipgl
 	left := menuLayer.GetX()
 	room := max(right, left) - 2*frame
 	y := menuLayer.GetY()
-	maxHeight := m.height - 1 - y - 2*frame
+	maxHeight := m.height - m.commandRows() - y - 2*frame
 	if room < 12 || maxHeight < 1 {
 		return nil
 	}
@@ -383,7 +382,7 @@ func (m Model) inlays(doc *editor.Document, firstLine, lastLine int) map[int][]u
 // when there is no room, away from the completion menu.
 func (m Model) renderSignatureHelp(sh *editor.SignatureHelp, cursor *tea.Cursor, sides []overlaySide) *lipgloss.Layer {
 	sig := ui.Signature{Label: sh.Label, ActiveStart: sh.ParamStart, ActiveEnd: sh.ParamEnd, Docs: sh.Docs, Index: sh.Index, Count: sh.Count}
-	width, height := ui.SignatureSize(sig, min(maxPopupWidth, m.width), min(maxPopupHeight, max(m.height-2, 1)))
+	width, height := ui.SignatureSize(sig, min(maxPopupWidth, m.width), min(maxPopupHeight, max(m.height-1-m.commandRows(), 1)))
 	layer, _ := m.placeOverlay(overlayBox{
 		width: width, height: height, x: cursor.X, cursorY: cursor.Y, z: 5, kind: "popup",
 		sides:  sides,
@@ -398,8 +397,8 @@ func (m Model) renderSignatureHelp(sh *editor.SignatureHelp, cursor *tea.Cursor,
 func (m Model) renderPromptCompletions(p *editor.Prompt) []*lipgloss.Layer {
 	var layers []*lipgloss.Layer
 	items := p.Completions()
-	rows := ui.PromptCompletionRows(items, m.width, min(maxPromptRows, max(m.height-2, 0)))
-	top := m.height - 1
+	top := m.promptArea().Y
+	rows := ui.PromptCompletionRows(items, m.width, min(maxPromptRows, max(top-1, 0)))
 	if rows > 0 {
 		top -= rows
 		layers = append(layers, lipgloss.NewLayer(ui.RenderPromptCompletions(items, p.Selected(), m.width, rows, m.theme)).Y(top).Z(7))
@@ -423,11 +422,11 @@ func (m Model) renderInfo(info *editor.Info) *lipgloss.Layer {
 	}
 
 	// Rows left above the statusline and command line, minus the border.
-	maxRows := max(m.height-4, 1)
+	maxRows := max(m.height-3-m.commandRows(), 1)
 	width, height := ui.InfoSize(info.Title, entries, maxRows)
 	width = min(width, m.width)
 	x := max(m.width-width, 0)
-	y := max(m.height-2-height, 0)
+	y := max(m.height-1-m.commandRows()-height, 0)
 
 	return lipgloss.NewLayer(ui.RenderInfo(info.Title, entries, maxRows, width, height, m.theme)).X(x).Y(y).Z(4)
 }

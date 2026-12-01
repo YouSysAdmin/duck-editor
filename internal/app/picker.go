@@ -95,7 +95,7 @@ func waitJob(ch <-chan editor.JobResult) tea.Cmd {
 // pickerArea is the centered box the picker occupies.
 func (m Model) pickerArea() editor.Rect {
 	// The statusline and the command line stay visible below it.
-	avail := max(m.height-2, 1)
+	avail := max(m.height-1-m.commandRows(), 1)
 	w := m.width * 9 / 10
 	h := avail * 9 / 10
 

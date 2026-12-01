@@ -60,12 +60,20 @@ type Editor struct {
 
 	// Gutters is a list of gutter names or a table with layout and
 	// line-numbers settings.
-	Gutters     any        `yaml:"gutters"`
-	Statusline  Statusline `yaml:"statusline"`
-	PopupBorder string     `yaml:"popup-border"`
-	Undercurl   bool       `yaml:"undercurl"`
-	Search      Search     `yaml:"search"`
-	ScrollLines int        `yaml:"scroll-lines"`
+	Gutters    any        `yaml:"gutters"`
+	Statusline Statusline `yaml:"statusline"`
+
+	// CommandLine places the prompt and messages: statusline draws them
+	// over the statusline of the focused view, bottom keeps a row for them.
+	CommandLine string `yaml:"command-line"`
+
+	// MessageTimeout is how many milliseconds a message stays, 0 keeps it
+	// until the next key. Errors always stay until the next key.
+	MessageTimeout int    `yaml:"message-timeout"`
+	PopupBorder    string `yaml:"popup-border"`
+	Undercurl      bool   `yaml:"undercurl"`
+	Search         Search `yaml:"search"`
+	ScrollLines    int    `yaml:"scroll-lines"`
 
 	// Mouse options.
 	Mouse             bool   `yaml:"mouse"`
@@ -350,12 +358,14 @@ func Default() Config {
 			Statusline: Statusline{
 				Left:                 []string{"mode", "spinner", "file-name", "read-only-indicator", "file-modification-indicator"},
 				Center:               []string{},
-				Right:                []string{"diagnostics", "selections", "register", "position", "file-encoding"},
+				Right:                []string{"pending-keys", "diagnostics", "selections", "register", "position", "file-encoding"},
 				Separator:            "│",
 				Mode:                 StatuslineMode{Normal: "NOR", Insert: "INS", Select: "SEL"},
 				Diagnostics:          []string{"warning", "error"},
 				WorkspaceDiagnostics: []string{"warning", "error"},
 			},
+			CommandLine:             "statusline",
+			MessageTimeout:          5000,
 			PopupBorder:             "all",
 			WorkspaceLspRoots:       []string{},
 			Search:                  Search{SmartCase: true, WrapAround: true, HighlightMatches: true},

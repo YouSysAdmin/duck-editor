@@ -419,10 +419,20 @@
 <text x="940.0" y="607.5" fill="#cdd6f4" textLength="42.0" lengthAdjust="spacingAndGlyphs"> dest</text>
 <text x="982.0" y="607.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">,</text>
 <text x="998.8" y="607.5" fill="#89b4fa" textLength="25.2" lengthAdjust="spacingAndGlyphs">pat</text>
-<rect x="16.0" y="612.0" width="504.5" height="18.5" fill="#181825"/>
-<rect x="528.4" y="612.0" width="496.1" height="18.5" fill="#181825"/>
-<text x="24.4" y="625.5" fill="#bac2de" font-weight="bold" textLength="25.2" lengthAdjust="spacingAndGlyphs">NOR</text>
-<text x="49.6" y="625.5" fill="#bac2de" textLength="470.4" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go                8 sels 201:10 </text>
+<text x="32.8" y="625.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">226</text>
+<text x="58.0" y="625.5" fill="#cdd6f4" textLength="117.6" lengthAdjust="spacingAndGlyphs">          conn</text>
+<text x="175.6" y="625.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
+<text x="184.0" y="625.5" fill="#89b4fa" textLength="16.8" lengthAdjust="spacingAndGlyphs">mu</text>
+<text x="200.8" y="625.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
+<text x="209.2" y="625.5" fill="#89b4fa" textLength="50.4" lengthAdjust="spacingAndGlyphs">Unlock</text>
+<text x="259.6" y="625.5" fill="#9399b2" textLength="16.8" lengthAdjust="spacingAndGlyphs">()</text>
 <text x="520.0" y="625.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="528.4" y="625.5" fill="#585b70" textLength="495.6" lengthAdjust="spacingAndGlyphs">       cmd/dk/remote.go                              68:16 </text>
+<text x="545.2" y="625.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 95</text>
+<text x="587.2" y="625.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
+<rect x="16.0" y="630.0" width="504.5" height="18.5" fill="#181825"/>
+<rect x="528.4" y="630.0" width="496.1" height="18.5" fill="#181825"/>
+<text x="24.4" y="643.5" fill="#bac2de" font-weight="bold" textLength="25.2" lengthAdjust="spacingAndGlyphs">NOR</text>
+<text x="49.6" y="643.5" fill="#bac2de" textLength="470.4" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go                8 sels 201:10 </text>
+<text x="520.0" y="643.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="528.4" y="643.5" fill="#585b70" textLength="495.6" lengthAdjust="spacingAndGlyphs">       cmd/dk/remote.go                              68:16 </text>
 </svg>

@@ -415,3 +415,22 @@ func TestPickerRowMarkAndStatus(t *testing.T) {
 		t.Fatalf("list without the column %q", got)
 	}
 }
+
+func TestStatuslineMessage(t *testing.T) {
+	t.Parallel()
+
+	th := DefaultTheme()
+	layout := StatuslineLayout{Left: []string{"mode"}, Right: []string{"pending-keys", "position"}}
+	s := Status{Mode: "NOR", Focused: true, Line: 1, Col: 1, PendingKeys: "g", Message: "saved"}
+
+	got := ansi.Strip(RenderStatusline(s, layout, 30, &th))
+	if got != " NOR saved             g 1:1 " {
+		t.Fatalf("message in the gap = %q", got)
+	}
+
+	s.Message = strings.Repeat("x", 40)
+	got = ansi.Strip(RenderStatusline(s, layout, 30, &th))
+	if !strings.HasPrefix(got, " xxx") || strings.Contains(got, "NOR") || ansi.StringWidth(got) != 30 {
+		t.Fatalf("long message over the line = %q", got)
+	}
+}

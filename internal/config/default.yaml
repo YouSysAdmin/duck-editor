@@ -113,7 +113,7 @@ editor:
   # file-line-ending, file-indent-style, file-type, diagnostics,
   # workspace-diagnostics, selections, primary-selection-length, position,
   # position-percentage, total-line-numbers, separator, spacer,
-  # version-control, register, current-working-directory.
+  # version-control, register, current-working-directory, pending-keys.
   statusline:
     left:
       - mode
@@ -123,6 +123,7 @@ editor:
       - file-modification-indicator
     center: []
     right:
+      - pending-keys
       - diagnostics
       - selections
       - register
@@ -141,6 +142,14 @@ editor:
     workspace-diagnostics:
       - warning
       - error
+
+  # Where the prompt and messages go: statusline draws them over the
+  # statusline of the focused view, bottom keeps a terminal row for them.
+  command-line: statusline
+
+  # Milliseconds a message stays, 0 keeps it until the next key. Errors
+  # stay until the next key.
+  message-timeout: 5000
 
   # Frames around menu (completion, code actions), popup (docs,
   # signatures), all or none.

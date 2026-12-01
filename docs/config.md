@@ -131,6 +131,8 @@ All options are under `editor`. The full list with defaults follows below.
 | `lsp.display-inlay-hints`   | show type and parameter hints from the server                                                                                                                                                                       |
 | `lsp.semantic-tokens`       | color the words the server knows the meaning of (a type, a builtin, a property) over the syntax colors, on by default                                                                                               |
 | `statusline`                | elements of the `left`, `center` and `right` parts                                                                                                                                                                  |
+| `command-line`              | `statusline` draws the prompt and messages over the statusline of the focused view, `bottom` keeps the last terminal row for them                                                                                   |
+| `message-timeout`           | milliseconds a message stays, `0` keeps it until the next key, errors always stay until the next key                                                                                                                |
 
 Statusline elements: `mode`, `spinner`, `file-name`, `file-base-name`,
 `file-absolute-path`, `file-modification-indicator`, `read-only-indicator`,
@@ -138,7 +140,8 @@ Statusline elements: `mode`, `spinner`, `file-name`, `file-base-name`,
 `diagnostics`, `workspace-diagnostics`, `selections`,
 `primary-selection-length`, `position`, `position-percentage`,
 `total-line-numbers`, `separator`, `spacer`, `version-control`, `register`,
-`current-working-directory`.
+`current-working-directory`, `pending-keys` (the keys of an unfinished
+binding or a count). `:messages` lists the recent messages.
 
 ## Every option
 
@@ -264,7 +267,7 @@ editor:
   # file-line-ending, file-indent-style, file-type, diagnostics,
   # workspace-diagnostics, selections, primary-selection-length, position,
   # position-percentage, total-line-numbers, separator, spacer,
-  # version-control, register, current-working-directory.
+  # version-control, register, current-working-directory, pending-keys.
   statusline:
     left:
       - mode
@@ -274,6 +277,7 @@ editor:
       - file-modification-indicator
     center: []
     right:
+      - pending-keys
       - diagnostics
       - selections
       - register
@@ -292,6 +296,14 @@ editor:
     workspace-diagnostics:
       - warning
       - error
+
+  # Where the prompt and messages go: statusline draws them over the
+  # statusline of the focused view, bottom keeps a terminal row for them.
+  command-line: statusline
+
+  # Milliseconds a message stays, 0 keeps it until the next key. Errors
+  # stay until the next key.
+  message-timeout: 5000
 
   # Frames around menu (completion, code actions), popup (docs,
   # signatures), all or none.

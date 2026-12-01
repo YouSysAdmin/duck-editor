@@ -96,16 +96,17 @@ func TestViewLayout(t *testing.T) {
 		}
 	}
 
-	if !strings.HasPrefix(lines[4], " NOR   test.txt") || !strings.HasSuffix(lines[4], " 1:1 ") || strings.Contains(lines[4], "sel") {
-		t.Errorf("statusline = %q", lines[4])
+	// No command line row, the statusline is the last one.
+	if strings.TrimSpace(lines[4]) != "" {
+		t.Errorf("row below the text = %q", lines[4])
 	}
 
-	if got := ansi.StringWidth(lines[4]); got != 30 {
+	if !strings.HasPrefix(lines[5], " NOR   test.txt") || !strings.HasSuffix(lines[5], " 1:1 ") || strings.Contains(lines[5], "sel") {
+		t.Errorf("statusline = %q", lines[5])
+	}
+
+	if got := ansi.StringWidth(lines[5]); got != 30 {
 		t.Errorf("statusline width = %d, want 30", got)
-	}
-
-	if strings.TrimSpace(lines[5]) != "" {
-		t.Errorf("command line = %q", lines[5])
 	}
 }
 
@@ -120,8 +121,8 @@ func TestCursorAndModes(t *testing.T) {
 	}
 
 	m = press(t, m, tea.Key{Code: 'i', Text: "i"})
-	if !strings.Contains(plainLines(m)[2], " INS ") {
-		t.Fatalf("statusline = %q", plainLines(m)[2])
+	if !strings.Contains(plainLines(m)[3], " INS ") {
+		t.Fatalf("statusline = %q", plainLines(m)[3])
 	}
 
 	if m.View().Cursor.Shape != tea.CursorBar {
@@ -191,7 +192,7 @@ func TestDisplayOptions(t *testing.T) {
 		t.Fatalf("newline glyph missing: %q", lines[1])
 	}
 
-	status := lines[len(lines)-2]
+	status := lines[len(lines)-1]
 	if !strings.Contains(status, "40%") || !strings.Contains(status, "text") || !strings.Contains(status, "│") {
 		t.Fatalf("statusline = %q", status)
 	}
@@ -270,7 +271,7 @@ func TestSoftWrapRowScrollAndVisualMoves(t *testing.T) {
 
 	// 13 text cells, every "aaaa bbbb cccc dddd" line wraps into two rows.
 	long := "aaaa bbbb cccc dddd"
-	m := newSized(t, strings.Repeat(long+"\n", 6), 20, 6)
+	m := newSized(t, strings.Repeat(long+"\n", 6), 20, 5)
 	on := true
 	m.Editor().Config.Editor.SoftWrap.Enable = &on
 	m.Editor().Config.Editor.Scrolloff = 0
@@ -770,5 +771,61 @@ func TestKeyHelpColumnStays(t *testing.T) {
 		if got := column(); got >= 0 && got != first {
 			t.Fatalf("descriptions moved from column %d to %d", first, got)
 		}
+	}
+}
+
+func TestPromptOverFocusedStatusline(t *testing.T) {
+	t.Parallel()
+
+	m := newSized(t, "abc\n", 40, 6)
+	m = press(t, m, tea.Key{Code: 'w', Mod: tea.ModCtrl}, tea.Key{Code: 'v', Text: "v"})
+	right := m.Editor().View().Area
+	m = typeText(t, m, ":wr")
+
+	lines := plainLines(m)
+	last := []rune(lines[5])
+	if !strings.HasPrefix(string(last[right.X:]), ":wr") {
+		t.Fatalf("prompt not in the focused statusline: %q", lines[5])
+	}
+
+	if !strings.Contains(string(last[:right.X]), "test.txt") {
+		t.Fatalf("the other statusline should stay: %q", lines[5])
+	}
+
+	cur := m.View().Cursor
+	if cur == nil || cur.Y != 5 || cur.X != right.X+3 {
+		t.Fatalf("prompt cursor = %+v, want (%d,5)", cur, right.X+3)
+	}
+}
+
+func TestMessageTimeout(t *testing.T) {
+	t.Parallel()
+
+	m := newSized(t, "abc\n", 40, 4)
+	m.Editor().SetStatus("hello")
+	next, _ := m.afterEditor()
+	m = next.(Model)
+	if !strings.Contains(plainLines(m)[3], "hello") {
+		t.Fatalf("message not in the statusline: %q", plainLines(m)[3])
+	}
+
+	seq, _ := m.Editor().TakeStatusTimer()
+	next, _ = m.Update(statusTimeoutMsg{seq: seq})
+	m = next.(Model)
+	if strings.Contains(plainLines(m)[3], "hello") {
+		t.Fatalf("message should be gone: %q", plainLines(m)[3])
+	}
+}
+
+func TestBottomCommandLine(t *testing.T) {
+	t.Parallel()
+
+	m := newSized(t, "abc\n", 30, 5)
+	m.Editor().Config.Editor.CommandLine = "bottom"
+	next, _ := m.afterEditor()
+	m = typeText(t, next.(Model), "/ab")
+	lines := plainLines(m)
+	if !strings.Contains(lines[3], "NOR") || !strings.HasPrefix(lines[4], "search:ab") {
+		t.Fatalf("bottom command line:\n%s", strings.Join(lines, "\n"))
 	}
 }

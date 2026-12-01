@@ -384,6 +384,7 @@ func init() {
 
 			return nil
 		}},
+		typedCommand{names: []string{"messages"}, doc: "Open the recent messages", run: openMessages},
 		typedCommand{names: []string{"log-open"}, doc: "Open the log file", run: func(cx *Context, _ []string) error {
 			path := LogFile()
 			if path == "" {

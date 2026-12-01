@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"time"
 	"unicode/utf8"
 
 	tea "charm.land/bubbletea/v2"
@@ -130,6 +131,10 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m.keyPress(msg)
 	case altTimeoutMsg:
 		return m.altTimeout(msg)
+	case statusTimeoutMsg:
+		m.editor.ClearStatus(msg.seq)
+
+		return m.afterEditor()
 	case tea.PasteMsg:
 		m.editor.HandlePaste(msg.Content)
 
@@ -202,6 +207,11 @@ func (m Model) afterEditor(next ...tea.Cmd) (tea.Model, tea.Cmd) {
 		cmds = append(cmds, tea.Suspend)
 	}
 
+	if seq, ok := m.editor.TakeStatusTimer(); ok && m.editor.Config.Editor.MessageTimeout > 0 {
+		wait := time.Duration(m.editor.Config.Editor.MessageTimeout) * time.Millisecond
+		cmds = append(cmds, tea.Tick(wait, func(time.Time) tea.Msg { return statusTimeoutMsg{seq: seq} }))
+	}
+
 	if req := m.editor.TakeExec(); req != nil {
 		cmd := termux.Command(context.Background(), req.Argv[0], req.Argv[1:]...)
 		cmd.Dir = req.Dir
@@ -210,6 +220,9 @@ func (m Model) afterEditor(next ...tea.Cmd) (tea.Model, tea.Cmd) {
 
 	return m, tea.Batch(cmds...)
 }
+
+// statusTimeoutMsg clears the message seq when it is still shown.
+type statusTimeoutMsg struct{ seq uint64 }
 
 // execDoneMsg reports that a program gave the terminal back.
 type execDoneMsg struct{ err error }
@@ -298,6 +311,27 @@ func (m Model) bufferlineRows() int {
 	return 0
 }
 
+// commandRows is how many terminal rows the command line keeps, none
+// when the prompt and messages go over the statusline.
+func (m Model) commandRows() int {
+	if m.editor.Config.Editor.CommandLine == "bottom" {
+		return 1
+	}
+
+	return 0
+}
+
+// promptArea is the row of the prompt and messages: the last terminal
+// row, or the statusline of the focused view.
+func (m Model) promptArea() editor.Rect {
+	v := m.editor.View()
+	if m.commandRows() > 0 || v == nil || v.Area.H <= 0 {
+		return editor.Rect{Y: max(m.height-1, 0), W: m.width, H: 1}
+	}
+
+	return editor.Rect{X: v.Area.X, Y: v.Area.Y + v.Area.H - 1 + m.bufferlineRows(), W: v.Area.W, H: 1}
+}
+
 // syncLayout gives the editor the rows left after the command line and
 // the bufferline.
 func (m Model) syncLayout() {
@@ -306,7 +340,7 @@ func (m Model) syncLayout() {
 	}
 
 	w, h := m.editor.Size()
-	want := max(m.height-1-m.bufferlineRows(), 0)
+	want := max(m.height-m.commandRows()-m.bufferlineRows(), 0)
 	if w != m.width || h != want {
 		m.editor.Resize(m.width, want)
 	}
@@ -342,11 +376,12 @@ func (m Model) View() tea.View {
 	}
 
 	cl := m.commandLine()
-	if rows := ui.MessageRows(cl, m.width, max(m.height/2, 1)); len(rows) > 1 {
+	area := m.promptArea()
+	if rows := ui.MessageRows(cl, area.W, max(min(m.height/2, area.Y+1), 1)); len(rows) > 1 {
 		// A message of several lines grows upwards over the view.
-		root.AddLayers(lipgloss.NewLayer(ui.RenderMessage(cl, rows, m.width, m.theme)).Y(m.height - len(rows)).Z(4))
-	} else {
-		root.AddLayers(lipgloss.NewLayer(ui.RenderCommandLine(cl, m.width, m.theme)).Y(m.height - 1).Z(1))
+		root.AddLayers(lipgloss.NewLayer(ui.RenderMessage(cl, rows, area.W, m.theme)).X(area.X).Y(max(area.Y-len(rows)+1, 0)).Z(4))
+	} else if m.commandRows() > 0 || cl.Prompt != "" {
+		root.AddLayers(lipgloss.NewLayer(ui.RenderCommandLine(cl, area.W, m.theme)).X(area.X).Y(area.Y).Z(6))
 	}
 
 	if ed.Prompt != nil && ed.Picker == nil {
@@ -418,8 +453,9 @@ func (m Model) View() tea.View {
 	v.BackgroundColor = m.theme.BackgroundColor()
 
 	if ed.Prompt != nil && ed.Picker == nil && ed.KeyHelp == nil {
+		area := m.promptArea()
 		col := lipgloss.Width(ed.Prompt.Prefix) + lipgloss.Width(ed.Prompt.DisplayCursor()) - m.promptShift()
-		v.Cursor = tea.NewCursor(col, m.height-1)
+		v.Cursor = tea.NewCursor(area.X+col, area.Y)
 		v.Cursor.Shape = tea.CursorBar
 
 		return v
@@ -867,7 +903,16 @@ func (m Model) status(v *editor.View, doc *editor.Document, focused bool) ui.Sta
 		register = string(ed.SelectedRegister)
 	}
 
+	var message ui.Status
+	if focused && m.commandRows() == 0 {
+		st := ed.Status()
+		message = ui.Status{Message: st.Text, MessageError: st.IsError, PendingKeys: m.pendingKeys()}
+	}
+
 	return ui.Status{
+		PendingKeys:          message.PendingKeys,
+		Message:              message.Message,
+		MessageError:         message.MessageError,
 		Mode:                 mode,
 		ModeKind:             kind,
 		Focused:              focused,
@@ -906,7 +951,7 @@ func (m Model) promptShift() int {
 		return 0
 	}
 
-	return max(lipgloss.Width(p.Prefix)+lipgloss.Width(p.DisplayCursor())-(m.width-1), 0)
+	return max(lipgloss.Width(p.Prefix)+lipgloss.Width(p.DisplayCursor())-(m.promptArea().W-1), 0)
 }
 
 func (m Model) commandLine() ui.CommandLine {
@@ -922,18 +967,30 @@ func (m Model) commandLine() ui.CommandLine {
 		c.IsError = st.IsError
 	}
 
+	if m.commandRows() > 0 {
+		c.PendingKeys = m.pendingKeys()
+	}
+
+	return c
+}
+
+// pendingKeys shows the keys of an unfinished binding or the count.
+func (m Model) pendingKeys() string {
+	ed := m.editor
 	if keys := ed.PendingKeys(); len(keys) > 0 {
 		parts := make([]string, len(keys))
 		for i, k := range keys {
 			parts[i] = k.String()
 		}
 
-		c.PendingKeys = strings.Join(parts, "")
-	} else if ed.Count() > 0 {
-		c.PendingKeys = strconv.Itoa(ed.Count())
+		return strings.Join(parts, "")
 	}
 
-	return c
+	if ed.Count() > 0 {
+		return strconv.Itoa(ed.Count())
+	}
+
+	return ""
 }
 
 // mouse forwards a terminal mouse event to the editor in editor area

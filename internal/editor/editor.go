@@ -97,6 +97,13 @@ type Editor struct {
 	count  int
 	status Status
 
+	// statusSeq numbers the messages so a timeout clears only its own.
+	statusSeq   uint64
+	statusTimer bool
+
+	// messages keeps the recent messages for :messages.
+	messages []Status
+
 	onNextKey func(cx *Context, key keymap.Key)
 	Prompt    *Prompt
 
@@ -325,13 +332,55 @@ func (e *Editor) Status() Status {
 
 // SetStatus shows an informational message.
 func (e *Editor) SetStatus(format string, args ...any) {
-	e.status = Status{Text: fmt.Sprintf(format, args...)}
+	e.showStatus(Status{Text: fmt.Sprintf(format, args...)})
 }
 
 // SetError shows an error message.
 func (e *Editor) SetError(format string, args ...any) {
 	e.logf("error: "+format, args...)
-	e.status = Status{Text: fmt.Sprintf(format, args...), IsError: true}
+	e.showStatus(Status{Text: fmt.Sprintf(format, args...), IsError: true})
+}
+
+// maxMessages is how many messages :messages keeps.
+const maxMessages = 200
+
+func (e *Editor) showStatus(st Status) {
+	e.status = st
+	e.statusSeq++
+	e.statusTimer = !st.IsError && st.Text != ""
+	if st.Text == "" {
+		return
+	}
+
+	if n := len(e.messages); n > 0 && e.messages[n-1] == st {
+		return
+	}
+
+	e.messages = append(e.messages, st)
+	if len(e.messages) > maxMessages {
+		e.messages = slices.Delete(e.messages, 0, len(e.messages)-maxMessages)
+	}
+}
+
+// TakeStatusTimer reports a new message that should go away after the
+// message timeout, once per message.
+func (e *Editor) TakeStatusTimer() (uint64, bool) {
+	ok := e.statusTimer
+	e.statusTimer = false
+
+	return e.statusSeq, ok
+}
+
+// ClearStatus removes the message seq when it is still shown.
+func (e *Editor) ClearStatus(seq uint64) {
+	if seq == e.statusSeq {
+		e.status = Status{}
+	}
+}
+
+// Messages returns the recent messages, the oldest first.
+func (e *Editor) Messages() []Status {
+	return e.messages
 }
 
 // pickerPageSize approximates the visible rows of the picker list.
