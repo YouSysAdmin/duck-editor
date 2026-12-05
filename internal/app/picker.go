@@ -106,7 +106,9 @@ func (m Model) pickerArea() editor.Rect {
 func (m Model) pickerLayout(p *editor.Picker) ui.PickerLayout {
 	area := m.pickerArea()
 
-	return ui.NewPickerLayout(area.W, area.H, p.Previews() && area.W > ui.MinPreviewWidth)
+	height := ui.PickerBoxHeight(area.H, m.editor.PickerHints())
+
+	return ui.NewPickerLayout(area.W, height, p.Previews() && area.W > ui.MinPreviewWidth)
 }
 
 // renderPicker draws the picker overlay and returns its layer and the
@@ -131,6 +133,7 @@ func (m Model) renderPicker(p *editor.Picker) (*lipgloss.Layer, *tea.Cursor) {
 		Matched: len(matches),
 		Total:   len(p.Items()),
 		Rows:    rows,
+		Hints:   m.editor.PickerHints(),
 	}
 	if layout.PreviewBox > 0 {
 		view.Preview, view.PreviewTitle = m.renderPreview(p, layout.PreviewWidth, layout.PreviewHeight)

@@ -83,6 +83,8 @@ a `*`, the title counts them and `ret` opens all marked files at once.
 ## File explorer
 
 The explorer lists one directory, directories first, `../` on top.
+A row below it names the main keys of the explorer, as they are bound,
+the ones that do not fit the width are left out.
 `space .` opens it on the directory of the buffer with its file
 selected. Listings load in the background, so a slow remote host never
 holds up the editor, and the explorer selects the entry chosen last

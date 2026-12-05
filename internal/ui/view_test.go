@@ -434,3 +434,28 @@ func TestStatuslineMessage(t *testing.T) {
 		t.Fatalf("long message over the line = %q", got)
 	}
 }
+
+// TestRenderPickerHints puts the hints in a row below the panes and
+// leaves out the ones that do not fit.
+func TestRenderPickerHints(t *testing.T) {
+	t.Parallel()
+
+	th := DefaultTheme()
+	v := PickerView{
+		Width: 30, Height: 7, Title: "Explorer",
+		Hints: []KeyHint{{"A-n", "new"}, {"A-r", "rename"}, {"A-c", "copy"}},
+	}
+	lines := splitPlain(RenderPicker(v, &th))
+	want := []string{
+		"┌─ Explorer ─────────────────┐",
+		"│                        0/0 │",
+		"│────────────────────────────│",
+		"│                            │",
+		"│                            │",
+		"└────────────────────────────┘",
+		"  A-n new  A-r rename         ",
+	}
+	if strings.Join(lines, "\n") != strings.Join(want, "\n") {
+		t.Fatalf("picker:\n%s\nwant:\n%s", strings.Join(lines, "\n"), strings.Join(want, "\n"))
+	}
+}

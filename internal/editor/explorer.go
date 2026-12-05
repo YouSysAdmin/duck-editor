@@ -13,6 +13,8 @@ import (
 	"unicode"
 
 	"github.com/YouSysAdmin/duck-editor/internal/host"
+	"github.com/YouSysAdmin/duck-editor/internal/keymap"
+	"github.com/YouSysAdmin/duck-editor/internal/ui"
 	"github.com/YouSysAdmin/duck-editor/internal/vcs"
 	"github.com/YouSysAdmin/duck-editor/internal/walk"
 )
@@ -308,6 +310,48 @@ func (x *explorer) pick(cx *Context, item PickerItem, action PickerAction) {
 	default:
 		openItem(cx, item, action)
 	}
+}
+
+// explorerHints are the picker actions the hint row of the explorer
+// names, in the order shown.
+var explorerHints = []struct{ action, label string }{
+	{"picker_create", "new"},
+	{"picker_rename", "rename"},
+	{"picker_copy", "copy"},
+	{"picker_remove", "delete"},
+	{"picker_toggle_mark", "mark"},
+	{"picker_key_help", "keys"},
+	{"picker_parent", "up"},
+	{"picker_toggle_all", "all"},
+	{"picker_toggle_recursive", "files"},
+}
+
+// PickerHints lists the main keys of the open explorer with what they
+// do, nil for other pickers. Each action shows its first binding,
+// unbound actions are left out.
+func (e *Editor) PickerHints() []ui.KeyHint {
+	p := e.Picker
+	if p == nil || p.explorer == nil {
+		return nil
+	}
+
+	keys := e.Keymaps.Map(keymap.Picker).Bindings()
+	hints := make([]ui.KeyHint, 0, len(explorerHints))
+	for _, h := range explorerHints {
+		bound := keys[h.action]
+		if len(bound) == 0 {
+			continue
+		}
+
+		label := h.label
+		if h.action == "picker_rename" && len(p.marks) > 0 {
+			label = "move"
+		}
+
+		hints = append(hints, ui.KeyHint{Key: bound[0], Label: label})
+	}
+
+	return hints
 }
 
 // up lists the parent directory with the current one selected.

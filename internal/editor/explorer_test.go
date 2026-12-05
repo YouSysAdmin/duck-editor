@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/YouSysAdmin/duck-editor/internal/host"
+	"github.com/YouSysAdmin/duck-editor/internal/ui"
 )
 
 // explorerTree creates files below a temporary directory, a name ending
@@ -450,5 +451,29 @@ func TestExplorerSkipsGitOutsideRepository(t *testing.T) {
 
 	if n := runs.Load(); n != 0 {
 		t.Fatalf("%d commands run outside a repository", n)
+	}
+}
+
+// TestExplorerHints names the bound keys of the explorer actions and
+// marks turn rename into move.
+func TestExplorerHints(t *testing.T) {
+	t.Parallel()
+
+	dir := explorerTree(t, "a.txt", "b.txt")
+	e := newTestEditor(t, "#[x|]#")
+	if e.PickerHints() != nil {
+		t.Fatal("hints without a picker")
+	}
+
+	fileExplorer(&Context{Editor: e}, dir)
+	runJobs(e)
+	hints := e.PickerHints()
+	if len(hints) < 4 || hints[0] != (ui.KeyHint{Key: "A-n", Label: "new"}) || hints[3] != (ui.KeyHint{Key: "C-x", Label: "delete"}) {
+		t.Fatalf("hints %+v", hints)
+	}
+
+	e.feed(t, "a.txt<A-space>")
+	if hints := e.PickerHints(); hints[1].Label != "move" {
+		t.Fatalf("hints with marks %+v", hints)
 	}
 }

@@ -80,6 +80,25 @@ type PickerView struct {
 	// They are PickerLayout.PreviewWidth wide.
 	Preview      []string
 	PreviewTitle string
+
+	// Hints are keys shown in a row below the panes, nil for none.
+	Hints []KeyHint
+}
+
+// KeyHint names a key and what it does, for a row of hints.
+type KeyHint struct {
+	Key   string
+	Label string
+}
+
+// PickerBoxHeight is the height the panes keep of a picker of height
+// rows, the hint row takes one when there are hints.
+func PickerBoxHeight(height int, hints []KeyHint) int {
+	if len(hints) == 0 {
+		return height
+	}
+
+	return max(height-1, 0)
 }
 
 // MinPreviewWidth is the picker width below which the preview hides.
@@ -127,19 +146,54 @@ func NewPickerLayout(width, height int, preview bool) PickerLayout {
 	return l
 }
 
-// RenderPicker draws the overlay box.
+// RenderPicker draws the overlay box, with the hint row below it when
+// there are hints.
 func RenderPicker(v PickerView, th *Theme) string {
+	height := PickerBoxHeight(v.Height, v.Hints)
+	boxes := renderPickerPanes(v, height, th)
+	if height == v.Height {
+		return boxes
+	}
+
+	return boxes + "\n" + renderHints(v.Hints, v.Width, th)
+}
+
+// renderHints lays out the hints in one row of width cells, the ones
+// that do not fit are left out.
+func renderHints(hints []KeyHint, width int, th *Theme) string {
+	bg := th.Picker
+	key, label := bg.Patch(th.PickerTitle), bg.Patch(th.TextInactive)
+	var sb strings.Builder
+	used := 0
+	for _, h := range hints {
+		w := 2 + lipgloss.Width(h.Key) + 1 + lipgloss.Width(h.Label)
+		if used+w > width {
+			break
+		}
+
+		sb.WriteString(th.Render(bg, "  ") + th.Render(key, h.Key) + th.Render(label, " "+h.Label))
+		used += w
+	}
+
+	sb.WriteString(th.Render(bg, strings.Repeat(" ", max(width-used, 0))))
+
+	return sb.String()
+}
+
+// renderPickerPanes draws the list pane and the preview pane height rows
+// high.
+func renderPickerPanes(v PickerView, height int, th *Theme) string {
 	bg := th.Picker
 	base := bg.Patch(th.Text)
 	border := bg.Patch(th.PickerBorder)
-	l := NewPickerLayout(v.Width, v.Height, v.Preview != nil)
+	l := NewPickerLayout(v.Width, height, v.Preview != nil)
 
 	counter := strconv.Itoa(v.Matched) + "/" + strconv.Itoa(v.Total)
 	if v.Loading {
 		counter = "~" + counter
 	}
 
-	list := make([]string, 0, v.Height)
+	list := make([]string, 0, height)
 	list = append(list, boxTop(v.Title, l.ListBox, th, border, bg.Patch(th.PickerTitle)))
 	list = append(list, boxRow(pickerPrompt(v.Query, counter, l.ListWidth, th, base), th, border, base))
 	list = append(list, th.Render(border, "│")+th.Render(base.Patch(th.Separator), strings.Repeat("─", max(l.ListBox-2, 0)))+th.Render(border, "│"))
@@ -161,7 +215,7 @@ func RenderPicker(v PickerView, th *Theme) string {
 	// The preview shows document text, so its pane uses the editor
 	// background.
 	docBase := th.Base()
-	preview := make([]string, 0, v.Height)
+	preview := make([]string, 0, height)
 	preview = append(preview, boxTop(truncateStart(v.PreviewTitle, l.PreviewBox-6), l.PreviewBox, th, border, bg.Patch(th.PickerTitle)))
 	for i := range l.PreviewHeight {
 		line := ""
