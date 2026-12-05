@@ -15,10 +15,11 @@ const (
 	Menu
 	Completion
 	Popup
+	FileTree
 )
 
 // modeNames are the config names of the modes.
-var modeNames = []string{"normal", "select", "insert", "picker", "prompt", "menu", "completion", "popup"}
+var modeNames = []string{"normal", "select", "insert", "picker", "prompt", "menu", "completion", "popup", "file-tree"}
 
 // String returns the config name of the mode.
 func (m Mode) String() string {

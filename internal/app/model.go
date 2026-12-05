@@ -393,9 +393,11 @@ func (m Model) View() tea.View {
 			continue
 		}
 
-		root.AddLayers(lipgloss.NewLayer(m.renderView(v, id == ed.Focus)).X(v.Area.X).Y(v.Area.Y + top).Z(1))
+		root.AddLayers(lipgloss.NewLayer(m.renderView(v, id == ed.Focus && !ed.FileTreeFocused())).X(v.Area.X).Y(v.Area.Y + top).Z(1))
 		root.AddLayers(m.cursorDiagnostics(v, top)...)
 	}
+
+	root.AddLayers(m.renderFileTree(top)...)
 
 	for _, b := range ed.Tree.Borders() {
 		border := strings.TrimSuffix(strings.Repeat(m.theme.Render(m.theme.Background.Patch(m.theme.Window), "│")+"\n", b.H), "\n")
@@ -420,6 +422,11 @@ func (m Model) View() tea.View {
 	}
 
 	cursor := m.textCursor()
+	if ed.FileTreeFocused() {
+		// The selected row of the panel shows where the keys go.
+		cursor = nil
+	}
+
 	// The signature sits above the cursor row, or below it, but never on
 	// the side the completion menu took.
 	sigSides := []overlaySide{sideAbove, sideBelow}

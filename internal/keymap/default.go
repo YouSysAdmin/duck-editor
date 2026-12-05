@@ -286,6 +286,7 @@ func Default() map[Mode]*Trie {
 			b("f", "file_picker"),
 			b("F", "file_picker_in_current_buffer_directory"),
 			b("e", "file_explorer"),
+			b("E", "toggle_file_tree"),
 			b(".", "file_explorer_in_current_buffer_directory"),
 			b("b", "buffer_picker"),
 			b("j", "jumplist_picker"),

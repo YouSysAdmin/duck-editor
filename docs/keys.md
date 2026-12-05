@@ -291,6 +291,7 @@ After `space`.
 | `f`   | Open file picker                                                                 |
 | `F`   | Open file picker at current buffer's directory                                   |
 | `e`   | Open file explorer in workspace root                                             |
+| `E`   | Show the file tree with the focus, focus it, or hide it when focused             |
 | `.`   | Open file explorer at current buffer's directory                                 |
 | `b`   | Open buffer picker                                                               |
 | `j`   | Open jumplist picker                                                             |
@@ -546,3 +547,40 @@ The explorer actions go up and open in the file explorer only,
 | `C-u` | `popup_scroll_up`   | Scroll up       |
 
 <!-- END popup -->
+
+### File tree
+
+Keys of the file tree panel while it has the focus. A key bound to
+nothing here that starts a key sequence in normal mode, such as `space`
+or `C-w`, and `:` work as in normal mode.
+
+<!-- BEGIN file-tree -->
+
+| Keys             | Action              | Does                                                                                          |
+| ---------------- | ------------------- | --------------------------------------------------------------------------------------------- |
+| `j` `down` `C-n` | `tree_next`         | Select the next entry                                                                         |
+| `k` `up` `C-p`   | `tree_prev`         | Select the previous entry                                                                     |
+| `pagedown` `C-d` | `tree_page_down`    | Move the selection a page down                                                                |
+| `pageup` `C-u`   | `tree_page_up`      | Move the selection a page up                                                                  |
+| `g` `home`       | `tree_first`        | Select the first entry                                                                        |
+| `G` `end`        | `tree_last`         | Select the last entry                                                                         |
+| `ret` `o`        | `tree_open`         | Open the selected file, or expand or collapse the selected directory                          |
+| `C-s`            | `tree_open_hsplit`  | Open the selected file in a horizontal split                                                  |
+| `C-v`            | `tree_open_vsplit`  | Open the selected file in a vertical split                                                    |
+| `l` `right`      | `tree_expand`       | Expand the selected directory, or step into it when it is expanded, or open the selected file |
+| `h` `left`       | `tree_collapse`     | Collapse the selected directory, or select its parent                                         |
+| `H`              | `tree_collapse_all` | Collapse every directory                                                                      |
+| `a` `A-n`        | `tree_create`       | Create a file, or a directory ending in a slash, in the selected directory                    |
+| `r` `A-r`        | `tree_rename`       | Rename the selected entry, or move the marked ones                                            |
+| `c` `A-c`        | `tree_copy`         | Copy the selected entry, or the marked ones                                                   |
+| `d` `C-x`        | `tree_remove`       | Delete the selected or marked entries                                                         |
+| `m` `A-space`    | `tree_toggle_mark`  | Mark or unmark the selected entry                                                             |
+| `I` `C-i`        | `tree_toggle_all`   | Show or hide the files the file-picker options leave out                                      |
+| `R`              | `tree_refresh`      | List the expanded directories again                                                           |
+| `.`              | `tree_reveal`       | Select the file of the focused buffer                                                         |
+| `e`              | `tree_explorer`     | Open the explorer on the selected directory                                                   |
+| `esc`            | `tree_unfocus`      | Give the focus back to the view                                                               |
+| `q`              | `tree_close`        | Hide the file tree                                                                            |
+| `F1` `?`         | `tree_key_help`     | Show the keys of the file tree                                                                |
+
+<!-- END file-tree -->

@@ -110,6 +110,11 @@ type Editor struct {
 	// Dialog is a modal question over everything, it takes every key.
 	Dialog *Dialog
 
+	// FileTree is the file panel beside the views, nil until first shown.
+	// treeFocus gives it the keys, Focus keeps the view to go back to.
+	FileTree  *FileTree
+	treeFocus bool
+
 	// Picker is the active overlay, LastPicker reopens with space '.
 	Picker     *Picker
 	LastPicker *Picker
@@ -316,7 +321,7 @@ func (e *Editor) layout() {
 		return
 	}
 
-	e.Tree.Resize(Rect{X: 0, Y: 0, W: e.width, H: e.height})
+	e.Tree.Resize(e.splitFileTree(Rect{X: 0, Y: 0, W: e.width, H: e.height}))
 	for id, v := range e.Views {
 		v.Area = e.Tree.Area(id)
 	}
@@ -574,6 +579,8 @@ func (e *Editor) HandleKey(key keymap.Key) {
 		e.Picker.handleKey(cx, key, e.pickerPageSize())
 	case e.Prompt != nil:
 		e.Prompt.handleKey(cx, key)
+	case e.FileTreeFocused():
+		e.FileTree.handleKey(cx, key)
 	case e.Completion != nil && e.Mode == Insert && !e.tabSupersedesMenu(key) && e.Completion.handleKey(cx, key):
 		// handled by the completion menu
 	case e.Mode == Insert:

@@ -130,10 +130,14 @@ func (e *Editor) focusView(id ViewID) {
 	}
 
 	e.Focus = id
+	e.treeFocus = false
 	doc := e.Docs[v.DocID]
 	doc.focused = id
 	e.accessClock++
 	doc.lastAccess = e.accessClock
+	if e.FileTree != nil {
+		e.FileTree.follow(e, false)
+	}
 }
 
 // onDocumentChange maps the jumplists of all views through a change and

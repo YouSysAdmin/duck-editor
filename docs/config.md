@@ -52,7 +52,7 @@ Nested options are written with dots. `tab` completes option names.
 ## Key bindings
 
 `keys` maps a mode (`normal`, `select`, `insert`) or an overlay
-(`picker`, `prompt`, `menu`, `completion`, `popup`) to bindings, merged
+(`picker`, `prompt`, `menu`, `completion`, `popup`, `file-tree`) to bindings, merged
 over the defaults. A binding is one of:
 
 ```yaml
@@ -108,6 +108,7 @@ All options are under `editor`. The full list with defaults follows below.
 | `cursorline` `cursorcolumn` | highlight the cursor line or column                                                                                                                                                                                 |
 | `rulers`                    | columns to mark, such as `[80, 120]`                                                                                                                                                                                |
 | `bufferline`                | `never`, `always` or `multiple` (when more than one buffer is open)                                                                                                                                                 |
+| `file-tree`                 | `width`, `side` (`left` or `right`), `show-on-start` and `follow-current-file` of the file tree panel                                                                                                               |
 | `cursor-shape`              | `normal`, `insert`, `select` mapped to `block`, `bar`, `underline` or `hidden`                                                                                                                                      |
 | `popup-border`              | frames around `menu` (completion, code actions), `popup` (docs, signatures), `all` or `none`                                                                                                                        |
 | `gutters`                   | list from `diagnostics`, `spacer`, `line-numbers`, `diff`, the default is all of them                                                                                                                               |
@@ -177,6 +178,13 @@ editor:
     git-ignore: true # honor .gitignore files
     git-exclude: true # honor .git/info/exclude
     max-depth: 0 # directory depth limit, 0 for none
+
+  # The file tree panel beside the views, space E shows and hides it.
+  file-tree:
+    width: 30 # columns, at most half the screen
+    side: left # left or right
+    show-on-start: false
+    follow-current-file: true # select the file of the focused buffer
 
   # Insert the closing bracket or quote: true, false, or a table of open to
   # close characters such as { "(": ")", "<": ">" }.
@@ -432,8 +440,8 @@ editor:
 # Key bindings per mode (normal, select, insert), merged over the defaults.
 # A binding is a command, a list of commands, a menu of further keys, or
 # { name, command } with a name for the key menu. no_op removes a binding.
-# The overlays picker, prompt, menu, completion and popup bind single keys
-# to their actions, such as picker: { A-a: picker_toggle_all }.
+# The overlays picker, prompt, menu, completion, popup and file-tree bind
+# single keys to their actions, such as picker: { A-a: picker_toggle_all }.
 # keys:
 #   normal:
 #     C-s: ":w"

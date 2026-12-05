@@ -590,6 +590,10 @@ func session(h host.Host, workDir, wsDir string, start sessionStart) error {
 
 	ed.ConnectHost = connectWorkspace
 	ed.Place = sessionPlace(h, start)
+	if !ed.RestoreFileTree() && ed.Config.Editor.FileTree.ShowOnStart {
+		ed.ShowFileTree()
+	}
+
 	switch {
 	case startPicker != "":
 		ed.Run(startPicker)

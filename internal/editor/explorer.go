@@ -4,7 +4,6 @@ import (
 	"cmp"
 	"context"
 	"errors"
-	"fmt"
 	"io/fs"
 	"path/filepath"
 	"slices"
@@ -390,13 +389,13 @@ func (x *explorer) handleAction(cx *Context, action string) bool {
 
 		x.createFromQuery(cx)
 	case "picker_remove":
-		x.confirmDelete(cx)
+		x.fileOps().confirmDelete(cx)
 	case "picker_create":
-		x.askCreate(cx)
+		x.fileOps().askCreate(cx, string(p.query))
 	case "picker_rename":
-		x.askMove(cx, false)
+		x.fileOps().askMove(cx, false)
 	case "picker_copy":
-		x.askMove(cx, true)
+		x.fileOps().askMove(cx, true)
 	default:
 		return false
 	}
@@ -484,21 +483,6 @@ func (x *explorer) recursive(cx *Context) {
 	}
 }
 
-// resolve turns typed input into a path, relative to the listed
-// directory, ~ for home.
-func (x *explorer) resolve(input string) (string, error) {
-	path, err := host.ExpandHome(x.host, strings.TrimSpace(input))
-	if err != nil {
-		return "", err
-	}
-
-	if !filepath.IsAbs(path) {
-		path = filepath.Join(x.dir, path)
-	}
-
-	return filepath.Clean(path), nil
-}
-
 // childOf names the entry of dir that holds path, path itself when it
 // lies elsewhere.
 func childOf(dir, path string) string {
@@ -512,19 +496,45 @@ func childOf(dir, path string) string {
 	return filepath.Join(dir, first)
 }
 
-// targets are the entries an operation acts on: the marked ones, or
+// targets are the paths an operation acts on: the marked entries, or
 // the selected one.
-func (x *explorer) targets() []PickerItem {
+func (x *explorer) targets() []string {
 	p := x.picker
 	if len(p.marks) > 0 {
-		return slices.Clone(p.marks)
+		paths := make([]string, len(p.marks))
+		for i, m := range p.marks {
+			paths[i] = m.Path
+		}
+
+		return paths
 	}
 
 	if item, ok := p.Selected(); ok && item.Label != "../" {
-		return []PickerItem{item}
+		return []string{item.Path}
 	}
 
 	return nil
+}
+
+// fileOps changes files of the explorer, which stays open and lists its
+// directory again after a change.
+func (x *explorer) fileOps() *fileOps {
+	return &fileOps{
+		host:    x.host,
+		asRoot:  x.asRoot,
+		dir:     func() string { return x.dir },
+		targets: x.targets,
+		start:   func(*Editor) { x.picker.Loading = true },
+		finish: func(e *Editor, sel string, err error) {
+			if err == nil {
+				x.picker.marks = nil
+			}
+
+			if e.Picker == x.picker {
+				x.goTo(e, x.dir, childOf(x.dir, sel))
+			}
+		},
+	}
 }
 
 // createFromQuery opens a new file named by the filter, nothing listed
@@ -533,7 +543,8 @@ func (x *explorer) targets() []PickerItem {
 func (x *explorer) createFromQuery(cx *Context) {
 	e := cx.Editor
 	input := string(x.picker.query)
-	path, err := x.resolve(input)
+	ops := x.fileOps()
+	path, err := ops.resolve(input)
 	if err != nil {
 		e.SetError("%v", err)
 
@@ -541,7 +552,7 @@ func (x *explorer) createFromQuery(cx *Context) {
 	}
 
 	if strings.HasSuffix(input, "/") {
-		x.run(e, "create "+input, path, func(ctx context.Context) error { return x.mkdir(ctx, path) }, nil)
+		ops.run(e, "create "+input, path, func(ctx context.Context) error { return ops.mkdir(ctx, path) }, nil)
 		x.dir = path
 
 		return
@@ -558,239 +569,4 @@ func (x *explorer) createFromQuery(cx *Context) {
 
 	openItem(cx, PickerItem{Path: path, Line: -1}, PickerOpen)
 	e.SetStatus("new file %s, written on save", e.displayDir(path))
-}
-
-// ask opens a dialog over the explorer with value typed in. fn runs on
-// the input, leaving the dialog keeps the explorer as it was.
-func (x *explorer) ask(cx *Context, title, label, value, verb string, fn func(e *Editor, input string)) {
-	cx.Editor.openInputDialog(title, label, value, verb, func(cx *Context, input string) {
-		fn(cx.Editor, input)
-	})
-}
-
-// askCreate asks for the name of a new file, or of a directory when it
-// ends in a slash, and creates it with missing parents.
-func (x *explorer) askCreate(cx *Context) {
-	x.ask(cx, "Create", "name: ", string(x.picker.query), "create", func(e *Editor, input string) {
-		path, err := x.resolve(input)
-		if err != nil {
-			e.SetError("%v", err)
-
-			return
-		}
-
-		dir := strings.HasSuffix(input, "/")
-		x.run(e, "create "+input, path, func(ctx context.Context) error {
-			if found, _ := x.host.Exists([]string{path}); len(found) == 1 && found[0] {
-				return fmt.Errorf("%s exists", path)
-			}
-
-			if dir {
-				return x.mkdir(ctx, path)
-			}
-
-			if err := x.mkdir(ctx, filepath.Dir(path)); err != nil {
-				return err
-			}
-
-			if x.asRoot {
-				return x.tool(ctx, "touch", "--", path)
-			}
-
-			return x.host.WriteFile(path, nil, false)
-		}, nil)
-	})
-}
-
-// askMove asks where the targets go and moves or copies them there.
-// One entry takes a new name, several go into a directory.
-func (x *explorer) askMove(cx *Context, copying bool) {
-	targets := x.targets()
-	if len(targets) == 0 {
-		return
-	}
-
-	verb, title := "rename", "Rename"
-	if copying {
-		verb, title = "copy", "Copy"
-	}
-
-	label, value := "to: ", strings.TrimSuffix(displayPath(x.dir, targets[0].Path), "/")
-	if len(targets) > 1 {
-		if !copying {
-			verb, title = "move", "Move"
-		}
-
-		label = fmt.Sprintf("%d entries to: ", len(targets))
-		value = x.dir + string(filepath.Separator)
-	}
-
-	x.ask(cx, title, label, value, verb, func(e *Editor, input string) {
-		dest, err := x.resolve(input)
-		if err != nil {
-			e.SetError("%v", err)
-
-			return
-		}
-
-		var moved [][2]string
-		into := len(targets) > 1 || isDir(x.host, dest)
-		op := func(ctx context.Context) error {
-			if into {
-				if err := x.mkdir(ctx, dest); err != nil {
-					return err
-				}
-			}
-
-			for _, t := range targets {
-				to := dest
-				if into {
-					to = filepath.Join(dest, filepath.Base(t.Path))
-				}
-
-				if to == t.Path {
-					continue
-				}
-
-				if found, _ := x.host.Exists([]string{to}); len(found) == 1 && found[0] {
-					return fmt.Errorf("%s exists", to)
-				}
-
-				if err := x.mkdir(ctx, filepath.Dir(to)); err != nil {
-					return err
-				}
-
-				if err := x.transfer(ctx, t.Path, to, copying); err != nil {
-					return err
-				}
-
-				moved = append(moved, [2]string{t.Path, to})
-			}
-
-			return nil
-		}
-		done := func(e *Editor) {
-			if copying {
-				return
-			}
-
-			for _, m := range moved {
-				e.followMove(x.host, m[0], m[1])
-			}
-		}
-		sel := dest
-		if into && len(targets) == 1 {
-			sel = filepath.Join(dest, filepath.Base(targets[0].Path))
-		}
-
-		x.run(e, verb, sel, op, done)
-	})
-}
-
-// displayPath shows path relative to dir when it lies inside.
-func displayPath(dir, path string) string {
-	if rel, ok := RelativeTo(dir, path); ok {
-		return rel
-	}
-
-	return path
-}
-
-// confirmDelete asks before removing the targets with everything below
-// them.
-func (x *explorer) confirmDelete(cx *Context) {
-	targets := x.targets()
-	if len(targets) == 0 {
-		return
-	}
-
-	e := cx.Editor
-	what := strings.TrimSuffix(targets[0].Label, "/")
-	if len(targets) > 1 {
-		what = fmt.Sprintf("%d entries", len(targets))
-	}
-
-	yes := func(cx *Context) {
-		x.run(cx.Editor, "delete", "", func(ctx context.Context) error {
-			for _, t := range targets {
-				if err := x.tool(ctx, "rm", "-r", "--", t.Path); err != nil {
-					return err
-				}
-			}
-
-			return nil
-		}, nil)
-	}
-	no := func(cx *Context) { cx.Editor.SetStatus("not deleted") }
-	e.openQuestion("Delete", "delete "+what+"?", yes, no)
-}
-
-// run changes the files in the background while the explorer stays
-// open, then lists the directory again with the entry holding sel
-// selected, unless the explorer was closed meanwhile. done runs first
-// on the editor, also after an error.
-func (x *explorer) run(e *Editor, what, sel string, op func(ctx context.Context) error, done func(e *Editor)) {
-	x.picker.Loading = true
-	ctx, cancel := context.WithTimeout(context.Background(), shellTimeout)
-	e.queueJob(ctx, func(ctx context.Context, emit func(JobResult)) {
-		defer cancel()
-
-		err := op(ctx)
-		emit(func(e *Editor) {
-			if done != nil {
-				done(e)
-			}
-
-			if err != nil {
-				e.SetError("%s: %v", what, err)
-			} else {
-				x.picker.marks = nil
-			}
-
-			if e.Picker == x.picker {
-				x.goTo(e, x.dir, childOf(x.dir, sel))
-			}
-		})
-	})
-}
-
-// mkdir creates dir with its parents.
-func (x *explorer) mkdir(ctx context.Context, dir string) error {
-	if x.asRoot {
-		return x.tool(ctx, "mkdir", "-p", "--", dir)
-	}
-
-	return x.host.MkdirAll(dir)
-}
-
-// transfer moves or copies from to the free path to.
-func (x *explorer) transfer(ctx context.Context, from, to string, copying bool) error {
-	switch {
-	case copying:
-		return x.tool(ctx, "cp", "-R", "--", from, to)
-	case x.asRoot:
-		return x.tool(ctx, "mv", "--", from, to)
-	}
-
-	return x.host.Rename(from, to)
-}
-
-// tool runs a file tool on the host, through sudo for a root explorer,
-// and returns its complaint on failure.
-func (x *explorer) tool(ctx context.Context, name string, args ...string) error {
-	cmd := host.Command{Name: name, Args: args}
-	if x.asRoot {
-		cmd = host.Command{Name: sudoCommand, Args: append([]string{"-n", name}, args...)}
-	}
-
-	_, stderr, err := x.host.Run(ctx, cmd)
-	if err != nil {
-		if msg := strings.TrimSpace(string(stderr)); msg != "" {
-			return errors.New(msg)
-		}
-
-		return err
-	}
-
-	return nil
 }

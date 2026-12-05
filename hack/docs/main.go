@@ -43,9 +43,11 @@ var files = map[string]map[string]func() (string, error){
 		"menu":       func() (string, error) { return overlayKeys(keymap.Menu), nil },
 		"completion": func() (string, error) { return overlayKeys(keymap.Completion), nil },
 		"popup":      func() (string, error) { return overlayKeys(keymap.Popup), nil },
+		"file-tree":  func() (string, error) { return overlayKeys(keymap.FileTree), nil },
 	},
 	"docs/pickers.md": {
-		"picker": func() (string, error) { return overlayKeys(keymap.Picker), nil },
+		"picker":    func() (string, error) { return overlayKeys(keymap.Picker), nil },
+		"file-tree": func() (string, error) { return overlayKeys(keymap.FileTree), nil },
 	},
 	"docs/commands.md": {
 		"commands": func() (string, error) { return typedCommands(), nil },

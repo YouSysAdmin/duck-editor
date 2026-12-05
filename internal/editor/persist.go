@@ -153,6 +153,7 @@ func (e *Editor) SaveSession() {
 	}
 
 	e.saveBufferList()
+	e.saveFileTree()
 }
 
 // bufferList is the set of files open in a working directory.

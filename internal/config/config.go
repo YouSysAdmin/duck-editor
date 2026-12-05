@@ -21,6 +21,7 @@ import (
 type Editor struct {
 	Scrolloff  int        `yaml:"scrolloff"`
 	FilePicker FilePicker `yaml:"file-picker"`
+	FileTree   FileTree   `yaml:"file-tree"`
 
 	// AutoPairs is true, false or a table of open to close chars.
 	AutoPairs        any  `yaml:"auto-pairs"`
@@ -323,6 +324,21 @@ type FilePicker struct {
 	MaxDepth       int  `yaml:"max-depth"`
 }
 
+// FileTree holds the editor.file-tree options.
+type FileTree struct {
+	// Width is the panel width in columns, at most half the screen.
+	Width int `yaml:"width"`
+
+	// Side is left or right.
+	Side string `yaml:"side"`
+
+	// ShowOnStart shows the panel when the editor starts.
+	ShowOnStart bool `yaml:"show-on-start"`
+
+	// FollowCurrentFile selects the file of the focused buffer.
+	FollowCurrentFile bool `yaml:"follow-current-file"`
+}
+
 // Config is the parsed config.yaml.
 type Config struct {
 	Theme  string
@@ -405,6 +421,7 @@ func Default() Config {
 				Hidden: true, FollowSymlinks: true, Ignore: true,
 				GitIgnore: true, GitExclude: true,
 			},
+			FileTree: FileTree{Width: 30, Side: "left", FollowCurrentFile: true},
 		},
 		Keys: keymap.Default(),
 	}

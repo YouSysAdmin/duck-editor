@@ -113,6 +113,8 @@ func (e *Editor) openKeyHelp() {
 		help.Title, help.sections = "Keys: "+e.Picker.Title, overlay(keymap.Picker)
 	case e.Prompt != nil:
 		help.Title, help.sections = "Keys: command line", overlay(keymap.Prompt)
+	case e.FileTreeFocused():
+		help.Title, help.sections = "Keys: file tree", overlay(keymap.FileTree)
 	case e.Mode == Insert:
 		help.Title = "Keys: insert mode"
 		help.sections = append(e.Keymaps.Map(keymap.Insert).Sections(commandDoc), overlay(keymap.Completion)...)

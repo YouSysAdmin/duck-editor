@@ -127,6 +127,7 @@ related scope, such as `ui.menu` the popup, and the colored ones
 | `ui.bufferline` `ui.bufferline.active` `ui.bufferline.background`                      | buffer tabs                                                                        |
 | `ui.popup` `ui.popup.info` `ui.window` `ui.picker` `ui.picker.border`                  | popups, split borders, picker body and border                                      |
 | `ui.picker.title`                                                                      | the title in the frame of pickers and key help                                     |
+| `ui.file-tree` `ui.file-tree.title` `ui.file-tree.selected`                            | file tree panel, its title row, its selected entry without the focus               |
 | `ui.menu` `ui.menu.selected`                                                           | completion and other menus                                                         |
 | `ui.highlight` `ui.highlight.search`                                                   | picker preview line, search matches                                                |
 | `ui.virtual`                                                                           | base of the virtual text below                                                     |

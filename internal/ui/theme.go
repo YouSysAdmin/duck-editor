@@ -87,6 +87,14 @@ type Theme struct {
 	// ui.background.separator or the picker border.
 	Separator theme.Style
 
+	// FileTree is the file tree panel, ui.file-tree or the editor
+	// background. FileTreeTitle is its title row, ui.file-tree.title or
+	// the picker title. FileTreeSelected is the selected entry while the
+	// panel has no focus, ui.file-tree.selected or the cursorline.
+	FileTree         theme.Style
+	FileTreeTitle    theme.Style
+	FileTreeSelected theme.Style
+
 	// TextDirectory marks directories in pickers and previews,
 	// ui.text.directory or the plain text.
 	TextDirectory theme.Style
@@ -173,6 +181,9 @@ func FromTheme(t *theme.Theme) Theme {
 		Picker:           t.Get("ui.picker"),
 		Separator:        t.Get("ui.background.separator"),
 		TextDirectory:    t.Get("ui.text.directory"),
+		FileTree:         t.Get("ui.file-tree"),
+		FileTreeTitle:    t.Get("ui.file-tree.title"),
+		FileTreeSelected: t.Get("ui.file-tree.selected"),
 		source:           t,
 		cache:            map[theme.Style]lipgloss.Style{},
 	}
@@ -317,6 +328,18 @@ func FromTheme(t *theme.Theme) Theme {
 
 	if th.PickerTitle.IsZero() {
 		th.PickerTitle = th.Text
+	}
+
+	if th.FileTree.IsZero() {
+		th.FileTree = th.Background
+	}
+
+	if th.FileTreeTitle.IsZero() {
+		th.FileTreeTitle = th.PickerTitle
+	}
+
+	if th.FileTreeSelected.IsZero() {
+		th.FileTreeSelected = th.Cursorline
 	}
 
 	if th.Blame.IsZero() {

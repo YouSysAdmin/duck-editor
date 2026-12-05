@@ -41,9 +41,20 @@ func init() {
 	jump := func(dir splits.Direction) Command {
 		return func(cx *Context) {
 			e := cx.Editor
+			if e.FileTreeFocused() {
+				// The views lie on one side of the panel.
+				if dir == e.fileTreeViewSide() {
+					e.focusView(e.Focus)
+				}
+
+				return
+			}
+
 			x, y := e.cursorScreenPos()
 			if next, ok := e.Tree.Neighbor(e.Focus, dir, x, y); ok {
 				e.focusView(next)
+			} else if e.FileTreeVisible() && dir != e.fileTreeViewSide() && (dir == splits.DirLeft || dir == splits.DirRight) {
+				e.treeFocus = true
 			}
 		}
 	}

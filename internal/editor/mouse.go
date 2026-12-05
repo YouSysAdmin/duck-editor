@@ -48,6 +48,12 @@ func (e *Editor) HandleMouse(ev MouseEvent) {
 	}
 
 	e.status = Status{}
+	if e.FileTreeVisible() && e.FileTree.contains(ev.X, ev.Y) {
+		e.FileTree.handleMouse(&Context{Editor: e}, ev)
+
+		return
+	}
+
 	viewID, ok := e.viewAt(ev.X, ev.Y)
 	if !ok {
 		return
@@ -56,8 +62,8 @@ func (e *Editor) HandleMouse(ev MouseEvent) {
 	switch {
 	case ev.Button == MouseWheelUp || ev.Button == MouseWheelDown:
 		// Scroll the view under the pointer, pulling its cursor along like
-		// the scroll commands do.
-		prev := e.Focus
+		// the scroll commands do. The focus stays where it was.
+		prev, treeFocus := e.Focus, e.treeFocus
 		e.focusView(viewID)
 		dir := edit.Forward
 		if ev.Button == MouseWheelUp {
@@ -68,6 +74,8 @@ func (e *Editor) HandleMouse(ev MouseEvent) {
 		if prev != viewID {
 			e.focusView(prev)
 		}
+
+		e.treeFocus = treeFocus
 
 		return
 	case ev.Kind == MousePress && ev.Button == MouseLeft:

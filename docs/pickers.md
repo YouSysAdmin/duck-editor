@@ -13,6 +13,7 @@ the chosen entry. Most pickers open from `space`:
 | ----------- | ---------------------------------------------------------------------------------------- |
 | `space f`   | files of the project, `space F` the files next to the current buffer                     |
 | `space e`   | file explorer at the project root, `space .` at the directory of the buffer              |
+| `space E`   | the file tree panel beside the views, below                                              |
 | `space b`   | open buffers, `[+]` marks unsaved ones, `C-x` closes the chosen one                      |
 | `space j`   | the jump list                                                                            |
 | `space s`   | symbols of the buffer, `space S` of the workspace, from the language server or, without one, from the tree-sitter tags |
@@ -126,6 +127,65 @@ waits for `y` or `n` and ignores other keys.
 
 An existing target is never overwritten. Names are relative to the
 listed directory, absolute paths and `~` work too.
+
+## File tree
+
+`space E` shows the file tree, a panel beside the views with the
+project as a tree, and gives it the focus. `space E` again hides it
+while it has the focus. `:tree` does the same, `:tree DIR` shows the
+tree of another directory. Directories expand in place and are listed
+in the background, a column at the right shows the git status of
+changed entries.
+
+The focus moves between the panel and the views like between splits:
+`C-w h` and `C-w l`, or a click. `esc` gives the focus back to the view,
+opening a file gives it to the view that shows the file. A click on a
+directory expands or collapses it, a click on the selected file opens
+it. Keys the panel binds to nothing that start a key sequence in normal
+mode, such as `space` and `C-w`, work as there, and so does `:`.
+
+The tree selects the file of the focused buffer and expands the
+directories down to it, `.` does it on demand. It lists its directories
+again after a file operation, when a file is written in a directory it
+shows and when the terminal gets the focus back. `a`, `r`, `c` and `d`
+create, rename, copy and delete like the explorer does, a new entry goes
+into the selected directory or the one holding the selected file.
+
+Whether the tree is shown and the directories it expanded are kept per
+working directory with the session. The `editor.file-tree` options set
+its width, the side it docks to and whether it shows on start, see
+[Configuration](config.md). Its keys are rebound under `keys.file-tree`:
+
+<!-- BEGIN file-tree -->
+
+| Keys             | Action              | Does                                                                                          |
+| ---------------- | ------------------- | --------------------------------------------------------------------------------------------- |
+| `j` `down` `C-n` | `tree_next`         | Select the next entry                                                                         |
+| `k` `up` `C-p`   | `tree_prev`         | Select the previous entry                                                                     |
+| `pagedown` `C-d` | `tree_page_down`    | Move the selection a page down                                                                |
+| `pageup` `C-u`   | `tree_page_up`      | Move the selection a page up                                                                  |
+| `g` `home`       | `tree_first`        | Select the first entry                                                                        |
+| `G` `end`        | `tree_last`         | Select the last entry                                                                         |
+| `ret` `o`        | `tree_open`         | Open the selected file, or expand or collapse the selected directory                          |
+| `C-s`            | `tree_open_hsplit`  | Open the selected file in a horizontal split                                                  |
+| `C-v`            | `tree_open_vsplit`  | Open the selected file in a vertical split                                                    |
+| `l` `right`      | `tree_expand`       | Expand the selected directory, or step into it when it is expanded, or open the selected file |
+| `h` `left`       | `tree_collapse`     | Collapse the selected directory, or select its parent                                         |
+| `H`              | `tree_collapse_all` | Collapse every directory                                                                      |
+| `a` `A-n`        | `tree_create`       | Create a file, or a directory ending in a slash, in the selected directory                    |
+| `r` `A-r`        | `tree_rename`       | Rename the selected entry, or move the marked ones                                            |
+| `c` `A-c`        | `tree_copy`         | Copy the selected entry, or the marked ones                                                   |
+| `d` `C-x`        | `tree_remove`       | Delete the selected or marked entries                                                         |
+| `m` `A-space`    | `tree_toggle_mark`  | Mark or unmark the selected entry                                                             |
+| `I` `C-i`        | `tree_toggle_all`   | Show or hide the files the file-picker options leave out                                      |
+| `R`              | `tree_refresh`      | List the expanded directories again                                                           |
+| `.`              | `tree_reveal`       | Select the file of the focused buffer                                                         |
+| `e`              | `tree_explorer`     | Open the explorer on the selected directory                                                   |
+| `esc`            | `tree_unfocus`      | Give the focus back to the view                                                               |
+| `q`              | `tree_close`        | Hide the file tree                                                                            |
+| `F1` `?`         | `tree_key_help`     | Show the keys of the file tree                                                                |
+
+<!-- END file-tree -->
 
 ## Filter syntax
 

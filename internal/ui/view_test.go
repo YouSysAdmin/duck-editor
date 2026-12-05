@@ -459,3 +459,32 @@ func TestRenderPickerHints(t *testing.T) {
 		t.Fatalf("picker:\n%s\nwant:\n%s", strings.Join(lines, "\n"), strings.Join(want, "\n"))
 	}
 }
+
+// TestRenderFileTree draws the title row, indented entries with fold
+// signs, a mark and the git status at the right end.
+func TestRenderFileTree(t *testing.T) {
+	t.Parallel()
+
+	th := DefaultTheme()
+	v := FileTreeView{
+		Width: 20, Height: 6, Title: "duck", Focused: true,
+		Rows: []FileTreeRow{
+			{Name: "cmd", Dir: true},
+			{Name: "internal", Dir: true, Expanded: true},
+			{Name: "editor.go", Depth: 1, Selected: true, Status: 'M'},
+			{Name: "a-very-long-file-name.go", Depth: 1, Marked: true},
+		},
+	}
+	want := []string{
+		" duck               ",
+		" ▸ cmd              ",
+		" ▾ internal         ",
+		"     editor.go    M ",
+		"*    a-very-long-fi…",
+		"                    ",
+	}
+	lines := splitPlain(RenderFileTree(v, &th))
+	if strings.Join(lines, "\n") != strings.Join(want, "\n") {
+		t.Fatalf("tree:\n%s\nwant:\n%s", strings.Join(lines, "\n"), strings.Join(want, "\n"))
+	}
+}

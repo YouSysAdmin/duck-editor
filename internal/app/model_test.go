@@ -857,3 +857,53 @@ func TestDialogOverPicker(t *testing.T) {
 		t.Fatalf("cursor %+v, want row %d col %d", v.Cursor, top+1, want)
 	}
 }
+
+// TestFileTreePanel draws the panel beside the views with a border, and
+// hides the text cursor while the panel has the focus.
+func TestFileTreePanel(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "notes.txt"), nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	m := newSized(t, "hello", 80, 12)
+	keys, err := keymap.ParseMacro(":tree " + dir + "<ret>")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, k := range keys {
+		m.editor.HandleKey(k)
+	}
+
+	for jobs := m.editor.TakeJobs(); len(jobs) > 0; jobs = m.editor.TakeJobs() {
+		for _, job := range jobs {
+			ch := make(chan editor.JobResult, 16)
+			runJob(job, ch)
+			for r := range ch {
+				m.editor.ApplyResult(r)
+			}
+		}
+	}
+
+	w := m.editor.Config.Editor.FileTree.Width
+	lines := plainLines(m)
+	if !strings.HasPrefix(lines[0], " "+filepath.Base(dir)) || !strings.Contains(lines[1], "notes.txt") {
+		t.Fatalf("no panel in\n%s", strings.Join(lines, "\n"))
+	}
+
+	if r := []rune(lines[0]); r[w] != '│' || !strings.Contains(string(r[w+1:]), "hello") {
+		t.Fatalf("border or view misplaced in %q", lines[0])
+	}
+
+	if c := m.View().Cursor; c != nil {
+		t.Fatalf("cursor %+v while the panel has the focus", c)
+	}
+
+	m = press(t, m, tea.Key{Code: 'w', Mod: tea.ModCtrl}, tea.Key{Code: 'l', Text: "l"})
+	if c := m.View().Cursor; c == nil || c.X <= w {
+		t.Fatalf("cursor %+v after C-w l", c)
+	}
+}

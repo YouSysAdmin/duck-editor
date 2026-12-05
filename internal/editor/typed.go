@@ -564,6 +564,9 @@ func saveDocForce(e *Editor, doc *Document) error {
 
 	e.saveUndo(doc)
 	e.SetStatus("'%s' written, %dL", e.docName(doc), doc.LineCount())
+	if e.FileTree != nil {
+		e.FileTree.written(e, doc)
+	}
 
 	return nil
 }

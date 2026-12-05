@@ -20,6 +20,7 @@ func (e Editor) Validate() error {
 	}{
 		{"line-number", e.LineNumber, []string{"absolute", "relative"}},
 		{"bufferline", e.Bufferline, []string{"never", "always", "multiple"}},
+		{"file-tree.side", e.FileTree.Side, []string{"left", "right"}},
 		{"popup-border", e.PopupBorder, []string{"all", "none", "popup", "menu"}},
 		{"command-line", e.CommandLine, []string{"statusline", "bottom"}},
 		{"default-line-ending", e.DefaultLineEnding, []string{"native", "lf", "crlf", "cr", "ff", "nel"}},
@@ -57,7 +58,7 @@ func (e Editor) Validate() error {
 		}
 	}
 
-	for key, n := range map[string]int{"scrolloff": e.Scrolloff, "scroll-lines": e.ScrollLines, "text-width": e.TextWidth, "idle-timeout": e.IdleTimeout, "completion-trigger-len": e.CompletionTriggerLen, "tail-lines": e.TailLines, "message-timeout": e.MessageTimeout} {
+	for key, n := range map[string]int{"scrolloff": e.Scrolloff, "scroll-lines": e.ScrollLines, "text-width": e.TextWidth, "idle-timeout": e.IdleTimeout, "completion-trigger-len": e.CompletionTriggerLen, "tail-lines": e.TailLines, "file-tree.width": e.FileTree.Width, "message-timeout": e.MessageTimeout} {
 		if n < 0 {
 			return fmt.Errorf("%s cannot be negative", key)
 		}

@@ -206,6 +206,14 @@ ui:
     border: { fg: overlay1 }
     title: { fg: lavender, modifiers: [bold] }
 
+  # The file tree panel, its title row and its selected entry while the
+  # panel has no focus, ui.text.focus marks it with the focus.
+  file-tree:
+    fg: subtext1
+    bg: mantle
+    title: { fg: lavender, modifiers: [bold] }
+    selected: { bg: surface0 }
+
   # Buffer tabs with editor.bufferline.
   bufferline:
     bg: mantle

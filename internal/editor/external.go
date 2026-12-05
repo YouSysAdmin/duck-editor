@@ -36,6 +36,9 @@ func (e *Editor) WatchFiles() {
 func (e *Editor) FocusGained() {
 	e.CheckDiskChanges()
 	e.refreshVCS()
+	if e.FileTreeVisible() {
+		e.FileTree.refresh(e)
+	}
 }
 
 // refreshVCS reloads the branch and committed base of the documents
