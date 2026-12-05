@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io/fs"
 	"path/filepath"
 	"regexp"
 	"slices"
@@ -181,7 +182,7 @@ func openItem(cx *Context, item PickerItem, action PickerAction) {
 				return e.sudoOpenPath(e.Host, path)
 			}
 
-			if !e.offerSudo(cx, err, filepath.Base(path), retry) {
+			if !errors.Is(err, fs.ErrPermission) {
 				e.SetError("%v", err)
 
 				return
@@ -191,6 +192,8 @@ func openItem(cx *Context, item PickerItem, action PickerAction) {
 			if e.Picker == nil && back != nil {
 				reopenPicker(e, back)
 			}
+
+			e.offerSudo(cx, err, filepath.Base(path), retry)
 
 			return
 		}

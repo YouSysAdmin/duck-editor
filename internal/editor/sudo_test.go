@@ -159,8 +159,8 @@ func TestSudoFromPickers(t *testing.T) {
 	fileExplorer(&Context{Editor: e}, dir)
 	runJobs(e)
 	e.feed(t, "user<ret>")
-	if st := e.Status(); !st.IsError || !strings.Contains(st.Text, "sudo? y/n") {
-		t.Fatalf("status %+v", st)
+	if d := e.Dialog; d == nil || !strings.Contains(d.Message, "with sudo?") {
+		t.Fatalf("dialog %+v status %+v", d, e.Status())
 	}
 
 	runJobs(e)
@@ -185,8 +185,8 @@ func TestSudoFromPickers(t *testing.T) {
 	runJobs(e)
 	e.feed(t, "instance<ret>")
 	runJobs(e)
-	if st := e.Status(); !st.IsError || !strings.Contains(st.Text, "sudo? y/n") {
-		t.Fatalf("status %+v", st)
+	if d := e.Dialog; d == nil || !strings.Contains(d.Message, "with sudo?") {
+		t.Fatalf("dialog %+v status %+v", d, e.Status())
 	}
 
 	if e.Picker == nil || e.Picker.explorer == nil || e.Picker.explorer.dir != filepath.Dir(dir) {

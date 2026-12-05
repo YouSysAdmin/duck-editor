@@ -13,7 +13,6 @@ import (
 	"unicode"
 
 	"github.com/YouSysAdmin/duck-editor/internal/host"
-	"github.com/YouSysAdmin/duck-editor/internal/keymap"
 	"github.com/YouSysAdmin/duck-editor/internal/vcs"
 	"github.com/YouSysAdmin/duck-editor/internal/walk"
 )
@@ -517,31 +516,21 @@ func (x *explorer) createFromQuery(cx *Context) {
 	e.SetStatus("new file %s, written on save", e.displayDir(path))
 }
 
-// ask closes the explorer for a prompt with value typed in. fn runs on
-// the input, the explorer comes back when the prompt is left.
-func (x *explorer) ask(cx *Context, prefix, value string, fn func(e *Editor, input string)) {
-	e := cx.Editor
-	e.closePicker()
-	pr := e.openPrompt(prefix, func(cx *Context, input string, ev PromptEvent) {
-		switch {
-		case ev == PromptAbort, ev == PromptValidate && strings.TrimSpace(input) == "":
-			x.reload(cx.Editor)
-		case ev == PromptValidate:
-			fn(cx.Editor, input)
-		}
+// ask opens a dialog over the explorer with value typed in. fn runs on
+// the input, leaving the dialog keeps the explorer as it was.
+func (x *explorer) ask(cx *Context, title, label, value, verb string, fn func(e *Editor, input string)) {
+	cx.Editor.openInputDialog(title, label, value, verb, func(cx *Context, input string) {
+		fn(cx.Editor, input)
 	})
-	pr.input = []rune(value)
-	pr.cursor = len(pr.input)
 }
 
 // askCreate asks for the name of a new file, or of a directory when it
 // ends in a slash, and creates it with missing parents.
 func (x *explorer) askCreate(cx *Context) {
-	x.ask(cx, "create: ", string(x.picker.query), func(e *Editor, input string) {
+	x.ask(cx, "Create", "name: ", string(x.picker.query), "create", func(e *Editor, input string) {
 		path, err := x.resolve(input)
 		if err != nil {
 			e.SetError("%v", err)
-			x.reload(e)
 
 			return
 		}
@@ -577,22 +566,25 @@ func (x *explorer) askMove(cx *Context, copying bool) {
 		return
 	}
 
-	verb := "rename"
+	verb, title := "rename", "Rename"
 	if copying {
-		verb = "copy"
+		verb, title = "copy", "Copy"
 	}
 
-	prefix, value := verb+": ", strings.TrimSuffix(displayPath(x.dir, targets[0].Path), "/")
+	label, value := "to: ", strings.TrimSuffix(displayPath(x.dir, targets[0].Path), "/")
 	if len(targets) > 1 {
-		prefix = fmt.Sprintf("%s %d entries to: ", strings.Replace(verb, "rename", "move", 1), len(targets))
+		if !copying {
+			verb, title = "move", "Move"
+		}
+
+		label = fmt.Sprintf("%d entries to: ", len(targets))
 		value = x.dir + string(filepath.Separator)
 	}
 
-	x.ask(cx, prefix, value, func(e *Editor, input string) {
+	x.ask(cx, title, label, value, verb, func(e *Editor, input string) {
 		dest, err := x.resolve(input)
 		if err != nil {
 			e.SetError("%v", err)
-			x.reload(e)
 
 			return
 		}
@@ -674,16 +666,8 @@ func (x *explorer) confirmDelete(cx *Context) {
 		what = fmt.Sprintf("%d entries", len(targets))
 	}
 
-	e.SetError("delete %s? y/n", what)
-	e.onNextKey = func(cx *Context, key keymap.Key) {
-		e := cx.Editor
-		if ch, ok := key.Char(); !ok || ch != 'y' && ch != 'Y' {
-			e.SetStatus("not deleted")
-
-			return
-		}
-
-		x.run(e, "delete", "", func(ctx context.Context) error {
+	yes := func(cx *Context) {
+		x.run(cx.Editor, "delete", "", func(ctx context.Context) error {
 			for _, t := range targets {
 				if err := x.tool(ctx, "rm", "-r", "--", t.Path); err != nil {
 					return err
@@ -693,13 +677,16 @@ func (x *explorer) confirmDelete(cx *Context) {
 			return nil
 		}, nil)
 	}
+	no := func(cx *Context) { cx.Editor.SetStatus("not deleted") }
+	e.openQuestion("Delete", "delete "+what+"?", yes, no)
 }
 
-// run changes the files in the background, then shows the explorer
-// again with the entry holding sel selected, unless something else
-// opened meanwhile. done runs first on the editor, also after an error.
+// run changes the files in the background while the explorer stays
+// open, then lists the directory again with the entry holding sel
+// selected, unless the explorer was closed meanwhile. done runs first
+// on the editor, also after an error.
 func (x *explorer) run(e *Editor, what, sel string, op func(ctx context.Context) error, done func(e *Editor)) {
-	e.closePicker()
+	x.picker.Loading = true
 	ctx, cancel := context.WithTimeout(context.Background(), shellTimeout)
 	e.queueJob(ctx, func(ctx context.Context, emit func(JobResult)) {
 		defer cancel()
@@ -716,7 +703,7 @@ func (x *explorer) run(e *Editor, what, sel string, op func(ctx context.Context)
 				x.picker.marks = nil
 			}
 
-			if e.Picker == nil && e.Prompt == nil && e.Menu == nil {
+			if e.Picker == x.picker {
 				x.goTo(e, x.dir, childOf(x.dir, sel))
 			}
 		})

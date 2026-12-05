@@ -272,7 +272,7 @@ func (p *Prompt) runAction(cx *Context, action string) bool {
 	case "prompt_delete_char_backward":
 		if len(p.input) == 0 {
 			// Backspace on an empty prompt leaves it.
-			e.Prompt = nil
+			p.close(e)
 			p.callback(cx, "", PromptAbort)
 
 			return false
@@ -285,7 +285,7 @@ func (p *Prompt) runAction(cx *Context, action string) bool {
 
 		return true
 	case "prompt_close":
-		e.Prompt = nil
+		p.close(e)
 		p.callback(cx, p.Input(), PromptAbort)
 	case "prompt_accept":
 		if p.selected >= 0 && p.selected < len(p.completions) && p.completions[p.selected].Descend {
@@ -295,7 +295,7 @@ func (p *Prompt) runAction(cx *Context, action string) bool {
 			return false
 		}
 
-		e.Prompt = nil
+		p.close(e)
 		p.callback(cx, p.Input(), PromptValidate)
 	case "prompt_history_prev", "prompt_history_next":
 		dir := 1
@@ -372,6 +372,18 @@ func (p *Prompt) runAction(cx *Context, action string) bool {
 	}
 
 	return false
+}
+
+// close takes the prompt off the command line or closes the dialog
+// holding it.
+func (p *Prompt) close(e *Editor) {
+	if e.Prompt == p {
+		e.Prompt = nil
+	}
+
+	if e.Dialog != nil && e.Dialog.Input == p {
+		e.Dialog = nil
+	}
 }
 
 // insert puts text at the cursor as if it was typed.

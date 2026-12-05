@@ -461,6 +461,12 @@ func (m Model) View() tea.View {
 		cursor = pc
 	}
 
+	if d := ed.Dialog; d != nil {
+		layer, dc := m.renderDialog(d)
+		root.AddLayers(layer)
+		cursor = dc
+	}
+
 	if k := ed.KeyHelp; k != nil {
 		layer, kc := m.renderKeyHelp(k)
 		root.AddLayers(layer)
@@ -479,7 +485,7 @@ func (m Model) View() tea.View {
 	v.ReportFocus = true
 	v.BackgroundColor = m.theme.BackgroundColor()
 
-	if ed.Prompt != nil && ed.Picker == nil && ed.KeyHelp == nil {
+	if ed.Prompt != nil && ed.Picker == nil && ed.Dialog == nil && ed.KeyHelp == nil {
 		area := m.promptArea()
 		col := lipgloss.Width(ed.Prompt.Prefix) + lipgloss.Width(ed.Prompt.DisplayCursor()) - m.promptShift()
 		v.Cursor = tea.NewCursor(area.X+col, area.Y)

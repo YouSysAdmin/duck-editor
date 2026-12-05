@@ -107,6 +107,9 @@ type Editor struct {
 	onNextKey func(cx *Context, key keymap.Key)
 	Prompt    *Prompt
 
+	// Dialog is a modal question over everything, it takes every key.
+	Dialog *Dialog
+
 	// Picker is the active overlay, LastPicker reopens with space '.
 	Picker     *Picker
 	LastPicker *Picker
@@ -521,6 +524,12 @@ func (e *Editor) HandleKey(key keymap.Key) {
 		return
 	}
 
+	if e.Dialog != nil {
+		e.Dialog.handleKey(cx, key)
+
+		return
+	}
+
 	if e.Popup != nil {
 		// A long popup scrolls, popup_close takes the key, any other key
 		// closes it and acts as usual.
@@ -585,6 +594,12 @@ func (e *Editor) HandleKey(key keymap.Key) {
 func (e *Editor) HandlePaste(text string) {
 	cx := &Context{Editor: e, count: e.count}
 	switch {
+	case e.Dialog != nil:
+		if e.Dialog.Input != nil {
+			e.Dialog.Input.insert(cx, singleLine(text))
+		}
+
+		return
 	case e.Picker != nil:
 		e.Picker.insert(cx, singleLine(text))
 

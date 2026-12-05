@@ -118,6 +118,10 @@ Changing files, each runs as root in an explorer opened through sudo:
 - `A-c` copies the same way, directories with everything below them.
 - `C-x` deletes the selected or marked entries after a `y`.
 
+Each of them asks in a dialog over the explorer, which stays open the
+whole time, `esc` leaves the dialog and changes nothing. A question
+waits for `y` or `n` and ignores other keys.
+
 An existing target is never overwritten. Names are relative to the
 listed directory, absolute paths and `~` work too.
 
@@ -170,8 +174,8 @@ A binary file shows its size and what it is: an ELF, Mach-O or PE
 executable with its architecture, an image with its dimensions, or the
 content type. A link that points nowhere says so.
 
-When a picker cannot read a file because of permissions it asks `open
-it with sudo? y/n`, see [Root files](ops.md#root-files).
+When a picker cannot read a file because of permissions it asks in a
+dialog whether to open it with sudo, see [Root files](ops.md#root-files).
 
 ## Global search
 

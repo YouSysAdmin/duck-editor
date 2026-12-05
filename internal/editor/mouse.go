@@ -43,7 +43,7 @@ type MouseEvent struct {
 // HandleMouse moves the cursor, extends the selection while dragging,
 // pastes on middle click and scrolls on the wheel.
 func (e *Editor) HandleMouse(ev MouseEvent) {
-	if !e.Config.Editor.Mouse {
+	if !e.Config.Editor.Mouse || e.Dialog != nil {
 		return
 	}
 

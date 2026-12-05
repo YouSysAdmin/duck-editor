@@ -146,20 +146,29 @@ func (e *Editor) sudoOpenPath(h host.Host, path string) error {
 }
 
 // offerSudo turns a permission error into the question whether to retry
-// as root, y runs retry. It reports whether err was a permission error.
+// as root, y runs retry. Over a picker it asks in a dialog, elsewhere on
+// the command line. It reports whether err was a permission error.
 func (e *Editor) offerSudo(cx *Context, err error, what string, retry func(e *Editor) error) bool {
 	if !errors.Is(err, fs.ErrPermission) {
 		return false
 	}
 
-	e.SetError("permission denied for %s, open it with sudo? y/n", what)
-	cx.OnNextKey(func(cx *Context, key keymap.Key) {
-		if ch, ok := key.Char(); !ok || ch != 'y' && ch != 'Y' {
-			return
-		}
-
+	yes := func(cx *Context) {
 		if err := retry(cx.Editor); err != nil {
 			cx.Editor.SetError("%v", err)
+		}
+	}
+
+	if e.Picker != nil {
+		e.openQuestion("Permission denied", "open "+what+" with sudo?", yes, nil)
+
+		return true
+	}
+
+	e.SetError("permission denied for %s, open it with sudo? y/n", what)
+	cx.OnNextKey(func(cx *Context, key keymap.Key) {
+		if ch, ok := key.Char(); ok && (ch == 'y' || ch == 'Y') {
+			yes(cx)
 		}
 	})
 

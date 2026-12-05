@@ -206,8 +206,9 @@ needs a password a prompt asks for it, the answer is checked with
 `sudo -v` and nothing is typed into a terminal.
 
 A permission error when a picker opens a file or the explorer lists a
-directory asks `open it with sudo? y/n`, a directory only root can read
-is then listed with `sudo ls`.
+directory asks whether to open it with sudo, in a dialog over the
+picker, which stays open. A directory only root can read is then listed
+with `sudo ls`.
 `:sudo-journal` follows the journal as root the same way.
 
 ## Comparing with another host

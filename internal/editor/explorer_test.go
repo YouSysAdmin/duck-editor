@@ -252,6 +252,43 @@ func TestExplorerFileOperations(t *testing.T) {
 	}
 }
 
+// TestExplorerAsksOverPicker keeps the explorer open while each file
+// action asks in a dialog and after the action ran.
+func TestExplorerAsksOverPicker(t *testing.T) {
+	t.Parallel()
+
+	dir := explorerTree(t, "a.txt")
+	e := newTestEditor(t, "#[x|]#")
+	fileExplorer(&Context{Editor: e}, dir)
+	runJobs(e)
+	explorer := e.Picker
+
+	for _, key := range []string{"<A-n>", "<A-r>", "<A-c>", "<C-x>"} {
+		e.feedJobs(t, "a"+key)
+		if e.Picker != explorer || e.Dialog == nil {
+			t.Fatalf("%s: picker %p dialog %+v", key, e.Picker, e.Dialog)
+		}
+
+		// A stray key leaves a question open, esc closes any dialog.
+		e.feedJobs(t, "x")
+		if e.Dialog == nil {
+			t.Fatalf("%s: dialog closed by a stray key", key)
+		}
+
+		e.feedJobs(t, "<esc>")
+		if e.Picker != explorer || e.Dialog != nil {
+			t.Fatalf("%s: after esc picker %p dialog %+v", key, e.Picker, e.Dialog)
+		}
+
+		e.feed(t, "<backspace>")
+	}
+
+	e.feedJobs(t, "a.txt<A-c><C-u>b.txt<ret>")
+	if e.Picker != explorer || selectedLabel(e) != "b.txt" {
+		t.Fatalf("after copy picker %p selected %q", e.Picker, selectedLabel(e))
+	}
+}
+
 // TestExplorerMarks opens and moves marked entries together.
 func TestExplorerMarks(t *testing.T) {
 	t.Parallel()

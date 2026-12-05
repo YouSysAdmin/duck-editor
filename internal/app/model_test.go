@@ -829,3 +829,31 @@ func TestBottomCommandLine(t *testing.T) {
 		t.Fatalf("bottom command line:\n%s", strings.Join(lines, "\n"))
 	}
 }
+
+// TestDialogOverPicker draws a dialog over the picker, which stays
+// visible, with the cursor in the dialog input.
+func TestDialogOverPicker(t *testing.T) {
+	t.Parallel()
+
+	m := newSized(t, "x", 90, 30)
+	m.editor.Picker = editor.NewPicker("Explorer", []editor.PickerItem{{Label: "a.txt", Line: -1}}, nil)
+	m.editor.Dialog = &editor.Dialog{Title: "Copy", Input: &editor.Prompt{Prefix: "to: "}, Hint: "enter copy  esc cancel"}
+	v := m.View()
+	lines := strings.Split(ansi.Strip(v.Content), "\n")
+	top := slices.IndexFunc(lines, func(l string) bool { return strings.Contains(l, " Copy ") })
+	if top < 0 || !slices.ContainsFunc(lines, func(l string) bool { return strings.Contains(l, "Explorer") }) {
+		t.Fatalf("no dialog over the picker in\n%s", strings.Join(lines, "\n"))
+	}
+
+	col := strings.Index(lines[top+1], "to: ")
+	if col < 0 || !strings.Contains(lines[top+2], "esc cancel") {
+		t.Fatalf("dialog\n%s", strings.Join(lines[top:top+ui.DialogHeight], "\n"))
+	}
+
+	// The input row holds box drawing chars before the prefix, so the
+	// byte index is converted to cells.
+	want := ansi.StringWidth(lines[top+1][:col]) + len("to: ")
+	if v.Cursor == nil || v.Cursor.Y != top+1 || v.Cursor.X != want {
+		t.Fatalf("cursor %+v, want row %d col %d", v.Cursor, top+1, want)
+	}
+}
