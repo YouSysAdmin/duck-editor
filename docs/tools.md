@@ -615,6 +615,28 @@ cargo install ruff
 brew install ty ruff
 ```
 
+### QML and Quickshell
+
+`qmlls` comes with Qt 6. Distributions keep it out of `PATH` in the Qt
+tool directory, `/usr/lib/qt6/bin` or `/usr/lib64/qt6/bin`, Duck looks
+there too. For a Quickshell config create an empty `.qmlls.ini` next to
+`shell.qml`: Quickshell fills in the import paths while it runs, and the
+server then knows its types.
+
+```sh
+# Debian
+sudo apt install qt6-declarative-dev-tools   # qmlls
+
+# Fedora
+sudo dnf install qt6-qtdeclarative-devel   # qmlls
+
+# Arch
+sudo pacman -S qt6-declarative   # qmlls
+
+# Brew
+brew install qtdeclarative   # qmlls
+```
+
 ### Rego
 
 ```sh
