@@ -18,7 +18,7 @@ func TestThemePreviewInPrompt(t *testing.T) {
 	}
 
 	e.feed(t, "<esc>")
-	if name, ok := e.TakeThemePreview(); !ok || name != "" {
+	if name, ok := e.TakeThemePreview(); !ok || name != e.Config.Theme {
 		t.Fatalf("closing should show the current theme again, got %q %v", name, ok)
 	}
 

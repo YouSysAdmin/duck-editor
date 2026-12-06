@@ -355,6 +355,7 @@ type rawConfig struct {
 // Default returns the built in configuration.
 func Default() Config {
 	return Config{
+		Theme: "terminal",
 		Editor: Editor{
 			Scrolloff:         5,
 			AutoPairs:         true,

@@ -23,7 +23,8 @@ Built in themes:
 | `terminal`                           | the 16 colors and the background of the terminal, follows the terminal theme |
 
 Every one but the default inherits the default theme and replaces its
-palette. Your own go into `~/.config/duck/themes/<name>.yaml`, a file
+palette. Duck starts with `terminal` unless `config.yaml` names another
+one. Your own go into `~/.config/duck/themes/<name>.yaml`, a file
 named like a built in theme takes its place. A theme is chosen in
 `config.yaml`:
 

@@ -161,10 +161,11 @@ when not set.
 # applied on top of this one. :config-reload applies changes, :set and
 # :toggle change an option for the session.
 
-# Theme name, the built in one when empty. Themes live in
-# ~/.config/duck/themes/<name>.yaml, dk export theme NAME starts one.
-# A table { light: ..., dark: ... } is accepted, the dark theme is used.
-theme: ""
+# Theme name, terminal uses the colors of the terminal, default is the
+# built in palette. Themes live in ~/.config/duck/themes/<name>.yaml,
+# dk export theme NAME starts one. A table { light: ..., dark: ... } is
+# accepted, the dark theme is used.
+theme: terminal
 
 editor:
   # Lines kept visible above and below the cursor.
