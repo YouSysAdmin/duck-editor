@@ -69,6 +69,9 @@ target = "static/assets/logo"
 [[module.mounts]]
 source = "layouts"
 target = "layouts"
+[[module.mounts]]
+source = "assets"
+target = "assets"
 
 [params]
 brand = "Duck"
@@ -84,34 +87,155 @@ sidebarCollapsible = true
 sidebarCollapsed = false
 
 landing = true
+platforms = ["Linux", "macOS", "Android in Termux", "MIT"]
 tagline = "Terminal Editor,"
 tagline_sub = "for DevOps."
 lead = "A terminal code editor in Go. Selection first modal editing, tree-sitter in the binary, language servers, and remote editing over ssh, docker and kubectl."
+install_command = "curl -fsSL https://raw.githubusercontent.com/YouSysAdmin/duck-editor/master/install.sh | sh"
 get_started_url = "guide/install/"
-features_title = "What it does"
 trust_badges = ["# single binary", "# tree-sitter", "# language servers", "# remote editing"]
 hero_terminal_title = "dk internal/host/remote.go"
 hero_terminal_image = "images/hero.svg"
-hero_terminal_image_alt = "Duck with two splits and eight selections editing at once"
+hero_terminal_image_alt = "Duck with the file tree open and eight selections on one word"
+hero_caption = { tag = "selections", text = "The file tree beside the code, eight selections on one word, ready for an edit." }
+ops_eyebrow = "Ops"
+ops_title = "The tools of infrastructure work, in a buffer."
+ops_text = "Logs that follow, Kubernetes objects, encrypted secrets and root files open as ordinary buffers, on a remote host too."
+ops_link = "guide/ops/"
+ops_link_label = "Ops tools"
+install_eyebrow = "Install"
+install_title = "One binary, the grammars built in."
+install_note = "The Linux builds run on glibc 2.17 and newer, Alpine needs `gcompat`. `dk update` installs a newer release over the binary."
+showcase_eyebrow = "Features"
+showcase_title = "Select something, then act on it."
 
-[[params.features]]
-title = "Selections first"
-description = "Motions select, d c y and friends act on the selections. Split, filter, align and rotate many selections with a few keys."
-[[params.features]]
-title = "Tree-sitter everywhere"
-description = "Highlighting, indentation, text objects and syntax aware selection for well over a hundred languages. The grammars are built into the binary."
-[[params.features]]
-title = "Language servers"
-description = "Diagnostics, completion, hover, go to definition, rename, code actions, formatting and inlay hints. Several servers per language, features combined."
-[[params.features]]
-title = "Pickers"
-description = "Files, global search, buffers, symbols, diagnostics, changed files and a file explorer, all with fuzzy filtering and a preview."
-[[params.features]]
-title = "Remote editing"
-description = "dk host:path, ssh://, docker:// and kubectl:// open files where they are. The editor runs here, the tools run there."
-[[params.features]]
-title = "DevOps oriented"
-description = "The languages and tools of infrastructure work come first: YAML, Terraform, Helm, Docker, systemd, Ansible, Go and the shells."
+[[params.showcase]]
+tag = "many selections"
+title = "Edit every place at once"
+text = "Motions select, d, c, y and friends act on what is selected. Split a selection on a regex, keep or drop the matches, copy it to the next line, then type once for all of them."
+keys = [["s", "select regex matches inside"], ["S", "split on regex matches"], ["A-s", "split on newlines"], ["K", "keep the matching ones"], ["C", "copy to the next line"]]
+image = "images/selections.svg"
+alt = "Two splits, the left one with every resp renamed to msg at once"
+window = "dk internal/host/remote.go"
+link = "guide/editing/"
+link_label = "Editing"
+
+[[params.showcase]]
+tag = "language servers"
+title = "Language servers, several at a time"
+text = "Diagnostics, completion, hover, go to definition, rename, code actions, formatting, inlay hints and semantic tokens. A language can attach several servers and the editor combines their features."
+keys = [["space k", "docs of the item under the cursor"], ["g d", "go to definition"], ["space r", "rename the symbol"], ["space a", "code actions"]]
+image = "images/lsp.svg"
+alt = "Hover documentation of gob.Decoder.Decode from gopls"
+window = "dk internal/host/remote.go"
+link = "configuration/languages/"
+link_label = "Languages and servers"
+
+[[params.showcase]]
+tag = "pickers"
+title = "Find anything, with a preview"
+text = "Files, global search, buffers, symbols, diagnostics, changed files and a file explorer. Every picker filters fuzzy and shows the result in a preview while you move."
+keys = [["space f", "files"], ["space /", "global search"], ["space s", "symbols of the buffer"], ["space b", "open buffers"]]
+image = "images/search.svg"
+alt = "Global search for ErrDisconnected with the match in the preview"
+window = "dk internal/host/remote.go"
+link = "guide/pickers/"
+link_label = "Pickers"
+
+[[params.showcase]]
+tag = "file tree"
+title = "The project beside the code"
+text = "A panel with the directory tree next to the views. Open a file in place or in a split, create, rename, copy and delete files without leaving the editor."
+keys = [["space E", "show or focus the tree"], ["C-v", "open in a vertical split"], ["a", "create a file"], ["r", "rename"]]
+image = "images/tree.svg"
+alt = "The file tree with two files open in vertical splits"
+window = "dk internal/host"
+link = "guide/pickers/#file-tree"
+link_label = "File tree"
+
+[[params.showcase]]
+tag = "command palette"
+title = "Every command, one key away"
+text = "The palette lists every command with its keys and a line of help. Forgot a binding? Type a few letters of what you want to do."
+keys = [["space ?", "command palette"], [":", "command line"]]
+image = "images/palette.svg"
+alt = "The command palette filtered by split"
+window = "dk internal/host/remote.go"
+link = "guide/commands/"
+link_label = "Commands"
+
+[params.remote]
+eyebrow = "Remote"
+title = "Edit where the files are."
+text = [
+  "The editor runs here, the files and the tools stay there. `dk` brings its own small agent over ssh, `docker exec` or `kubectl exec`, so language servers, search, git and shell commands run on the other side.",
+  "A dropped connection comes back on its own, with the language servers and the git state.",
+]
+lines = [
+  "# a file over ssh, scp style",
+  "dk build-server:proj/main.go",
+  "dk ssh://deploy@build-server:2222/srv/app",
+  "# a running container",
+  "dk docker://web/workspaces/app",
+  "# a pod",
+  "dk kubectl://api-7f9c/srv?namespace=prod&container=app",
+]
+link = "remote/"
+link_label = "Remote editing"
+
+[[params.ops]]
+cmd = ":klogs [pod]"
+text = "Follow the logs of a pod, picked from a list without a name."
+
+[[params.ops]]
+cmd = ":journal [unit]"
+text = "Follow the systemd journal of a unit."
+
+[[params.ops]]
+cmd = ":dlogs [container]"
+text = "Follow the logs of a container."
+
+[[params.ops]]
+cmd = ":tail [path]"
+text = "Follow a growing file, :filter shows only the lines that match."
+
+[[params.ops]]
+cmd = ":kedit deploy/api"
+text = "Edit a Kubernetes object, saved through kubectl diff and replace."
+
+[[params.ops]]
+cmd = "sops, ansible-vault"
+text = "Encrypted files open decrypted and save through the tool, the data key stays."
+
+[[params.ops]]
+cmd = ":sudo-open"
+text = "Read and write root files through sudo, on the host of the file."
+
+[[params.ops]]
+cmd = ":task"
+text = "Start a command of .duck/tasks.yaml in the background and follow its output."
+
+[[params.install]]
+title = "Install script"
+text = "Picks the archive for the machine from the latest release, checks it against SHA256SUMS and installs dk into ~/.local/bin."
+code = "curl -fsSL https://raw.githubusercontent.com/YouSysAdmin/duck-editor/master/install.sh | sh"
+
+[[params.install]]
+title = "Release archive"
+text = "darwin-arm64, linux-amd64, linux-arm64 and android-arm64, each holding the single dk binary."
+code = """tar -xzf dk-linux-amd64.tar.gz
+install -m 0755 dk ~/.local/bin/dk"""
+
+[[params.install]]
+title = "From source"
+text = "Go, Task, git and a C compiler for the grammars."
+code = """git clone https://github.com/YouSysAdmin/duck-editor
+cd duck-editor
+task install"""
+
+[params.closing]
+title = "Select something. Then act on it."
+text = "Install dk and open a file, the guide walks through the keys."
 
 [[menu.main]]
 name = "Guide"

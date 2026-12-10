@@ -1,0 +1,301 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1040" height="572" viewBox="0 0 1040 572">
+<style>text{font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:14px;white-space:pre}</style>
+<rect width="1040" height="572" rx="0" fill="#1e1e2e"/>
+<rect x="16.0" y="16.0" width="252.5" height="18.5" fill="#181825"/>
+<rect x="335.2" y="16.0" width="8.9" height="18.5" fill="#b5a6a8"/>
+<rect x="713.2" y="16.0" width="8.9" height="18.5" fill="#f5e0dc"/>
+<text x="16.0" y="29.5" fill="#b4befe" font-weight="bold" textLength="252.0" lengthAdjust="spacingAndGlyphs"> duck-editor                  </text>
+<text x="268.0" y="29.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="29.5" fill="#b4befe" textLength="25.2" lengthAdjust="spacingAndGlyphs">  1</text>
+<text x="335.2" y="29.5" fill="#1e1e2e" textLength="8.4" lengthAdjust="spacingAndGlyphs">p</text>
+<text x="343.6" y="29.5" fill="#cba6f7" textLength="50.4" lengthAdjust="spacingAndGlyphs">ackage</text>
+<text x="402.4" y="29.5" fill="#f9e2af" font-style="italic" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
+<text x="646.0" y="29.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="29.5" fill="#b4befe" textLength="25.2" lengthAdjust="spacingAndGlyphs">  1</text>
+<text x="713.2" y="29.5" fill="#1e1e2e" textLength="8.4" lengthAdjust="spacingAndGlyphs">p</text>
+<text x="721.6" y="29.5" fill="#cba6f7" textLength="50.4" lengthAdjust="spacingAndGlyphs">ackage</text>
+<text x="780.4" y="29.5" fill="#f9e2af" font-style="italic" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
+<rect x="16.0" y="34.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="24.4" y="47.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
+<text x="58.0" y="47.5" fill="#89b4fa" textLength="75.6" lengthAdjust="spacingAndGlyphs">clipboard</text>
+<text x="268.0" y="47.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="47.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  2</text>
+<text x="646.0" y="47.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="47.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  2</text>
+<rect x="16.0" y="52.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="24.4" y="65.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
+<text x="58.0" y="65.5" fill="#89b4fa" textLength="58.8" lengthAdjust="spacingAndGlyphs">cmdline</text>
+<text x="268.0" y="65.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="65.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  3</text>
+<text x="335.2" y="65.5" fill="#cba6f7" textLength="50.4" lengthAdjust="spacingAndGlyphs">import</text>
+<text x="394.0" y="65.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
+<text x="646.0" y="65.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="65.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  3</text>
+<text x="713.2" y="65.5" fill="#cba6f7" textLength="50.4" lengthAdjust="spacingAndGlyphs">import</text>
+<text x="772.0" y="65.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
+<rect x="16.0" y="70.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="24.4" y="83.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
+<text x="58.0" y="83.5" fill="#89b4fa" textLength="50.4" lengthAdjust="spacingAndGlyphs">config</text>
+<text x="268.0" y="83.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="83.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  4</text>
+<text x="368.8" y="83.5" fill="#a6e3a1" textLength="75.6" lengthAdjust="spacingAndGlyphs">&quot;context&quot;</text>
+<text x="646.0" y="83.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="83.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  4</text>
+<text x="746.8" y="83.5" fill="#a6e3a1" textLength="67.2" lengthAdjust="spacingAndGlyphs">&quot;errors&quot;</text>
+<rect x="16.0" y="88.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="24.4" y="101.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
+<text x="58.0" y="101.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">edit</text>
+<text x="268.0" y="101.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="101.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  5</text>
+<text x="368.8" y="101.5" fill="#a6e3a1" textLength="117.6" lengthAdjust="spacingAndGlyphs">&quot;encoding/gob&quot;</text>
+<text x="646.0" y="101.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="101.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  5</text>
+<text x="746.8" y="101.5" fill="#a6e3a1" textLength="58.8" lengthAdjust="spacingAndGlyphs">&quot;io/fs&quot;</text>
+<rect x="16.0" y="106.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="24.4" y="119.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
+<text x="58.0" y="119.5" fill="#89b4fa" textLength="50.4" lengthAdjust="spacingAndGlyphs">editor</text>
+<text x="268.0" y="119.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="119.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  6</text>
+<text x="368.8" y="119.5" fill="#a6e3a1" textLength="67.2" lengthAdjust="spacingAndGlyphs">&quot;errors&quot;</text>
+<text x="646.0" y="119.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="119.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  6</text>
+<rect x="16.0" y="124.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="24.4" y="137.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
+<text x="58.0" y="137.5" fill="#89b4fa" textLength="100.8" lengthAdjust="spacingAndGlyphs">editorconfig</text>
+<text x="268.0" y="137.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="137.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  7</text>
+<text x="368.8" y="137.5" fill="#a6e3a1" textLength="42.0" lengthAdjust="spacingAndGlyphs">&quot;fmt&quot;</text>
+<text x="646.0" y="137.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="137.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  7</text>
+<text x="746.8" y="137.5" fill="#a6e3a1" textLength="277.2" lengthAdjust="spacingAndGlyphs">&quot;github.com/YouSysAdmin/duck-edit</text>
+<rect x="16.0" y="142.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="24.4" y="155.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
+<text x="58.0" y="155.5" fill="#89b4fa" textLength="67.2" lengthAdjust="spacingAndGlyphs">fileinfo</text>
+<text x="268.0" y="155.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="155.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  8</text>
+<text x="368.8" y="155.5" fill="#a6e3a1" textLength="33.6" lengthAdjust="spacingAndGlyphs">&quot;io&quot;</text>
+<text x="646.0" y="155.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="155.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  8</text>
+<text x="746.8" y="155.5" fill="#a6e3a1" textLength="277.2" lengthAdjust="spacingAndGlyphs">&quot;github.com/YouSysAdmin/duck-edit</text>
+<rect x="16.0" y="160.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="24.4" y="173.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
+<text x="58.0" y="173.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">fuzzy</text>
+<text x="268.0" y="173.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="173.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  9</text>
+<text x="368.8" y="173.5" fill="#a6e3a1" textLength="50.4" lengthAdjust="spacingAndGlyphs">&quot;sync&quot;</text>
+<text x="646.0" y="173.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="173.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  9</text>
+<text x="713.2" y="173.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">)</text>
+<rect x="16.0" y="178.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="24.4" y="191.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
+<text x="58.0" y="191.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">glob</text>
+<text x="268.0" y="191.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="191.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 10</text>
+<text x="368.8" y="191.5" fill="#a6e3a1" textLength="109.2" lengthAdjust="spacingAndGlyphs">&quot;sync/atomic&quot;</text>
+<text x="646.0" y="191.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="191.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 10</text>
+<rect x="16.0" y="196.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="24.4" y="209.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
+<text x="58.0" y="209.5" fill="#89b4fa" textLength="58.8" lengthAdjust="spacingAndGlyphs">grammar</text>
+<text x="268.0" y="209.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="209.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 11</text>
+<text x="368.8" y="209.5" fill="#a6e3a1" textLength="50.4" lengthAdjust="spacingAndGlyphs">&quot;time&quot;</text>
+<text x="646.0" y="209.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="209.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 11</text>
+<text x="713.2" y="209.5" fill="#9399b2" font-style="italic" textLength="310.8" lengthAdjust="spacingAndGlyphs">// protocolVersion changes whenever t</text>
+<rect x="16.0" y="214.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="24.4" y="227.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
+<text x="58.0" y="227.5" fill="#89b4fa" textLength="92.4" lengthAdjust="spacingAndGlyphs">grammarpack</text>
+<text x="268.0" y="227.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="227.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 12</text>
+<text x="646.0" y="227.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="227.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 12</text>
+<text x="713.2" y="227.5" fill="#9399b2" font-style="italic" textLength="285.6" lengthAdjust="spacingAndGlyphs">// of another version is replaced.</text>
+<rect x="16.0" y="232.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="24.4" y="245.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▾ </text>
+<text x="58.0" y="245.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
+<text x="268.0" y="245.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="245.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 13</text>
+<text x="368.8" y="245.5" fill="#a6e3a1" textLength="277.2" lengthAdjust="spacingAndGlyphs">&quot;github.com/YouSysAdmin/duck-edit</text>
+<text x="646.0" y="245.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="245.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 13</text>
+<text x="713.2" y="245.5" fill="#cba6f7" textLength="42.0" lengthAdjust="spacingAndGlyphs">const</text>
+<text x="763.6" y="245.5" fill="#fab387" textLength="126.0" lengthAdjust="spacingAndGlyphs">protocolVersion</text>
+<text x="898.0" y="245.5" fill="#89dceb" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
+<text x="914.8" y="245.5" fill="#fab387" textLength="8.4" lengthAdjust="spacingAndGlyphs">6</text>
+<rect x="16.0" y="250.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="74.8" y="263.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">agent.go               </text>
+<text x="268.0" y="263.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="263.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 14</text>
+<text x="368.8" y="263.5" fill="#a6e3a1" textLength="277.2" lengthAdjust="spacingAndGlyphs">&quot;github.com/YouSysAdmin/duck-edit</text>
+<text x="646.0" y="263.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="263.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 14</text>
+<rect x="16.0" y="268.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="74.8" y="281.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">agentbin.go            </text>
+<text x="268.0" y="281.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="281.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 15</text>
+<text x="335.2" y="281.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">)</text>
+<text x="646.0" y="281.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="281.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 15</text>
+<text x="713.2" y="281.5" fill="#9399b2" font-style="italic" textLength="310.8" lengthAdjust="spacingAndGlyphs">// agentMarker starts the line an age</text>
+<rect x="16.0" y="286.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="74.8" y="299.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">agentbin_test.go       </text>
+<text x="268.0" y="299.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="299.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 16</text>
+<text x="646.0" y="299.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="299.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 16</text>
+<text x="713.2" y="299.5" fill="#9399b2" font-style="italic" textLength="310.8" lengthAdjust="spacingAndGlyphs">// lines before it come from shell st</text>
+<rect x="16.0" y="304.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="74.8" y="317.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">agentprune.go          </text>
+<text x="268.0" y="317.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="317.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 17</text>
+<text x="335.2" y="317.5" fill="#9399b2" font-style="italic" textLength="310.8" lengthAdjust="spacingAndGlyphs">// Conn is a connection to an agent, </text>
+<text x="646.0" y="317.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="317.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 17</text>
+<text x="713.2" y="317.5" fill="#cba6f7" textLength="42.0" lengthAdjust="spacingAndGlyphs">const</text>
+<text x="763.6" y="317.5" fill="#fab387" textLength="92.4" lengthAdjust="spacingAndGlyphs">agentMarker</text>
+<text x="864.4" y="317.5" fill="#89dceb" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
+<text x="881.2" y="317.5" fill="#a6e3a1" textLength="100.8" lengthAdjust="spacingAndGlyphs">&quot;DUCK-AGENT&quot;</text>
+<rect x="16.0" y="322.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="74.8" y="335.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">agentprune_test.go     </text>
+<text x="268.0" y="335.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="335.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 18</text>
+<text x="335.2" y="335.5" fill="#cba6f7" textLength="33.6" lengthAdjust="spacingAndGlyphs">type</text>
+<text x="377.2" y="335.5" fill="#f9e2af" textLength="33.6" lengthAdjust="spacingAndGlyphs">Conn</text>
+<text x="419.2" y="335.5" fill="#cba6f7" textLength="50.4" lengthAdjust="spacingAndGlyphs">struct</text>
+<text x="478.0" y="335.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
+<text x="646.0" y="335.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="335.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 18</text>
+<rect x="16.0" y="340.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="74.8" y="353.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">env.go                 </text>
+<text x="268.0" y="353.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="353.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 19</text>
+<text x="368.8" y="353.5" fill="#89b4fa" textLength="8.4" lengthAdjust="spacingAndGlyphs">R</text>
+<text x="419.2" y="353.5" fill="#f9e2af" font-style="italic" textLength="16.8" lengthAdjust="spacingAndGlyphs">io</text>
+<text x="436.0" y="353.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
+<text x="444.4" y="353.5" fill="#f9e2af" textLength="50.4" lengthAdjust="spacingAndGlyphs">Reader</text>
+<text x="646.0" y="353.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="353.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 19</text>
+<text x="713.2" y="353.5" fill="#9399b2" font-style="italic" textLength="226.8" lengthAdjust="spacingAndGlyphs">// Operations of a request.</text>
+<rect x="16.0" y="358.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="74.8" y="371.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">env_test.go            </text>
+<text x="268.0" y="371.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="371.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 20</text>
+<text x="368.8" y="371.5" fill="#89b4fa" textLength="8.4" lengthAdjust="spacingAndGlyphs">W</text>
+<text x="419.2" y="371.5" fill="#f9e2af" font-style="italic" textLength="16.8" lengthAdjust="spacingAndGlyphs">io</text>
+<text x="436.0" y="371.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
+<text x="444.4" y="371.5" fill="#f9e2af" textLength="50.4" lengthAdjust="spacingAndGlyphs">Writer</text>
+<text x="646.0" y="371.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="371.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 20</text>
+<text x="713.2" y="371.5" fill="#cba6f7" textLength="42.0" lengthAdjust="spacingAndGlyphs">const</text>
+<text x="763.6" y="371.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
+<rect x="16.0" y="376.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="74.8" y="389.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">group_other.go         </text>
+<text x="268.0" y="389.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="389.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 21</text>
+<text x="368.8" y="389.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">Close</text>
+<text x="419.2" y="389.5" fill="#cba6f7" textLength="33.6" lengthAdjust="spacingAndGlyphs">func</text>
+<text x="452.8" y="389.5" fill="#9399b2" textLength="16.8" lengthAdjust="spacingAndGlyphs">()</text>
+<text x="478.0" y="389.5" fill="#f9e2af" textLength="42.0" lengthAdjust="spacingAndGlyphs">error</text>
+<text x="646.0" y="389.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="389.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 21</text>
+<text x="746.8" y="389.5" fill="#fab387" textLength="84.0" lengthAdjust="spacingAndGlyphs">opReadFile</text>
+<text x="856.0" y="389.5" fill="#89dceb" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
+<text x="872.8" y="389.5" fill="#a6e3a1" textLength="50.4" lengthAdjust="spacingAndGlyphs">&quot;read&quot;</text>
+<rect x="16.0" y="394.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="74.8" y="407.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">group_unix.go          </text>
+<text x="268.0" y="407.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="407.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 22</text>
+<text x="335.2" y="407.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
+<text x="646.0" y="407.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="407.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 22</text>
+<text x="746.8" y="407.5" fill="#fab387" textLength="92.4" lengthAdjust="spacingAndGlyphs">opWriteFile</text>
+<text x="856.0" y="407.5" fill="#89dceb" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
+<text x="872.8" y="407.5" fill="#a6e3a1" textLength="58.8" lengthAdjust="spacingAndGlyphs">&quot;write&quot;</text>
+<rect x="16.0" y="412.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="74.8" y="425.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">home.go                </text>
+<text x="268.0" y="425.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="425.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 23</text>
+<text x="646.0" y="425.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="425.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 23</text>
+<text x="746.8" y="425.5" fill="#fab387" textLength="50.4" lengthAdjust="spacingAndGlyphs">opStat</text>
+<text x="856.0" y="425.5" fill="#89dceb" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
+<text x="872.8" y="425.5" fill="#a6e3a1" textLength="50.4" lengthAdjust="spacingAndGlyphs">&quot;stat&quot;</text>
+<rect x="16.0" y="430.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="74.8" y="443.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">home_test.go           </text>
+<text x="268.0" y="443.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="443.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 24</text>
+<text x="335.2" y="443.5" fill="#9399b2" font-style="italic" textLength="310.8" lengthAdjust="spacingAndGlyphs">// Dialer opens a connection to an ag</text>
+<text x="646.0" y="443.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="443.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 24</text>
+<text x="746.8" y="443.5" fill="#fab387" textLength="67.2" lengthAdjust="spacingAndGlyphs">opExists</text>
+<text x="856.0" y="443.5" fill="#89dceb" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
+<text x="872.8" y="443.5" fill="#a6e3a1" textLength="67.2" lengthAdjust="spacingAndGlyphs">&quot;exists&quot;</text>
+<rect x="16.0" y="448.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="74.8" y="461.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">host.go                </text>
+<text x="268.0" y="461.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="461.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 25</text>
+<text x="335.2" y="461.5" fill="#9399b2" font-style="italic" textLength="310.8" lengthAdjust="spacingAndGlyphs">// first connection, made before the </text>
+<text x="646.0" y="461.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="461.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 25</text>
+<text x="746.8" y="461.5" fill="#fab387" textLength="75.6" lengthAdjust="spacingAndGlyphs">opReadDir</text>
+<text x="856.0" y="461.5" fill="#89dceb" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
+<text x="872.8" y="461.5" fill="#a6e3a1" textLength="75.6" lengthAdjust="spacingAndGlyphs">&quot;readdir&quot;</text>
+<rect x="16.0" y="466.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="74.8" y="479.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">local.go               </text>
+<text x="268.0" y="479.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="479.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 26</text>
+<text x="335.2" y="479.5" fill="#9399b2" font-style="italic" textLength="302.4" lengthAdjust="spacingAndGlyphs">// transport may ask for a password.</text>
+<text x="646.0" y="479.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="479.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 26</text>
+<text x="746.8" y="479.5" fill="#fab387" textLength="84.0" lengthAdjust="spacingAndGlyphs">opMkdirAll</text>
+<text x="856.0" y="479.5" fill="#89dceb" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
+<text x="872.8" y="479.5" fill="#a6e3a1" textLength="58.8" lengthAdjust="spacingAndGlyphs">&quot;mkdir&quot;</text>
+<rect x="16.0" y="484.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="74.8" y="497.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">local_test.go          </text>
+<text x="268.0" y="497.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="497.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 27</text>
+<text x="335.2" y="497.5" fill="#cba6f7" textLength="33.6" lengthAdjust="spacingAndGlyphs">type</text>
+<text x="377.2" y="497.5" fill="#f9e2af" textLength="50.4" lengthAdjust="spacingAndGlyphs">Dialer</text>
+<text x="436.0" y="497.5" fill="#cba6f7" textLength="33.6" lengthAdjust="spacingAndGlyphs">func</text>
+<text x="469.6" y="497.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
+<text x="478.0" y="497.5" fill="#eba0ac" font-style="italic" textLength="25.2" lengthAdjust="spacingAndGlyphs">ctx</text>
+<text x="511.6" y="497.5" fill="#f9e2af" font-style="italic" textLength="58.8" lengthAdjust="spacingAndGlyphs">context</text>
+<text x="570.4" y="497.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
+<text x="578.8" y="497.5" fill="#f9e2af" textLength="58.8" lengthAdjust="spacingAndGlyphs">Context</text>
+<text x="637.6" y="497.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">,</text>
+<text x="646.0" y="497.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="497.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 27</text>
+<text x="746.8" y="497.5" fill="#fab387" textLength="67.2" lengthAdjust="spacingAndGlyphs">opRename</text>
+<text x="856.0" y="497.5" fill="#89dceb" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
+<text x="872.8" y="497.5" fill="#a6e3a1" textLength="67.2" lengthAdjust="spacingAndGlyphs">&quot;rename&quot;</text>
+<rect x="16.0" y="502.0" width="252.5" height="18.5" fill="#181825"/>
+<text x="74.8" y="515.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">pipe.go                </text>
+<text x="268.0" y="515.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="515.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 28</text>
+<text x="646.0" y="515.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="515.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 28</text>
+<text x="746.8" y="515.5" fill="#fab387" textLength="50.4" lengthAdjust="spacingAndGlyphs">opHome</text>
+<text x="856.0" y="515.5" fill="#89dceb" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
+<text x="872.8" y="515.5" fill="#a6e3a1" textLength="50.4" lengthAdjust="spacingAndGlyphs">&quot;home&quot;</text>
+<rect x="16.0" y="520.0" width="252.5" height="18.5" fill="#313244"/>
+<text x="74.8" y="533.5" fill="#bac2de" font-weight="bold" text-decoration="underline" textLength="92.4" lengthAdjust="spacingAndGlyphs">protocol.go</text>
+<text x="268.0" y="533.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="293.2" y="533.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 29</text>
+<text x="335.2" y="533.5" fill="#cba6f7" textLength="42.0" lengthAdjust="spacingAndGlyphs">const</text>
+<text x="385.6" y="533.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
+<text x="646.0" y="533.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="671.2" y="533.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 29</text>
+<text x="746.8" y="533.5" fill="#fab387" textLength="84.0" lengthAdjust="spacingAndGlyphs">opLookPath</text>
+<text x="856.0" y="533.5" fill="#89dceb" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
+<text x="872.8" y="533.5" fill="#a6e3a1" textLength="84.0" lengthAdjust="spacingAndGlyphs">&quot;lookpath&quot;</text>
+<rect x="16.0" y="538.0" width="252.5" height="18.5" fill="#181825"/>
+<rect x="276.4" y="538.0" width="370.1" height="18.5" fill="#181825"/>
+<rect x="654.4" y="538.0" width="370.1" height="18.5" fill="#181825"/>
+<text x="74.8" y="551.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">remote.go              </text>
+<text x="268.0" y="551.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="276.4" y="551.5" fill="#585b70" textLength="369.6" lengthAdjust="spacingAndGlyphs">       internal/host/remote.go          1:1 </text>
+<text x="646.0" y="551.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="662.8" y="551.5" fill="#bac2de" font-weight="bold" textLength="25.2" lengthAdjust="spacingAndGlyphs">NOR</text>
+<text x="688.0" y="551.5" fill="#bac2de" textLength="336.0" lengthAdjust="spacingAndGlyphs">   internal/host/protocol.go        1:1 </text>
+</svg>

@@ -1,0 +1,156 @@
+{{- /* The landing page: the hero with the install command and a large
+       screen, the showcase rows that put a screen beside each part of the
+       editor, remote editing, the ops commands, installation and the
+       sections of the manual. The text lives in hugo.toml under params,
+       the screens are docs/images/*.svg, retaken by task screenshots. */ -}}
+{{- $p := site.Params -}}
+{{- $sections := (where site.Sections "Params.sidebar" "ne" false).ByWeight -}}
+{{- $start := cond (ne $p.get_started_url nil) ($p.get_started_url | relLangURL) ((index $sections 0).RelPermalink) -}}
+
+<section class="dl-hero">
+  {{ with $p.platforms }}<div class="dl-pill mono">{{ delimit . " · " }}</div>{{ end }}
+  <h1 class="dl-title"><span class="dl-title-a">{{ $p.tagline }}</span> <span class="dl-title-b">{{ $p.tagline_sub }}</span></h1>
+  <p class="dl-lead">{{ $p.lead }}</p>
+  {{ with $p.install_command }}
+  <div class="dl-install">
+    <span class="dl-install-line mono"><span class="dl-prompt">$</span> {{ . }}</span>
+    <button class="dl-copy mono" type="button" data-copy="{{ . }}" aria-label="Copy the install command">copy</button>
+  </div>
+  {{ end }}
+  <div class="dl-ctas">
+    <a class="cs-btn cs-btn-primary cs-btn-lg" href="{{ $start }}">{{ i18n "home_get_started" }} →</a>
+    {{ with $p.cta_url }}<a class="cs-btn cs-btn-ghost cs-btn-lg" href="{{ . }}" target="_blank" rel="noopener">{{ $p.cta_label | default "GitHub" }} ↗</a>{{ end }}
+  </div>
+  {{ with $p.trust_badges }}
+  <div class="dl-badges mono">{{ range . }}<span>{{ . }}</span>{{ end }}</div>
+  {{ end }}
+  <figure class="dl-window dl-hero-shot">
+    <div class="dl-chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="dl-chrome-title mono">{{ $p.hero_terminal_title }}</span></div>
+    <img src="{{ $p.hero_terminal_image | relURL }}" alt="{{ $p.hero_terminal_image_alt }}" width="1208" height="680" loading="eager" decoding="async">
+  </figure>
+  {{ with $p.hero_caption }}<p class="dl-caption"><span class="dl-chip mono">{{ .tag }}</span> {{ .text }}</p>{{ end }}
+</section>
+
+{{ with $p.showcase }}
+<section class="dl-section">
+  <div class="dl-inner">
+    <div class="cs-eyebrow">{{ $p.showcase_eyebrow }}</div>
+    <h2 class="cs-h2">{{ $p.showcase_title }}</h2>
+    <div class="dl-rows">
+      {{ range $i, $s := . }}
+      <article class="dl-row{{ if modBool $i 2 | not }} dl-row-flip{{ end }}">
+        <div class="dl-row-text">
+          <span class="dl-chip mono">{{ $s.tag }}</span>
+          <h3 class="dl-h3">{{ $s.title }}</h3>
+          <p>{{ $s.text }}</p>
+          {{ with $s.keys }}
+          <dl class="dl-keys">
+            {{ range . }}<div><dt>{{ range (split (index . 0) " ") }}<kbd>{{ . }}</kbd>{{ end }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}
+          </dl>
+          {{ end }}
+          {{ with $s.link }}<a class="dl-more" href="{{ . | relLangURL }}">{{ $s.link_label | default "Read more" }} →</a>{{ end }}
+        </div>
+        <figure class="dl-window">
+          <div class="dl-chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="dl-chrome-title mono">{{ $s.window }}</span></div>
+          <img src="{{ $s.image | relURL }}" alt="{{ $s.alt }}" width="1040" height="572" loading="lazy" decoding="async">
+        </figure>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ with $p.remote }}
+<section class="dl-section dl-band">
+  <div class="dl-inner dl-split">
+    <div>
+      <div class="cs-eyebrow">{{ .eyebrow }}</div>
+      <h2 class="cs-h2">{{ .title }}</h2>
+      {{ range .text }}<p class="dl-p">{{ . | markdownify }}</p>{{ end }}
+      {{ with .link }}<a class="dl-more" href="{{ . | relLangURL }}">{{ $p.remote.link_label }} →</a>{{ end }}
+    </div>
+    <figure class="dl-window dl-term">
+      <div class="dl-chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="dl-chrome-title mono">~</span></div>
+      <pre class="mono">{{ range .lines }}{{ if hasPrefix . "#" }}<span class="dl-comment">{{ . }}</span>{{ else }}<span class="dl-prompt">$</span> {{ . }}{{ end }}
+{{ end }}</pre>
+    </figure>
+  </div>
+</section>
+{{ end }}
+
+{{ with $p.ops }}
+<section class="dl-section">
+  <div class="dl-inner">
+    <div class="cs-eyebrow">{{ $p.ops_eyebrow }}</div>
+    <h2 class="cs-h2">{{ $p.ops_title }}</h2>
+    <p class="dl-p dl-narrow">{{ $p.ops_text }}</p>
+    <div class="dl-ops">
+      {{ range . }}
+      <div class="dl-op">
+        <span class="dl-op-cmd mono">{{ .cmd }}</span>
+        <p>{{ .text }}</p>
+      </div>
+      {{ end }}
+    </div>
+    {{ with $p.ops_link }}<a class="dl-more" href="{{ . | relLangURL }}">{{ $p.ops_link_label }} →</a>{{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ with $p.install }}
+<section class="dl-section" id="install">
+  <div class="dl-inner">
+    <div class="cs-eyebrow">{{ $p.install_eyebrow }}</div>
+    <h2 class="cs-h2">{{ $p.install_title }}</h2>
+    <div class="dl-install-grid">
+      {{ range . }}
+      <div class="dl-install-card">
+        <h3 class="dl-h4">{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        <pre class="mono">{{ .code }}</pre>
+      </div>
+      {{ end }}
+    </div>
+    {{ with $p.install_note }}<p class="dl-note">{{ . | markdownify }}</p>{{ end }}
+  </div>
+</section>
+{{ end }}
+
+<section class="dl-section">
+  <div class="dl-inner">
+    <div class="cs-eyebrow">{{ i18n "home_browse_eyebrow" }}</div>
+    <h2 class="cs-h2">{{ i18n "home_browse_title" }}</h2>
+    <div class="cs-list-grid">
+      {{ range $sections }}
+      <a class="cs-list-card" href="{{ .RelPermalink }}">
+        <div class="cs-list-card-h">{{ .Title }}</div>
+        {{ with .Description }}<div class="cs-list-card-d">{{ . }}</div>{{ end }}
+        <div class="cs-list-card-arrow mono">→</div>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{ with $p.closing }}
+<section class="dl-closing">
+  <h2 class="dl-closing-title">{{ .title }}</h2>
+  <p class="dl-lead">{{ .text }}</p>
+  <div class="dl-ctas">
+    <a class="cs-btn cs-btn-primary cs-btn-lg" href="{{ $start }}">{{ i18n "home_get_started" }} →</a>
+    {{ with $p.cta_url }}<a class="cs-btn cs-btn-ghost cs-btn-lg" href="{{ . }}" target="_blank" rel="noopener">{{ $p.cta_label | default "GitHub" }} ↗</a>{{ end }}
+  </div>
+</section>
+{{ end }}
+
+<script>
+  document.querySelectorAll(".dl-copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(b.dataset.copy).then(function () {
+        b.textContent = "copied";
+        setTimeout(function () { b.textContent = "copy"; }, 1600);
+      });
+    });
+  });
+</script>

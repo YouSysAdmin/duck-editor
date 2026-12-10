@@ -1,0 +1,394 @@
+/* The landing page, partials/landing.html. Built on the tokens of the
+   theme, so it follows the light and the dark mode. The screens stay dark
+   in both, they are pictures of the editor. */
+
+.dl-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Hero */
+.dl-hero {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 88px var(--gutter) 56px;
+  text-align: center;
+}
+.dl-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  background: var(--bg-2);
+  color: var(--fg-2);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.dl-title {
+  margin: 22px auto 20px;
+  max-width: 900px;
+  font-size: clamp(42px, 6.2vw, 80px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.dl-title-a,
+.dl-title-b {
+  display: block;
+}
+.dl-title-a {
+  color: var(--fg-3);
+}
+.dl-title-b {
+  color: var(--fg-0);
+}
+.dl-lead {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--fg-2);
+  font-size: 18px;
+  line-height: 1.6;
+}
+.dl-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  margin: 32px auto 0;
+  padding: 8px 8px 8px 16px;
+  background: #0b0d10;
+  border: 1px solid #262d36;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+}
+.dl-install-line {
+  overflow-x: auto;
+  white-space: nowrap;
+  color: #d6d9de;
+  font-size: 13px;
+}
+.dl-prompt {
+  color: #a6e3a1;
+  user-select: none;
+}
+.dl-copy {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid #323a45;
+  border-radius: var(--r-sm);
+  background: #161a20;
+  color: #9aa1ab;
+  font-size: 12px;
+  cursor: pointer;
+}
+.dl-copy:hover {
+  color: #f4f5f7;
+  border-color: #6b7280;
+}
+.dl-ctas {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.dl-badges {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  color: var(--fg-3);
+  font-size: 12px;
+}
+
+/* Window frames around the screens */
+.dl-window {
+  margin: 0;
+  overflow: hidden;
+  background: #1e1e2e;
+  border: 1px solid #323a45;
+  border-radius: var(--r-lg);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.dl-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dl-chrome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #181825;
+  border-bottom: 1px solid #262d36;
+}
+.dl-chrome .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.dl-chrome .dot.r {
+  background: #ff5f57;
+}
+.dl-chrome .dot.y {
+  background: #febc2e;
+}
+.dl-chrome .dot.g {
+  background: #28c840;
+}
+.dl-chrome-title {
+  margin-left: 10px;
+  color: #6c7086;
+  font-size: 12px;
+}
+.dl-hero-shot {
+  margin-top: 56px;
+  text-align: left;
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 40px 100px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(203, 166, 247, 0.06), 0 0 80px rgba(203, 166, 247, 0.1);
+}
+.dl-caption {
+  margin: 18px auto 0;
+  color: var(--fg-3);
+  font-size: 14px;
+}
+
+/* Lowercase label in front of a caption or a showcase row */
+.dl-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  color: var(--fg-1);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+/* Sections */
+.dl-section {
+  padding: 72px 0;
+}
+.dl-band {
+  background: var(--bg-1);
+  border-top: 1px solid var(--line-1);
+  border-bottom: 1px solid var(--line-1);
+}
+.dl-p {
+  color: var(--fg-2);
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0 0 14px;
+}
+.dl-narrow {
+  max-width: 720px;
+}
+.dl-more {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--fg-0);
+  font-weight: 500;
+  font-size: 15px;
+}
+.dl-more:hover {
+  text-decoration: underline;
+}
+
+/* Showcase rows, the screen alternating left and right */
+.dl-rows {
+  display: grid;
+  gap: 96px;
+  margin-top: 48px;
+}
+.dl-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 56px;
+  align-items: center;
+}
+.dl-row-flip {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+.dl-row-flip .dl-row-text {
+  order: 2;
+}
+.dl-h3 {
+  margin: 14px 0 12px;
+  color: var(--fg-0);
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.dl-row-text p {
+  color: var(--fg-2);
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0;
+}
+.dl-keys {
+  display: grid;
+  gap: 8px;
+  margin: 22px 0 6px;
+}
+.dl-keys div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  align-items: baseline;
+}
+.dl-keys dt {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.dl-keys dd {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: 14px;
+}
+.dl-keys kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 7px;
+  border: 1px solid var(--line-3);
+  border-bottom-width: 2px;
+  border-radius: var(--r-xs);
+  background: var(--bg-2);
+  color: var(--fg-0);
+  font-family: var(--font-code);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Remote: text beside a terminal */
+.dl-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+.dl-term pre {
+  margin: 0;
+  padding: 20px 22px;
+  overflow-x: auto;
+  background: #1e1e2e;
+  border: 0;
+  border-radius: 0;
+  color: #cdd6f4;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.dl-comment {
+  color: #6c7086;
+}
+
+/* Ops commands */
+.dl-ops {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 32px 0 8px;
+}
+.dl-op {
+  padding: 18px 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+}
+.dl-op-cmd {
+  color: var(--fg-0);
+  font-size: 14px;
+  font-weight: 700;
+}
+.dl-op p {
+  margin: 8px 0 0;
+  color: var(--fg-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Installation */
+.dl-install-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.dl-install-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+}
+.dl-h4 {
+  margin: 0 0 6px;
+  color: var(--fg-0);
+  font-size: 17px;
+  font-weight: 600;
+}
+.dl-install-card p {
+  margin: 0 0 16px;
+  color: var(--fg-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.dl-install-card pre {
+  margin: auto 0 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  background: #0b0d10;
+  border: 1px solid #1c2128;
+  border-radius: var(--r-sm);
+  color: #d6d9de;
+  font-size: 12.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dl-note {
+  margin-top: 18px;
+  color: var(--fg-3);
+  font-size: 14px;
+}
+
+/* Closing call to action */
+.dl-closing {
+  padding: 88px var(--gutter) 104px;
+  text-align: center;
+  border-top: 1px solid var(--line-1);
+}
+.dl-closing-title {
+  margin: 0 0 14px;
+  color: var(--fg-0);
+  font-size: clamp(30px, 3.6vw, 44px);
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .dl-hero {
+    padding-top: 56px;
+  }
+  .dl-row,
+  .dl-row-flip,
+  .dl-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .dl-row-flip .dl-row-text {
+    order: 0;
+  }
+  .dl-rows {
+    gap: 64px;
+  }
+  .dl-install {
+    display: flex;
+  }
+}
