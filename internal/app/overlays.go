@@ -516,7 +516,13 @@ func (m Model) cursorDiagnostics(v *editor.View, top int) []*lipgloss.Layer {
 		}
 	}
 
-	rows = rows[:min(len(rows), diagnosticBoxHeight, max(v.Area.H-2, 0))]
+	cursorRow := -1
+	if row, _, ok := m.viewCursor(v); ok {
+		cursorRow = row
+	}
+
+	start, count := diagnosticBoxRows(min(len(rows), diagnosticBoxHeight), v.TextHeight(), cursorRow)
+	rows = rows[:count]
 	layers := make([]*lipgloss.Layer, 0, len(rows))
 	for i, r := range rows {
 		if r.text == "" {
@@ -525,10 +531,30 @@ func (m Model) cursorDiagnostics(v *editor.View, top int) []*lipgloss.Layer {
 
 		w := cmp.Or(r.block, lipgloss.Width(r.text))
 		layers = append(layers, lipgloss.NewLayer(m.theme.Render(r.style, r.text)).
-			X(v.Area.X+v.Area.W-w).Y(v.Area.Y+top+1+i).Z(3))
+			X(v.Area.X+v.Area.W-w).Y(v.Area.Y+top+start+i).Z(3))
 	}
 
 	return layers
+}
+
+// diagnosticBoxRows places a box of n rows in a text area of height rows,
+// one row below its top, and returns its first row and how many rows fit.
+// A box that would cover the cursor row goes below it, or to the side
+// of the cursor with more room when it fits on neither, so the text under
+// the cursor stays visible. A cursor row below zero is not shown.
+func diagnosticBoxRows(n, height, cursorRow int) (int, int) {
+	count := min(n, max(height-1, 0))
+	if cursorRow < 1 || cursorRow >= 1+count {
+		return 1, count
+	}
+
+	below := height - cursorRow - 1
+	above := cursorRow - 1
+	if below >= n || below >= above {
+		return cursorRow + 1, min(n, below)
+	}
+
+	return 1, above
 }
 
 // diagnosticFrame returns the source line of a diagnostic and a caret
