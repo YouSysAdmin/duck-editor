@@ -289,6 +289,7 @@ func walkOptions(e *Editor) walk.Options {
 	opts.GitIgnore = fp.GitIgnore
 	opts.Ignore = fp.Ignore
 	opts.GitExclude = fp.GitExclude
+	opts.GitGlobal = fp.GitGlobal
 	opts.FollowSymlinks = fp.FollowSymlinks
 	opts.MaxDepth = fp.MaxDepth
 

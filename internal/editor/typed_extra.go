@@ -928,9 +928,14 @@ func reflow(cx *Context, args []string) error {
 		width = n
 	}
 
+	var style edit.CommentStyle
+	if doc.language != nil {
+		style = edit.CommentStyle{Line: doc.language.CommentTokens, Block: doc.language.BlockCommentTokens}
+	}
+
 	text := doc.Text()
 	tx := edit.ChangeBySelection(text, doc.Selection(), func(r edit.Range) edit.Change {
-		return edit.Change{From: r.From(), To: r.To(), Text: edit.HardWrap(r.Fragment(text), width, string(doc.LineEnding()))}
+		return edit.Change{From: r.From(), To: r.To(), Text: edit.HardWrap(r.Fragment(text), width, string(doc.LineEnding()), style)}
 	})
 	doc.Apply(&tx)
 

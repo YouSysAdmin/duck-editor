@@ -321,6 +321,7 @@ type FilePicker struct {
 	Ignore         bool `yaml:"ignore"`
 	GitIgnore      bool `yaml:"git-ignore"`
 	GitExclude     bool `yaml:"git-exclude"`
+	GitGlobal      bool `yaml:"git-global"`
 	MaxDepth       int  `yaml:"max-depth"`
 }
 
@@ -420,7 +421,7 @@ func Default() Config {
 			},
 			FilePicker: FilePicker{
 				Hidden: true, FollowSymlinks: true, Ignore: true,
-				GitIgnore: true, GitExclude: true,
+				GitIgnore: true, GitExclude: true, GitGlobal: true,
 			},
 			FileTree: FileTree{Width: 30, Side: "left", FollowCurrentFile: true},
 		},

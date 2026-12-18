@@ -22,6 +22,10 @@ type Options struct {
 	// GitExclude honors .git/info/exclude.
 	GitExclude bool
 
+	// GitGlobal honors the global git excludes file, core.excludesFile
+	// or ~/.config/git/ignore.
+	GitGlobal bool
+
 	// FollowSymlinks descends into symlinked directories.
 	FollowSymlinks bool
 
@@ -31,7 +35,7 @@ type Options struct {
 
 // DefaultOptions are the file picker defaults.
 func DefaultOptions() Options {
-	return Options{Hidden: true, GitIgnore: true, Ignore: true, GitExclude: true, FollowSymlinks: true}
+	return Options{Hidden: true, GitIgnore: true, Ignore: true, GitExclude: true, GitGlobal: true, FollowSymlinks: true}
 }
 
 // Files walks root and calls fn with every file path, relative to root,
@@ -45,15 +49,10 @@ func Files(ctx context.Context, root string, opts Options, fn func(rel string) b
 	}
 
 	var matchers []*Matcher
-	if opts.GitIgnore {
-		matchers = append(matchers, parentIgnores(root)...)
-	}
-
-	if opts.GitExclude {
-		if gitRoot, ok := findGitRoot(root); ok {
-			if m := loadIgnoreFile(filepath.Join(gitRoot, ".git", "info", "exclude"), gitRoot); m != nil {
-				matchers = append(matchers, m)
-			}
+	if gitRoot, ok := findGitRoot(root); ok {
+		matchers = append(matchers, repoRules(gitRoot, opts, localSource())...)
+		if opts.GitIgnore {
+			matchers = append(matchers, parentIgnores(gitRoot, root)...)
 		}
 	}
 
@@ -187,12 +186,7 @@ func (w *walker) ignored(path string, isDir bool, matchers []*Matcher) bool {
 
 // parentIgnores loads .gitignore files from the ancestors of root up to
 // the repository root so nested project directories respect them.
-func parentIgnores(root string) []*Matcher {
-	gitRoot, ok := findGitRoot(root)
-	if !ok {
-		return nil
-	}
-
+func parentIgnores(gitRoot, root string) []*Matcher {
 	var out []*Matcher
 	dir := gitRoot
 	for dir != root {

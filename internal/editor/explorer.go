@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"io/fs"
+	"os"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -214,15 +215,7 @@ func listDir(h host.Host, dir string, opts walk.Options, asRoot bool) ([]PickerI
 		return nil, err
 	}
 
-	exists := func(paths []string) []bool {
-		found, _ := h.Exists(paths)
-		if len(found) != len(paths) {
-			return make([]bool, len(paths))
-		}
-
-		return found
-	}
-	filter := walk.NewDirFilter(dir, opts, exists, h.ReadFile)
+	filter := walk.NewDirFilter(dir, opts, dirSource(h))
 	entries = slices.DeleteFunc(entries, func(entry host.DirEntry) bool { return filter.Skip(entry.Name, entry.IsDir()) })
 	// Listings come sorted by name, directories go first.
 	slices.SortStableFunc(entries, func(a, b host.DirEntry) int {
@@ -569,4 +562,29 @@ func (x *explorer) createFromQuery(cx *Context) {
 
 	openItem(cx, PickerItem{Path: path, Line: -1}, PickerOpen)
 	e.SetStatus("new file %s, written on save", e.displayDir(path))
+}
+
+// dirSource reads the ignore files of a directory listing through the
+// host that holds it. The git environment variables count on this
+// machine only.
+func dirSource(h host.Host) walk.DirSource {
+	home, _ := h.Home()
+	src := walk.DirSource{
+		Exists: func(paths []string) []bool {
+			found, _ := h.Exists(paths)
+			if len(found) != len(paths) {
+				return make([]bool, len(paths))
+			}
+
+			return found
+		},
+		Read: h.ReadFile,
+		Home: home,
+	}
+	if _, local := h.(host.Local); local {
+		src.ConfigHome = os.Getenv("XDG_CONFIG_HOME")
+		src.GlobalConfig = os.Getenv("GIT_CONFIG_GLOBAL")
+	}
+
+	return src
 }

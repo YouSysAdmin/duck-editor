@@ -562,3 +562,14 @@ func TestServerFromSearchPaths(t *testing.T) {
 		t.Fatalf("started %q, want %q", command, want)
 	}
 }
+
+// TestLSPRestartDisabled starts nothing when lsp.enable is off.
+func TestLSPRestartDisabled(t *testing.T) {
+	e, fakes := newRestartEditor(t)
+	e.Config.Editor.LSP.Enable = false
+	before := len(*fakes)
+	e.feed(t, ":lsp-restart<ret>")
+	if len(*fakes) != before || !e.Status().IsError {
+		t.Fatalf("%d servers started, status %+v", len(*fakes), e.Status())
+	}
+}

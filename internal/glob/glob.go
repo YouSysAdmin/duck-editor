@@ -26,10 +26,11 @@ type Options struct {
 var never = regexp.MustCompile(`[^\x00-\x{10FFFF}]`)
 
 // Compile converts a glob to a regexp over a whole slash separated path.
-// A glob without a slash matches the file name in any directory. A glob
-// that makes no valid regexp matches nothing.
+// A glob without a slash outside its character classes matches the file
+// name in any directory. A glob that makes no valid regexp matches
+// nothing.
 func Compile(glob string, opts Options) *regexp.Regexp {
-	if !strings.Contains(glob, "/") {
+	if !hasSeparator(glob) {
 		return compile("^(?:.*/)?" + Body(glob, opts) + "$")
 	}
 
@@ -40,6 +41,24 @@ func Compile(glob string, opts Options) *regexp.Regexp {
 // its start, also for a glob without a slash.
 func Anchored(glob string, opts Options) *regexp.Regexp {
 	return compile("^" + Body(glob, opts) + "$")
+}
+
+// hasSeparator reports whether a glob holds a slash outside its
+// character classes.
+func hasSeparator(glob string) bool {
+	runes := []rune(glob)
+	for i := 0; i < len(runes); i++ {
+		switch runes[i] {
+		case '/':
+			return true
+		case '[':
+			if end := slices.Index(runes[i:], ']'); end >= 0 {
+				i += end
+			}
+		}
+	}
+
+	return false
 }
 
 func compile(expr string) *regexp.Regexp {
@@ -85,15 +104,16 @@ func Body(glob string, opts Options) string {
 				continue
 			}
 
+			// A class stays inside a path segment like ? does.
 			class := string(runes[i+1 : i+end])
-			if strings.HasPrefix(class, "!") {
-				class = "^" + class[1:]
+			if rest, ok := strings.CutPrefix(class, "!"); ok {
+				class = "^/" + rest
 			}
 
 			sb.WriteString("[" + class + "]")
 			i += end
 		case ch == '{' && opts.Braces:
-			end := slices.Index(runes[i:], '}')
+			end := closingBrace(runes[i:])
 			if end < 0 {
 				sb.WriteString(`\{`)
 
@@ -126,9 +146,50 @@ func braces(body string, opts Options) string {
 	}
 
 	var alts []string
-	for alt := range strings.SplitSeq(body, ",") {
+	for _, alt := range splitAlternatives(body) {
 		alts = append(alts, Body(alt, opts))
 	}
 
 	return "(?:" + strings.Join(alts, "|") + ")"
+}
+
+// closingBrace returns the index of the brace closing the one runes
+// starts with, -1 when it is not closed.
+func closingBrace(runes []rune) int {
+	depth := 0
+	for i, ch := range runes {
+		switch ch {
+		case '{':
+			depth++
+		case '}':
+			depth--
+			if depth == 0 {
+				return i
+			}
+		}
+	}
+
+	return -1
+}
+
+// splitAlternatives splits the inside of a brace group at the commas
+// outside nested groups.
+func splitAlternatives(body string) []string {
+	var alts []string
+	depth, start := 0, 0
+	for i, ch := range body {
+		switch ch {
+		case '{':
+			depth++
+		case '}':
+			depth--
+		case ',':
+			if depth == 0 {
+				alts = append(alts, body[start:i])
+				start = i + 1
+			}
+		}
+	}
+
+	return append(alts, body[start:])
 }

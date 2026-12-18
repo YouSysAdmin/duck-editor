@@ -719,15 +719,15 @@ func TestSortReflowAndDiffReset(t *testing.T) {
 		t.Fatal("sort with one selection must fail")
 	}
 
-	if got := edit.HardWrap("  one two three four five\n", 12, "\n"); got != "  one two\n  three four\n  five\n" {
+	if got := edit.HardWrap("  one two three four five\n", 12, "\n", edit.CommentStyle{}); got != "  one two\n  three four\n  five\n" {
 		t.Fatalf("hardWrap = %q", got)
 	}
 
-	if got := edit.HardWrap("a b\n\nc d", 80, "\n"); got != "a b\n\nc d" {
+	if got := edit.HardWrap("a b\n\nc d", 80, "\n", edit.CommentStyle{}); got != "a b\n\nc d" {
 		t.Fatalf("paragraphs = %q", got)
 	}
 
-	if got := edit.HardWrap("a b\r\n\r\nc d e\r\n", 3, "\r\n"); got != "a b\r\n\r\nc d\r\ne\r\n" {
+	if got := edit.HardWrap("a b\r\n\r\nc d e\r\n", 3, "\r\n", edit.CommentStyle{}); got != "a b\r\n\r\nc d\r\ne\r\n" {
 		t.Fatalf("crlf = %q", got)
 	}
 

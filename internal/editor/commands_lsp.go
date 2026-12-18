@@ -126,6 +126,10 @@ func init() {
 				return cmdError("no language server configured for this buffer")
 			}
 
+			if e.lspDisabled || !e.Config.Editor.LSP.Enable {
+				return cmdError("language servers are disabled, lsp.enable is off")
+			}
+
 			affected, _ := e.stopDocServers(doc)
 			// Documents of the language whose servers went away earlier
 			// get them back too.

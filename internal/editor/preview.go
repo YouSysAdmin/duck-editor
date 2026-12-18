@@ -169,15 +169,7 @@ func listPreview(h host.Host, dir string, opts walk.Options) ([]PreviewEntry, er
 		return nil, err
 	}
 
-	exists := func(paths []string) []bool {
-		found, _ := h.Exists(paths)
-		if len(found) != len(paths) {
-			return make([]bool, len(paths))
-		}
-
-		return found
-	}
-	filter := walk.NewDirFilter(dir, opts, exists, h.ReadFile)
+	filter := walk.NewDirFilter(dir, opts, dirSource(h))
 	out := make([]PreviewEntry, 0, len(entries))
 	for _, entry := range entries {
 		if !filter.Skip(entry.Name, entry.IsDir()) {

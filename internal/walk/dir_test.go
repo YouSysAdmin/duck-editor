@@ -36,7 +36,7 @@ func TestDirFilter(t *testing.T) {
 
 		return out
 	}
-	f := NewDirFilter(filepath.Join(root, "sub"), DefaultOptions(), exists, os.ReadFile)
+	f := NewDirFilter(filepath.Join(root, "sub"), DefaultOptions(), DirSource{Exists: exists, Read: os.ReadFile})
 	cases := map[string]bool{"a.log": true, "keep.log": false, "build": true, "main.go": false, ".env": true}
 	for name, want := range cases {
 		if got := f.Skip(name, name == "build"); got != want {
@@ -44,7 +44,7 @@ func TestDirFilter(t *testing.T) {
 		}
 	}
 
-	all := NewDirFilter(filepath.Join(root, "sub"), Options{}, exists, os.ReadFile)
+	all := NewDirFilter(filepath.Join(root, "sub"), Options{}, DirSource{Exists: exists, Read: os.ReadFile})
 	if all.Skip("a.log", false) || all.Skip(".env", false) {
 		t.Error("no options should skip nothing but .git")
 	}
@@ -81,7 +81,7 @@ func TestDirFilterMatchesFiles(t *testing.T) {
 
 		return out
 	}
-	f := NewDirFilter(root, DefaultOptions(), exists, os.ReadFile)
+	f := NewDirFilter(root, DefaultOptions(), DirSource{Exists: exists, Read: os.ReadFile})
 	for name := range files {
 		if shown := !f.Skip(name, false); shown != walked[name] {
 			t.Errorf("%s: explorer shows %v, the walk lists %v", name, shown, walked[name])
@@ -131,7 +131,7 @@ func TestInsideIgnoredDir(t *testing.T) {
 		return out
 	}
 	for _, dir := range []string{"build", "out"} {
-		f := NewDirFilter(filepath.Join(root, dir), DefaultOptions(), exists, os.ReadFile)
+		f := NewDirFilter(filepath.Join(root, dir), DefaultOptions(), DirSource{Exists: exists, Read: os.ReadFile})
 		if f.Skip("main.go", false) || f.Skip("sub", true) {
 			t.Errorf("%s: entries of the opened directory are hidden", dir)
 		}

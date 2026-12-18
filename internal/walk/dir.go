@@ -16,11 +16,10 @@ type DirFilter struct {
 
 // NewDirFilter loads the ignore rules for dir the way Files applies them
 // to a walk from the repository root, or from dir itself outside a
-// repository. exists reports which of the paths exist, read returns a
-// file.
-func NewDirFilter(dir string, opts Options, exists func(paths []string) []bool, read func(path string) ([]byte, error)) *DirFilter {
+// repository.
+func NewDirFilter(dir string, opts Options, src DirSource) *DirFilter {
 	f := &DirFilter{dir: dir, opts: opts}
-	if !opts.GitIgnore && !opts.Ignore && !opts.GitExclude {
+	if !opts.GitIgnore && !opts.Ignore && !opts.GitExclude && !opts.GitGlobal {
 		return f
 	}
 
@@ -35,7 +34,7 @@ func NewDirFilter(dir string, opts Options, exists func(paths []string) []bool, 
 		}
 	}
 
-	found := exists(candidates)
+	found := src.Exists(candidates)
 	top := 0
 	gitRoot := ""
 	for i, ok := range found {
@@ -47,12 +46,12 @@ func NewDirFilter(dir string, opts Options, exists func(paths []string) []bool, 
 	}
 
 	load := func(path, base string) {
-		if data, err := read(path); err == nil {
+		if data, err := src.Read(path); err == nil {
 			f.matchers = append(f.matchers, ParseIgnore(string(data), base))
 		}
 	}
-	if opts.GitExclude && gitRoot != "" {
-		load(filepath.Join(gitRoot, ".git", "info", "exclude"), gitRoot)
+	if gitRoot != "" {
+		f.matchers = append(f.matchers, repoRules(gitRoot, opts, src)...)
 	}
 
 	for i := top; i >= 0; i-- {

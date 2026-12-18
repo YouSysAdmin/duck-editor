@@ -36,6 +36,13 @@ func TestCompile(t *testing.T) {
 		{"v{1..3}.txt", Options{Braces: true}, "v1..3.txt", true},
 		{"a{b.txt", all, "a{b.txt", true},
 		{"a+b.txt", all, "a+b.txt", true},
+		{"[!ab].txt", all, "x/.txt", false},
+		{"[a/]x.c", all, "sub/ax.c", true},
+		{"[a/]x[b/].c", all, "sub/axb.c", true},
+		{"a[/]b/*.c", all, "x/a/b/c.c", false},
+		{"*.{js,{ts,tsx}}", all, "a.tsx", true},
+		{"*.{js,{ts,tsx}}", all, "a.{ts", false},
+		{"{a,b{1..2}}.c", all, "b2.c", true},
 	}
 	for _, tt := range tests {
 		if got := Compile(tt.glob, tt.opts).MatchString(tt.path); got != tt.match {
