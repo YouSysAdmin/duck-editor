@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1040" height="572" viewBox="0 0 1040 572">
+<style>text{font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:14px;white-space:pre}</style>
+<rect width="1040" height="572" rx="0" fill="#1e1e2e"/>
+<rect x="74.8" y="16.0" width="8.9" height="18.5" fill="#f5e0dc"/>
+<text x="32.8" y="29.5" fill="#b4befe" textLength="25.2" lengthAdjust="spacingAndGlyphs">  1</text>
+<text x="74.8" y="29.5" fill="#1e1e2e" textLength="8.4" lengthAdjust="spacingAndGlyphs">p</text>
+<text x="83.2" y="29.5" fill="#cba6f7" textLength="50.4" lengthAdjust="spacingAndGlyphs">ackage</text>
+<text x="142.0" y="29.5" fill="#f9e2af" font-style="italic" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
+<text x="32.8" y="47.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  2</text>
+<text x="66.4" y="47.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">┌─</text>
+<text x="83.2" y="47.5" fill="#b4befe" font-weight="bold" textLength="126.0" lengthAdjust="spacingAndGlyphs"> Global search </text>
+<text x="209.2" y="47.5" fill="#7f849c" textLength="327.6" lengthAdjust="spacingAndGlyphs">────────────────────────────────────┐┌─</text>
+<text x="536.8" y="47.5" fill="#b4befe" font-weight="bold" textLength="193.2" lengthAdjust="spacingAndGlyphs"> internal/host/host.go </text>
+<text x="730.0" y="47.5" fill="#7f849c" textLength="243.6" lengthAdjust="spacingAndGlyphs">────────────────────────────┐</text>
+<text x="32.8" y="65.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  3</text>
+<text x="66.4" y="65.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="461.2" y="65.5" fill="#7f849c" textLength="42.0" lengthAdjust="spacingAndGlyphs">18/18</text>
+<text x="511.6" y="65.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="65.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">149</text>
+<text x="595.6" y="65.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
+<text x="965.2" y="65.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="83.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  4</text>
+<text x="66.4" y="83.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="83.5" fill="#585b70" textLength="436.8" lengthAdjust="spacingAndGlyphs">────────────────────────────────────────────────────</text>
+<text x="511.6" y="83.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="83.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">150</text>
+<text x="965.2" y="83.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="101.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  5</text>
+<text x="66.4" y="101.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="101.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/editor/remote.go:90: return errors.Is(… </text>
+<text x="511.6" y="101.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="101.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">151</text>
+<text x="595.6" y="101.5" fill="#9399b2" font-style="italic" textLength="361.2" lengthAdjust="spacingAndGlyphs">// ExitError is a command that exited with </text>
+<text x="965.2" y="101.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="83.2" y="106.0" width="420.5" height="18.5" fill="#313244"/>
+<text x="32.8" y="119.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  6</text>
+<text x="66.4" y="119.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="83.2" y="119.5" fill="#cdd6f4" font-weight="bold" textLength="420.0" lengthAdjust="spacingAndGlyphs">&gt; internal/host/host.go:161: // ErrDisconnected i…</text>
+<text x="511.6" y="119.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="119.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">152</text>
+<text x="595.6" y="119.5" fill="#cba6f7" textLength="33.6" lengthAdjust="spacingAndGlyphs">type</text>
+<text x="637.6" y="119.5" fill="#f9e2af" textLength="75.6" lengthAdjust="spacingAndGlyphs">ExitError</text>
+<text x="721.6" y="119.5" fill="#cba6f7" textLength="50.4" lengthAdjust="spacingAndGlyphs">struct</text>
+<text x="780.4" y="119.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
+<text x="965.2" y="119.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="137.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  7</text>
+<text x="66.4" y="137.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="137.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/host/host.go:162: var ErrDisconnected … </text>
+<text x="511.6" y="137.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="137.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">153</text>
+<text x="629.2" y="137.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">Code</text>
+<text x="688.0" y="137.5" fill="#f9e2af" textLength="25.2" lengthAdjust="spacingAndGlyphs">int</text>
+<text x="965.2" y="137.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="155.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  8</text>
+<text x="66.4" y="155.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="155.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go:57: // ErrDisconnected.  </text>
+<text x="511.6" y="155.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="155.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">154</text>
+<text x="629.2" y="155.5" fill="#89b4fa" textLength="50.4" lengthAdjust="spacingAndGlyphs">Stderr</text>
+<text x="688.0" y="155.5" fill="#9399b2" textLength="16.8" lengthAdjust="spacingAndGlyphs">[]</text>
+<text x="704.8" y="155.5" fill="#f9e2af" textLength="33.6" lengthAdjust="spacingAndGlyphs">byte</text>
+<text x="965.2" y="155.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="173.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  9</text>
+<text x="66.4" y="173.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="173.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go:174: return ErrDisconne… </text>
+<text x="511.6" y="173.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="173.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">155</text>
+<text x="595.6" y="173.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
+<text x="965.2" y="173.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="191.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 10</text>
+<text x="66.4" y="191.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="191.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go:312: p.fail(ErrDisconne… </text>
+<text x="511.6" y="191.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="191.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">156</text>
+<text x="965.2" y="191.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="209.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 11</text>
+<text x="66.4" y="209.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="209.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go:417: return nil, nil, E… </text>
+<text x="511.6" y="209.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="209.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">157</text>
+<text x="595.6" y="209.5" fill="#cba6f7" textLength="33.6" lengthAdjust="spacingAndGlyphs">func</text>
+<text x="637.6" y="209.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
+<text x="646.0" y="209.5" fill="#eba0ac" font-style="italic" textLength="8.4" lengthAdjust="spacingAndGlyphs">e</text>
+<text x="662.8" y="209.5" fill="#89dceb" textLength="8.4" lengthAdjust="spacingAndGlyphs">*</text>
+<text x="671.2" y="209.5" fill="#f9e2af" textLength="75.6" lengthAdjust="spacingAndGlyphs">ExitError</text>
+<text x="746.8" y="209.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">)</text>
+<text x="763.6" y="209.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">Error</text>
+<text x="805.6" y="209.5" fill="#9399b2" textLength="16.8" lengthAdjust="spacingAndGlyphs">()</text>
+<text x="830.8" y="209.5" fill="#f9e2af" textLength="50.4" lengthAdjust="spacingAndGlyphs">string</text>
+<text x="889.6" y="209.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
+<text x="965.2" y="209.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="227.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 12</text>
+<text x="66.4" y="227.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="227.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go:425: return nil, nil, E… </text>
+<text x="511.6" y="227.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="227.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">158</text>
+<text x="629.2" y="227.5" fill="#cba6f7" textLength="50.4" lengthAdjust="spacingAndGlyphs">return</text>
+<text x="679.6" y="227.5" fill="#cdd6f4" textLength="33.6" lengthAdjust="spacingAndGlyphs"> fmt</text>
+<text x="713.2" y="227.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
+<text x="721.6" y="227.5" fill="#89b4fa" textLength="58.8" lengthAdjust="spacingAndGlyphs">Sprintf</text>
+<text x="780.4" y="227.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
+<text x="788.8" y="227.5" fill="#a6e3a1" textLength="134.4" lengthAdjust="spacingAndGlyphs">&quot;exit status %d&quot;</text>
+<text x="923.2" y="227.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">,</text>
+<text x="931.6" y="227.5" fill="#cdd6f4" textLength="16.8" lengthAdjust="spacingAndGlyphs"> e</text>
+<text x="948.4" y="227.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
+<text x="965.2" y="227.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="245.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 13</text>
+<text x="66.4" y="245.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="245.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go:434: return nil, nil, E… </text>
+<text x="511.6" y="245.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="245.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">159</text>
+<text x="595.6" y="245.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
+<text x="965.2" y="245.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="263.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 14</text>
+<text x="66.4" y="263.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="263.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go:479: return response{},… </text>
+<text x="511.6" y="263.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="263.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">160</text>
+<text x="965.2" y="263.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="595.6" y="268.0" width="361.7" height="18.5" fill="#45475a"/>
+<text x="32.8" y="281.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 15</text>
+<text x="66.4" y="281.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="281.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go:512: return ErrDisconne… </text>
+<text x="511.6" y="281.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="281.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">161</text>
+<text x="595.6" y="281.5" fill="#9399b2" font-weight="bold" font-style="italic" textLength="361.2" lengthAdjust="spacingAndGlyphs">// ErrDisconnected is returned while a remo</text>
+<text x="965.2" y="281.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="299.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 16</text>
+<text x="66.4" y="299.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="299.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go:577: if errors.Is(err, … </text>
+<text x="511.6" y="299.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="299.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">162</text>
+<text x="595.6" y="299.5" fill="#cba6f7" textLength="25.2" lengthAdjust="spacingAndGlyphs">var</text>
+<text x="620.8" y="299.5" fill="#cdd6f4" textLength="142.8" lengthAdjust="spacingAndGlyphs"> ErrDisconnected </text>
+<text x="763.6" y="299.5" fill="#89dceb" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
+<text x="772.0" y="299.5" fill="#cdd6f4" textLength="58.8" lengthAdjust="spacingAndGlyphs"> errors</text>
+<text x="830.8" y="299.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
+<text x="839.2" y="299.5" fill="#89b4fa" textLength="25.2" lengthAdjust="spacingAndGlyphs">New</text>
+<text x="864.4" y="299.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
+<text x="872.8" y="299.5" fill="#a6e3a1" textLength="84.0" lengthAdjust="spacingAndGlyphs">&quot;no connec</text>
+<text x="965.2" y="299.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="317.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 17</text>
+<text x="66.4" y="317.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="317.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go:635: return &quot;&quot;, ErrDisc… </text>
+<text x="511.6" y="317.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="317.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">163</text>
+<text x="965.2" y="317.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="335.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 18</text>
+<text x="66.4" y="335.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="335.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go:739: return nil, ErrDis… </text>
+<text x="511.6" y="335.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="335.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">164</text>
+<text x="595.6" y="335.5" fill="#9399b2" font-style="italic" textLength="361.2" lengthAdjust="spacingAndGlyphs">// File names a file on a host, the local m</text>
+<text x="965.2" y="335.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="353.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 19</text>
+<text x="66.4" y="353.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="353.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go:767: return nil, ErrDis… </text>
+<text x="511.6" y="353.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="353.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">165</text>
+<text x="595.6" y="353.5" fill="#cba6f7" textLength="33.6" lengthAdjust="spacingAndGlyphs">type</text>
+<text x="637.6" y="353.5" fill="#f9e2af" textLength="33.6" lengthAdjust="spacingAndGlyphs">File</text>
+<text x="679.6" y="353.5" fill="#cba6f7" textLength="50.4" lengthAdjust="spacingAndGlyphs">struct</text>
+<text x="738.4" y="353.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
+<text x="965.2" y="353.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="371.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 20</text>
+<text x="66.4" y="371.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="371.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go:846: return 0, ErrDisco… </text>
+<text x="511.6" y="371.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="371.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">166</text>
+<text x="629.2" y="371.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">Host</text>
+<text x="671.2" y="371.5" fill="#f9e2af" textLength="33.6" lengthAdjust="spacingAndGlyphs">Host</text>
+<text x="965.2" y="371.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="389.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 21</text>
+<text x="66.4" y="389.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="389.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/host/remote_test.go:195: if err := pro… </text>
+<text x="511.6" y="389.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="389.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">167</text>
+<text x="629.2" y="389.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">Path</text>
+<text x="671.2" y="389.5" fill="#f9e2af" textLength="50.4" lengthAdjust="spacingAndGlyphs">string</text>
+<text x="965.2" y="389.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="407.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 22</text>
+<text x="66.4" y="407.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="407.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">   internal/host/remote_test.go:199: if _, err := … </text>
+<text x="511.6" y="407.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="407.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">168</text>
+<text x="595.6" y="407.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
+<text x="965.2" y="407.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="425.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 23</text>
+<text x="66.4" y="425.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="511.6" y="425.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="425.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">169</text>
+<text x="965.2" y="425.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="443.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 24</text>
+<text x="66.4" y="443.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="511.6" y="443.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="443.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">170</text>
+<text x="595.6" y="443.5" fill="#9399b2" font-style="italic" textLength="336.0" lengthAdjust="spacingAndGlyphs">// Read returns the content of the file.</text>
+<text x="965.2" y="443.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="461.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 25</text>
+<text x="66.4" y="461.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="511.6" y="461.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="461.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">171</text>
+<text x="595.6" y="461.5" fill="#cba6f7" textLength="33.6" lengthAdjust="spacingAndGlyphs">func</text>
+<text x="637.6" y="461.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
+<text x="646.0" y="461.5" fill="#eba0ac" font-style="italic" textLength="8.4" lengthAdjust="spacingAndGlyphs">f</text>
+<text x="662.8" y="461.5" fill="#f9e2af" textLength="33.6" lengthAdjust="spacingAndGlyphs">File</text>
+<text x="696.4" y="461.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">)</text>
+<text x="713.2" y="461.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">Read</text>
+<text x="746.8" y="461.5" fill="#9399b2" textLength="16.8" lengthAdjust="spacingAndGlyphs">()</text>
+<text x="772.0" y="461.5" fill="#9399b2" textLength="25.2" lengthAdjust="spacingAndGlyphs">([]</text>
+<text x="797.2" y="461.5" fill="#f9e2af" textLength="33.6" lengthAdjust="spacingAndGlyphs">byte</text>
+<text x="830.8" y="461.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">,</text>
+<text x="847.6" y="461.5" fill="#f9e2af" textLength="42.0" lengthAdjust="spacingAndGlyphs">error</text>
+<text x="889.6" y="461.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">)</text>
+<text x="906.4" y="461.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
+<text x="965.2" y="461.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="479.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 26</text>
+<text x="66.4" y="479.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="511.6" y="479.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="553.6" y="479.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">172</text>
+<text x="629.2" y="479.5" fill="#cba6f7" font-style="italic" textLength="16.8" lengthAdjust="spacingAndGlyphs">if</text>
+<text x="646.0" y="479.5" fill="#cdd6f4" textLength="16.8" lengthAdjust="spacingAndGlyphs"> f</text>
+<text x="662.8" y="479.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
+<text x="671.2" y="479.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">Host</text>
+<text x="713.2" y="479.5" fill="#89dceb" textLength="16.8" lengthAdjust="spacingAndGlyphs">==</text>
+<text x="738.4" y="479.5" fill="#fab387" textLength="25.2" lengthAdjust="spacingAndGlyphs">nil</text>
+<text x="772.0" y="479.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
+<text x="965.2" y="479.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="497.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 27</text>
+<text x="66.4" y="497.5" fill="#7f849c" textLength="907.2" lengthAdjust="spacingAndGlyphs">└────────────────────────────────────────────────────┘└────────────────────────────────────────────────────┘</text>
+<text x="32.8" y="515.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 28</text>
+<text x="32.8" y="533.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 29</text>
+<text x="74.8" y="533.5" fill="#cba6f7" textLength="42.0" lengthAdjust="spacingAndGlyphs">const</text>
+<text x="125.2" y="533.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
+<rect x="16.0" y="538.0" width="1008.5" height="18.5" fill="#181825"/>
+<text x="24.4" y="551.5" fill="#bac2de" font-weight="bold" textLength="25.2" lengthAdjust="spacingAndGlyphs">NOR</text>
+<text x="49.6" y="551.5" fill="#bac2de" textLength="974.4" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go                                                                                      1:1 </text>
+</svg>

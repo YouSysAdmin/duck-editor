@@ -506,14 +506,18 @@ func (m Model) View() tea.View {
 	return v
 }
 
-// textCursor positions the terminal cursor on the focused view.
-func (m Model) textCursor() *tea.Cursor {
+// viewCursor returns the row and column of the primary cursor of a view
+// inside its area, ok is false when the cursor is scrolled out of it.
+func (m Model) viewCursor(view *editor.View) (int, int, bool) {
 	ed := m.editor
-	view := ed.View()
-	doc := ed.Doc()
+	doc, found := ed.Docs[view.DocID]
+	if !found {
+		return 0, 0, false
+	}
+
 	text := doc.Text()
 	gutter := ed.GutterWidth(doc)
-	cursor := doc.Selection().Primary().Cursor(text)
+	cursor := doc.SelectionFor(view.ID).Primary().Cursor(text)
 	pos := edit.VisualCoordsAtPos(text, cursor, doc.TabWidth())
 	row := pos.Row - view.FirstLine
 	col := gutter + pos.Col - view.FirstCol
@@ -526,6 +530,17 @@ func (m Model) textCursor() *tea.Cursor {
 	}
 
 	if row < 0 || row >= view.TextHeight() || col < gutter || col >= view.Area.W {
+		return 0, 0, false
+	}
+
+	return row, col, true
+}
+
+// textCursor positions the terminal cursor on the focused view.
+func (m Model) textCursor() *tea.Cursor {
+	view := m.editor.View()
+	row, col, ok := m.viewCursor(view)
+	if !ok {
 		return nil
 	}
 

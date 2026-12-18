@@ -907,3 +907,31 @@ func TestFileTreePanel(t *testing.T) {
 		t.Fatalf("cursor %+v after C-w l", c)
 	}
 }
+
+func TestDiagnosticBoxRows(t *testing.T) {
+	tests := []struct {
+		name                    string
+		n, height, cursor       int
+		wantStart, wantRowCount int
+	}{
+		{"cursor above the box", 5, 20, 0, 1, 5},
+		{"cursor below the box", 5, 20, 8, 1, 5},
+		{"cursor out of view", 5, 20, -1, 1, 5},
+		{"moves below the cursor", 5, 20, 3, 4, 5},
+		{"cut by the height", 30, 20, -1, 1, 19},
+		{"more room above, cut", 8, 12, 7, 1, 6},
+		{"more room below, cut", 8, 10, 3, 4, 6},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			start, count := diagnosticBoxRows(tt.n, tt.height, tt.cursor)
+			if start != tt.wantStart || count != tt.wantRowCount {
+				t.Fatalf("diagnosticBoxRows(%d, %d, %d) = %d, %d, want %d, %d", tt.n, tt.height, tt.cursor, start, count, tt.wantStart, tt.wantRowCount)
+			}
+
+			if tt.cursor >= start && tt.cursor < start+count {
+				t.Fatalf("box rows %d..%d cover the cursor row %d", start, start+count-1, tt.cursor)
+			}
+		})
+	}
+}

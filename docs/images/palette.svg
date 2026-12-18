@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1040" height="572" viewBox="0 0 1040 572">
+<style>text{font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:14px;white-space:pre}</style>
+<rect width="1040" height="572" rx="0" fill="#1e1e2e"/>
+<rect x="74.8" y="16.0" width="8.9" height="18.5" fill="#f5e0dc"/>
+<text x="32.8" y="29.5" fill="#b4befe" textLength="25.2" lengthAdjust="spacingAndGlyphs">  1</text>
+<text x="74.8" y="29.5" fill="#1e1e2e" textLength="8.4" lengthAdjust="spacingAndGlyphs">p</text>
+<text x="83.2" y="29.5" fill="#cba6f7" textLength="50.4" lengthAdjust="spacingAndGlyphs">ackage</text>
+<text x="142.0" y="29.5" fill="#f9e2af" font-style="italic" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
+<text x="32.8" y="47.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  2</text>
+<text x="66.4" y="47.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">┌─</text>
+<text x="83.2" y="47.5" fill="#b4befe" font-weight="bold" textLength="84.0" lengthAdjust="spacingAndGlyphs"> Commands </text>
+<text x="167.2" y="47.5" fill="#7f849c" textLength="806.4" lengthAdjust="spacingAndGlyphs">─────────────────────────────────────────┐┌────────────────────────────────────────────────────┐</text>
+<text x="32.8" y="65.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  3</text>
+<text x="66.4" y="65.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="65.5" fill="#cdd6f4" textLength="378.0" lengthAdjust="spacingAndGlyphs"> split                                       </text>
+<text x="452.8" y="65.5" fill="#7f849c" textLength="50.4" lengthAdjust="spacingAndGlyphs">14/450</text>
+<text x="511.6" y="65.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="528.4" y="65.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">  split_selection                                   </text>
+<text x="965.2" y="65.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="83.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  4</text>
+<text x="66.4" y="83.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="83.5" fill="#585b70" textLength="436.8" lengthAdjust="spacingAndGlyphs">────────────────────────────────────────────────────</text>
+<text x="511.6" y="83.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="83.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="83.2" y="88.0" width="420.5" height="18.5" fill="#313244"/>
+<text x="32.8" y="101.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  5</text>
+<text x="66.4" y="101.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="83.2" y="101.5" fill="#cdd6f4" font-weight="bold" textLength="16.8" lengthAdjust="spacingAndGlyphs">&gt; </text>
+<text x="100.0" y="101.5" fill="#89b4fa" font-weight="bold" textLength="42.0" lengthAdjust="spacingAndGlyphs">split</text>
+<text x="142.0" y="101.5" fill="#cdd6f4" font-weight="bold" textLength="361.2" lengthAdjust="spacingAndGlyphs">_selection  S                              </text>
+<text x="511.6" y="101.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="528.4" y="101.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">  Split selections on regex matches                 </text>
+<text x="965.2" y="101.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="119.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  6</text>
+<text x="66.4" y="119.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="100.0" y="119.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">split</text>
+<text x="142.0" y="119.5" fill="#cdd6f4" textLength="369.6" lengthAdjust="spacingAndGlyphs">_selection_on_newline  A-s                  </text>
+<text x="511.6" y="119.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="119.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="137.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  7</text>
+<text x="66.4" y="137.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="137.5" fill="#cdd6f4" textLength="42.0" lengthAdjust="spacingAndGlyphs">   :h</text>
+<text x="116.8" y="137.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">split</text>
+<text x="511.6" y="137.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="528.4" y="137.5" fill="#cdd6f4" textLength="436.8" lengthAdjust="spacingAndGlyphs">  Keys: S                                           </text>
+<text x="965.2" y="137.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="155.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  8</text>
+<text x="66.4" y="155.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="155.5" fill="#cdd6f4" textLength="42.0" lengthAdjust="spacingAndGlyphs">   :v</text>
+<text x="116.8" y="155.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">split</text>
+<text x="511.6" y="155.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="155.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="173.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">  9</text>
+<text x="66.4" y="173.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="173.5" fill="#cdd6f4" textLength="33.6" lengthAdjust="spacingAndGlyphs">   h</text>
+<text x="108.4" y="173.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">split</text>
+<text x="150.4" y="173.5" fill="#cdd6f4" textLength="361.2" lengthAdjust="spacingAndGlyphs">  C-w C-s, C-w s, space w C-s, space w s   </text>
+<text x="511.6" y="173.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="173.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="191.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 10</text>
+<text x="66.4" y="191.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="191.5" fill="#cdd6f4" textLength="33.6" lengthAdjust="spacingAndGlyphs">   v</text>
+<text x="108.4" y="191.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">split</text>
+<text x="150.4" y="191.5" fill="#cdd6f4" textLength="361.2" lengthAdjust="spacingAndGlyphs">  C-w C-v, C-w v, space w C-v, space w v   </text>
+<text x="511.6" y="191.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="191.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="209.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 11</text>
+<text x="66.4" y="209.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="209.5" fill="#cdd6f4" textLength="42.0" lengthAdjust="spacingAndGlyphs">   :h</text>
+<text x="116.8" y="209.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">split</text>
+<text x="158.8" y="209.5" fill="#cdd6f4" textLength="352.8" lengthAdjust="spacingAndGlyphs">-new                                      </text>
+<text x="511.6" y="209.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="209.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="227.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 12</text>
+<text x="66.4" y="227.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="227.5" fill="#cdd6f4" textLength="42.0" lengthAdjust="spacingAndGlyphs">   :v</text>
+<text x="116.8" y="227.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">split</text>
+<text x="158.8" y="227.5" fill="#cdd6f4" textLength="352.8" lengthAdjust="spacingAndGlyphs">-new                                      </text>
+<text x="511.6" y="227.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="227.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="245.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 13</text>
+<text x="66.4" y="245.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="245.5" fill="#cdd6f4" textLength="33.6" lengthAdjust="spacingAndGlyphs">   h</text>
+<text x="108.4" y="245.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">split</text>
+<text x="150.4" y="245.5" fill="#cdd6f4" textLength="361.2" lengthAdjust="spacingAndGlyphs">_new  C-w n C-s, C-w n s, space w n C-s, … </text>
+<text x="511.6" y="245.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="245.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="263.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 14</text>
+<text x="66.4" y="263.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="263.5" fill="#cdd6f4" textLength="33.6" lengthAdjust="spacingAndGlyphs">   v</text>
+<text x="108.4" y="263.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">split</text>
+<text x="150.4" y="263.5" fill="#cdd6f4" textLength="361.2" lengthAdjust="spacingAndGlyphs">_new  C-w n C-v, C-w n v, space w n C-v, … </text>
+<text x="511.6" y="263.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="263.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="281.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 15</text>
+<text x="66.4" y="281.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="281.5" fill="#cdd6f4" textLength="168.0" lengthAdjust="spacingAndGlyphs">   goto_definition_h</text>
+<text x="242.8" y="281.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">split</text>
+<text x="284.8" y="281.5" fill="#cdd6f4" textLength="226.8" lengthAdjust="spacingAndGlyphs">  C-w d, space w d         </text>
+<text x="511.6" y="281.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="281.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="299.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 16</text>
+<text x="66.4" y="299.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="299.5" fill="#cdd6f4" textLength="168.0" lengthAdjust="spacingAndGlyphs">   goto_definition_v</text>
+<text x="242.8" y="299.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">split</text>
+<text x="284.8" y="299.5" fill="#cdd6f4" textLength="226.8" lengthAdjust="spacingAndGlyphs">  C-w D, space w D         </text>
+<text x="511.6" y="299.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="299.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="317.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 17</text>
+<text x="66.4" y="317.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="317.5" fill="#cdd6f4" textLength="117.6" lengthAdjust="spacingAndGlyphs">   goto_file_h</text>
+<text x="192.4" y="317.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">split</text>
+<text x="234.4" y="317.5" fill="#cdd6f4" textLength="277.2" lengthAdjust="spacingAndGlyphs">  C-w f, space w f               </text>
+<text x="511.6" y="317.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="317.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="335.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 18</text>
+<text x="66.4" y="335.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="74.8" y="335.5" fill="#cdd6f4" textLength="117.6" lengthAdjust="spacingAndGlyphs">   goto_file_v</text>
+<text x="192.4" y="335.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">split</text>
+<text x="234.4" y="335.5" fill="#cdd6f4" textLength="277.2" lengthAdjust="spacingAndGlyphs">  C-w F, space w F               </text>
+<text x="511.6" y="335.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="335.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="353.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 19</text>
+<text x="66.4" y="353.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="511.6" y="353.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="353.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="371.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 20</text>
+<text x="66.4" y="371.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="511.6" y="371.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="371.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="389.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 21</text>
+<text x="66.4" y="389.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="511.6" y="389.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="389.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="407.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 22</text>
+<text x="66.4" y="407.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="511.6" y="407.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="407.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="425.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 23</text>
+<text x="66.4" y="425.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="511.6" y="425.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="425.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="443.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 24</text>
+<text x="66.4" y="443.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="511.6" y="443.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="443.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="461.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 25</text>
+<text x="66.4" y="461.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="511.6" y="461.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="461.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="479.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 26</text>
+<text x="66.4" y="479.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="511.6" y="479.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">││</text>
+<text x="965.2" y="479.5" fill="#7f849c" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="32.8" y="497.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 27</text>
+<text x="66.4" y="497.5" fill="#7f849c" textLength="907.2" lengthAdjust="spacingAndGlyphs">└────────────────────────────────────────────────────┘└────────────────────────────────────────────────────┘</text>
+<text x="32.8" y="515.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 28</text>
+<text x="32.8" y="533.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 29</text>
+<text x="74.8" y="533.5" fill="#cba6f7" textLength="42.0" lengthAdjust="spacingAndGlyphs">const</text>
+<text x="125.2" y="533.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
+<rect x="16.0" y="538.0" width="1008.5" height="18.5" fill="#181825"/>
+<text x="24.4" y="551.5" fill="#bac2de" font-weight="bold" textLength="25.2" lengthAdjust="spacingAndGlyphs">NOR</text>
+<text x="49.6" y="551.5" fill="#bac2de" textLength="974.4" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go                                                                                      1:1 </text>
+</svg>
