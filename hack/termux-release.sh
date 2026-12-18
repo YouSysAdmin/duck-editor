@@ -25,12 +25,13 @@ trap 'docker rm -f "$ctr" >/dev/null 2>&1' EXIT
 # A failed step leaves no archive behind, docker cp then fails.
 docker exec -u system "$ctr" "$login" -c "
 set -euo pipefail
-pkg update -y >/dev/null
+# A full upgrade, packages such as git follow library bumps the image lacks.
+pkg upgrade -y -o Dpkg::Options::=--force-confnew >/dev/null
 pkg install -y golang clang git >/dev/null
 go version
 cd ~/src
 go build -o ~/dk-build ./cmd/dk
-~/dk-build grammar fetch -runtime ~/rt >/dev/null
+~/dk-build grammar fetch -runtime ~/rt >~/fetch.log || { cat ~/fetch.log; exit 1; }
 ~/dk-build grammar build -runtime ~/rt -target-os android >~/build.log || { cat ~/build.log; exit 1; }
 rm -f internal/grammarpack/lib/*.so.gz
 for f in ~/rt/grammars/*.so; do gzip -9n -c \"\$f\" > internal/grammarpack/lib/\$(basename \"\$f\").gz; done
