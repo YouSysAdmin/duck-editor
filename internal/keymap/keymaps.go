@@ -21,7 +21,8 @@ const (
 // modeNames are the config names of the modes.
 var modeNames = []string{"normal", "select", "insert", "picker", "prompt", "menu", "completion", "popup", "file-tree"}
 
-// String returns the config name of the mode.
+// String returns the config name of the mode, normal for an unknown
+// one.
 func (m Mode) String() string {
 	if int(m) < len(modeNames) {
 		return modeNames[m]

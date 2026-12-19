@@ -885,6 +885,8 @@ func (m Model) spans(v *editor.View, doc *editor.Document, focused bool) []ui.Sp
 	return mergeSpans(spans, selSpans)
 }
 
+// mergeSpans merges two span lists sorted by Start into one sorted
+// list. On an equal start the span of a comes first.
 func mergeSpans(a, b []ui.Span) []ui.Span {
 	out := make([]ui.Span, 0, len(a)+len(b))
 	i, j := 0, 0
@@ -901,6 +903,7 @@ func mergeSpans(a, b []ui.Span) []ui.Span {
 	return out
 }
 
+// status collects what the statusline of a view shows.
 func (m Model) status(v *editor.View, doc *editor.Document, focused bool) ui.Status {
 	ed := m.editor
 	text := doc.Text()
@@ -1009,6 +1012,8 @@ func (m Model) promptShift() int {
 	return max(lipgloss.Width(p.Prefix)+lipgloss.Width(p.DisplayCursor())-(m.promptArea().W-1), 0)
 }
 
+// commandLine returns the content of the bottom row: the prompt when
+// one is open, the status message otherwise.
 func (m Model) commandLine() ui.CommandLine {
 	ed := m.editor
 	c := ui.CommandLine{}

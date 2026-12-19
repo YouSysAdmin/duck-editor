@@ -353,6 +353,7 @@ func (p *Picker) refilter(keep PickerItem) {
 	}
 }
 
+// move steps the selection by delta and wraps around at both ends.
 func (p *Picker) move(delta int) {
 	if len(p.matches) == 0 {
 		p.selected = 0
@@ -366,6 +367,8 @@ func (p *Picker) move(delta int) {
 	}
 }
 
+// handleKey runs the picker action bound to key, an unbound character
+// goes into the query. pageSize is the row count a page key moves by.
 func (p *Picker) handleKey(cx *Context, key keymap.Key, pageSize int) {
 	e := cx.Editor
 	if p.explorer != nil {
@@ -566,6 +569,8 @@ func (p *Picker) toggleMark() {
 	}
 }
 
+// accept closes the picker and hands the marked items, or the selected
+// one, to the select callback. An item the picker stays on keeps it open.
 func (p *Picker) accept(cx *Context, action PickerAction) {
 	item, ok := p.Selected()
 	e := cx.Editor

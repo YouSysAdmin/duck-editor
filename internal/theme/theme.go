@@ -185,6 +185,8 @@ func (l *Loader) Names() []string {
 	return out
 }
 
+// loadValues reads a theme file and lays its values over those of the
+// theme it inherits.
 func (l *Loader) loadValues(name string, visited map[string]bool) (map[string]any, error) {
 	data, err := l.read(name, visited)
 	if err != nil {
@@ -380,6 +382,8 @@ func Parse(name, text string) (*Theme, error) {
 	return t, nil
 }
 
+// build turns the decoded values of a theme file into a theme and
+// returns the warnings about values it could not use.
 func build(values map[string]any) (*Theme, []string) {
 	var warnings []string
 	palValues, _ := values["palette"].(map[string]any)

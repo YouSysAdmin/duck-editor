@@ -21,18 +21,6 @@ func RuntimeDirs() []string {
 	return dirs
 }
 
-// RuntimeFile finds a file relative to the runtime directories.
-func RuntimeFile(rel string) (string, bool) {
-	for _, dir := range RuntimeDirs() {
-		p := filepath.Join(dir, rel)
-		if _, err := os.Stat(p); err == nil {
-			return p, true
-		}
-	}
-
-	return "", false
-}
-
 // ThemeDirs lists the base directories searched for themes: the config
 // dir first, then the runtime dirs.
 func ThemeDirs() []string {

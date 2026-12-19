@@ -157,7 +157,7 @@ func TestGotoChange(t *testing.T) {
 	}
 
 	e.feed(t, "]g")
-	if e.Status().Text != "No more changes" {
+	if e.Status().Text != "no more changes" {
 		t.Fatalf("status = %q", e.Status().Text)
 	}
 
@@ -450,7 +450,7 @@ func TestMacros(t *testing.T) {
 		t.Fatalf("macro register = %q", got)
 	}
 
-	if e.Status().Text != "Recorded to register [@]" {
+	if e.Status().Text != "recorded to register [@]" {
 		t.Fatalf("status = %q", e.Status().Text)
 	}
 

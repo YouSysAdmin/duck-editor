@@ -181,11 +181,6 @@ func (k Key) Normalize() Key {
 	return k
 }
 
-// IsChar reports a printable char without ctrl or alt.
-func (k Key) IsChar() bool {
-	return k.Code < 0xE000 && k.Mods&(ModCtrl|ModAlt|ModSuper) == 0
-}
-
 // Char returns the printable char of the key, if it is one. Modifiers are
 // ignored.
 func (k Key) Char() (rune, bool) {

@@ -163,6 +163,7 @@ func (m *CompletionMenu) Start() int {
 	return m.start
 }
 
+// filter keeps the items matching prefix, best score first.
 func (m *CompletionMenu) filter(prefix string) {
 	pattern := fuzzy.Parse(prefix)
 	type scored struct {
@@ -213,14 +214,15 @@ func (m *CompletionMenu) filter(prefix string) {
 		m.filtered = append(m.filtered, s.idx)
 	}
 
-	// Nothing is selected until Tab or C-n picks an item, as in Helix,
-	// unless the server preselects the first one.
+	// Nothing is selected until Tab or C-n picks an item, unless the
+	// server preselects the first one.
 	m.selected = -1
 	if len(m.filtered) > 0 && m.items[m.filtered[0]].Preselect {
 		m.selected = 0
 	}
 }
 
+// sortKey is what an item sorts by: its sort text, else its label.
 func sortKey(item lsp.CompletionItem) string {
 	if item.SortText != "" {
 		return item.SortText
@@ -362,7 +364,9 @@ var snippetPlaceholder = regexp.MustCompile(`\$\{\d+:([^}]*)\}|\$\{\d+\}|\$\d+`)
 func snippetToText(s string) string {
 	return snippetPlaceholder.ReplaceAllStringFunc(s, func(m string) string {
 		if strings.HasPrefix(m, "${") && strings.Contains(m, ":") {
-			return strings.TrimSuffix(strings.SplitN(m, ":", 2)[1], "}")
+			_, def, _ := strings.Cut(m, ":")
+
+			return strings.TrimSuffix(def, "}")
 		}
 
 		return ""

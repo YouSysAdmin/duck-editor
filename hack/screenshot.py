@@ -13,6 +13,7 @@ import json
 import os
 import pty
 import select
+import signal
 import struct
 import sys
 import termios
@@ -82,7 +83,7 @@ for keys, wait in steps:
 def resize(cols, rows):
     screen.resize(rows, cols)
     fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", rows, cols, 0, 0))
-    os.kill(pid, 28)
+    os.kill(pid, signal.SIGWINCH)
 
 
 resize(COLS - 1, ROWS)

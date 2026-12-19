@@ -7,6 +7,7 @@ import (
 	"encoding/base64"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"unicode/utf8"
 
@@ -174,7 +175,7 @@ func decodeSecret(obj *yaml.Node) bool {
 	for i := 0; i+1 < len(obj.Content); i += 2 {
 		if obj.Content[i].Value == "data" {
 			if len(keep) == 0 {
-				obj.Content = append(obj.Content[:i], obj.Content[i+2:]...)
+				obj.Content = slices.Delete(obj.Content, i, i+2)
 			}
 
 			break

@@ -199,9 +199,9 @@ func searchImpl(e *Editor, re *regexp.Regexp, movement edit.Movement, dir edit.D
 
 		if showWarnings {
 			if wrapAround && match != nil {
-				e.SetStatus("Wrapped around document")
+				e.SetStatus("wrapped around document")
 			} else {
-				e.SetError("No more matches")
+				e.SetError("no more matches")
 			}
 		}
 	}

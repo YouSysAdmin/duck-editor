@@ -121,7 +121,7 @@ func init() {
 	register("undo", "Undo change", func(cx *Context) {
 		for range cx.Count() {
 			if !cx.Editor.Doc().Undo() {
-				cx.Editor.SetStatus("Already at oldest change")
+				cx.Editor.SetStatus("already at oldest change")
 
 				break
 			}
@@ -130,7 +130,7 @@ func init() {
 	register("redo", "Redo change", func(cx *Context) {
 		for range cx.Count() {
 			if !cx.Editor.Doc().Redo() {
-				cx.Editor.SetStatus("Already at newest change")
+				cx.Editor.SetStatus("already at newest change")
 
 				break
 			}
@@ -139,7 +139,7 @@ func init() {
 	register("earlier", "Move backward in history", func(cx *Context) {
 		for range cx.Count() {
 			if !cx.Editor.Doc().Earlier(edit.UndoSteps(1)) {
-				cx.Editor.SetStatus("Already at oldest change")
+				cx.Editor.SetStatus("already at oldest change")
 
 				break
 			}
@@ -148,7 +148,7 @@ func init() {
 	register("later", "Move forward in history", func(cx *Context) {
 		for range cx.Count() {
 			if !cx.Editor.Doc().Later(edit.UndoSteps(1)) {
-				cx.Editor.SetStatus("Already at newest change")
+				cx.Editor.SetStatus("already at newest change")
 
 				break
 			}

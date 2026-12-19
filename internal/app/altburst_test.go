@@ -62,7 +62,7 @@ func TestRepeatedAltChords(t *testing.T) {
 	next, _ := m.Update(altTimeoutMsg{gen: m.alt.gen})
 	m = next.(Model)
 	ed := m.Editor()
-	// Two flips give the selection back, escape and ; would collapse it.
+	// Two flips give the selection back, escape and the collapse key would not.
 	if after := ed.Doc().Selection().Primary(); after != before || ed.Mode != editor.Normal {
 		t.Fatalf("selection %+v, want %+v", after, before)
 	}

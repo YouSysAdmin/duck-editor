@@ -26,7 +26,7 @@ func callHierarchy(cx *Context, incoming bool) {
 		case err != nil:
 			e.SetError("%v", err)
 		case len(items) == 0:
-			e.SetStatus("No function under the cursor")
+			e.SetStatus("no function under the cursor")
 		default:
 			client.Calls(items[0], incoming, func(calls []lsp.CallHierarchyCall, err error) {
 				showCalls(e, client, items[0], incoming, calls, err)

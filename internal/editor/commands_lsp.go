@@ -233,6 +233,8 @@ func (e *Editor) jumpToLocation(loc lsp.Location, client *lsp.Client, action Act
 	e.ensureCursorInViewCenter()
 }
 
+// locationLabel formats a location as a picker row: the path relative
+// to the working directory, line, column and the text of the line.
 func locationLabel(e *Editor, loc lsp.Location) string {
 	path := lsp.URIToPath(loc.URI)
 	rel := path
@@ -282,6 +284,8 @@ func showLocationsIn(e *Editor, client *lsp.Client, title string, locs []lsp.Loc
 	}
 }
 
+// gotoLocations asks the server for locations of the symbol under the
+// cursor and jumps in the focused view.
 func gotoLocations(cx *Context, method, feature string) {
 	gotoLocationsIn(cx, method, feature, ActionReplace)
 }
@@ -349,7 +353,7 @@ func hover(cx *Context) {
 		}
 
 		if len(lines) == 0 {
-			e.SetStatus("No hover information")
+			e.SetStatus("no hover information")
 
 			return
 		}
@@ -368,7 +372,7 @@ func diagnosticLines(doc *Document) []string {
 			continue
 		}
 
-		msg := severityWord(d.Severity) + ": " + strings.TrimSpace(d.Message)
+		msg := severityName(d.Severity) + ": " + strings.TrimSpace(d.Message)
 		if d.Source != "" {
 			msg += " (" + d.Source + ")"
 		}
@@ -418,6 +422,8 @@ func hoverLines(h *lsp.Hover) []ui.Line {
 	return out
 }
 
+// renameSymbol asks for a new name in a prompt, filled with the current
+// one, and applies the workspace edit of the server.
 func renameSymbol(cx *Context) {
 	e := cx.Editor
 	doc, client, ok := requireClient(cx, featRename)
@@ -532,7 +538,7 @@ func codeAction(cx *Context) {
 		}
 
 		if len(actions) == 0 {
-			e.SetStatus("No code actions available")
+			e.SetStatus("no code actions available")
 
 			return
 		}
@@ -589,6 +595,8 @@ func actionRank(a lsp.CodeAction) int {
 	return 3
 }
 
+// applyCodeAction applies the edit of a code action and runs its
+// command, resolving the action first when the server left them out.
 func applyCodeAction(e *Editor, client *lsp.Client, action lsp.CodeAction) {
 	run := func(action lsp.CodeAction) {
 		if action.Edit != nil {
@@ -687,6 +695,7 @@ func formatDocument(e *Editor, then func()) {
 	})
 }
 
+// gotoDiag selects the next diagnostic in dir from the cursor.
 func gotoDiag(cx *Context, dir edit.Direction) {
 	e := cx.Editor
 	doc := e.Doc()
@@ -711,7 +720,7 @@ func gotoDiag(cx *Context, dir edit.Direction) {
 
 		if target == nil {
 			target = &diags[0]
-			e.SetStatus("Wrapped around document")
+			e.SetStatus("wrapped around document")
 		}
 	} else {
 		for i := len(diags) - 1; i >= 0; i-- {
@@ -724,13 +733,14 @@ func gotoDiag(cx *Context, dir edit.Direction) {
 
 		if target == nil {
 			target = &diags[len(diags)-1]
-			e.SetStatus("Wrapped around document")
+			e.SetStatus("wrapped around document")
 		}
 	}
 
 	selectDiagnostic(e, *target)
 }
 
+// gotoDiagEdge selects the first or the last diagnostic of the buffer.
 func gotoDiagEdge(cx *Context, first bool) {
 	e := cx.Editor
 	diags := e.Doc().diagnostics
@@ -747,6 +757,8 @@ func gotoDiagEdge(cx *Context, first bool) {
 	}
 }
 
+// selectDiagnostic selects the range of d, centers the view on it and
+// shows the message.
 func selectDiagnostic(e *Editor, d Diagnostic) {
 	doc := e.Doc()
 	r := d.Range
@@ -759,8 +771,8 @@ func selectDiagnostic(e *Editor, d Diagnostic) {
 	e.SetStatus("%s", d.Message)
 }
 
-// severityWord names a severity in full.
-func severityWord(sev int) string {
+// severityName names a severity in full.
+func severityName(sev int) string {
 	switch sev {
 	case lsp.SeverityError:
 		return "error"
@@ -773,7 +785,8 @@ func severityWord(sev int) string {
 	}
 }
 
-func severityName(sev int) string {
+// severityLetter returns the one letter mark of a severity.
+func severityLetter(sev int) string {
 	switch sev {
 	case lsp.SeverityError:
 		return "E"
@@ -786,6 +799,8 @@ func severityName(sev int) string {
 	}
 }
 
+// diagnosticsPicker lists the diagnostics of the buffer, or of every
+// file the servers reported when workspace is set.
 func diagnosticsPicker(cx *Context, workspace bool) {
 	e := cx.Editor
 	docs := []*Document{e.Doc()}
@@ -798,7 +813,7 @@ func diagnosticsPicker(cx *Context, workspace bool) {
 		text := doc.Text()
 		for _, d := range doc.diagnostics {
 			line := text.CharToLine(min(d.Range.From(), text.Len()))
-			label := fmt.Sprintf("%s %s:%d %s", severityName(d.Severity), e.docName(doc), line+1, strings.ReplaceAll(d.Message, "\n", " "))
+			label := fmt.Sprintf("%s %s:%d %s", severityLetter(d.Severity), e.docName(doc), line+1, strings.ReplaceAll(d.Message, "\n", " "))
 			items = append(items, PickerItem{Label: label, DocID: doc.ID, Path: doc.Path(), Line: line, Range: &edit.Range{Anchor: d.Range.Anchor, Head: d.Range.Head}})
 		}
 	}
@@ -834,7 +849,7 @@ func (e *Editor) closedDiagnosticItems() []PickerItem {
 		for _, diags := range e.closedDiagnostics[path] {
 			for _, d := range diags {
 				line := d.Range.Start.Line
-				label := fmt.Sprintf("%s %s:%d %s", severityName(d.Severity), e.displayDir(path), line+1, strings.ReplaceAll(d.Message, "\n", " "))
+				label := fmt.Sprintf("%s %s:%d %s", severityLetter(d.Severity), e.displayDir(path), line+1, strings.ReplaceAll(d.Message, "\n", " "))
 				items = append(items, PickerItem{Label: label, Path: path, Line: line})
 			}
 		}
@@ -843,6 +858,7 @@ func (e *Editor) closedDiagnosticItems() []PickerItem {
 	return items
 }
 
+// symbolPicker lists the symbols of the document.
 func symbolPicker(cx *Context) {
 	e := cx.Editor
 	doc, client, ok := requireClient(cx, featDocumentSymbols)
@@ -873,6 +889,8 @@ type symbolEntry struct {
 	client *lsp.Client
 }
 
+// showSymbols opens a picker over entries that jumps to the chosen
+// symbol.
 func showSymbols(e *Editor, title string, entries []symbolEntry) {
 	items := make([]PickerItem, 0, len(entries))
 	cwd := e.WorkingDir()
@@ -957,6 +975,7 @@ func workspaceSymbolPicker(cx *Context) {
 
 var symbolKinds = []string{"", "file", "module", "ns", "pkg", "class", "method", "prop", "field", "ctor", "enum", "iface", "func", "var", "const", "str", "num", "bool", "array", "obj", "key", "null", "member", "struct", "event", "op", "tparam"}
 
+// symbolKind returns the name of an LSP symbol kind.
 func symbolKind(k int) string {
 	if k > 0 && k < len(symbolKinds) {
 		return symbolKinds[k]
@@ -1102,6 +1121,8 @@ func findCommand(h host.Host, dir, command string, paths []string) (string, bool
 	return command, true
 }
 
+// searchPaths finds the command name in paths. A relative path is tried
+// in dir and its parents up to the nearest repository root.
 func searchPaths(h host.Host, dir string, paths []string, name string) (string, bool) {
 	var dirs []string
 	for d := dir; d != ""; d = filepath.Dir(d) {
@@ -1174,6 +1195,7 @@ func expandFile(args []string, path string) []string {
 	return out
 }
 
+// firstLines cuts s to n lines and marks the cut with dots.
 func firstLines(s string, n int) string {
 	lines := strings.Split(s, "\n")
 	if len(lines) > n {

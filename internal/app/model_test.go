@@ -515,7 +515,7 @@ func TestSignaturePlacement(t *testing.T) {
 var sgrRe = regexp.MustCompile("\x1b\\[([0-9;:]*)m")
 
 // cellsWithBg lists the row and column of every cell drawn with the RGB
-// background bg, such as "1;2;3".
+// background bg, given as its SGR parameters.
 func cellsWithBg(view, bg string) [][2]int {
 	var out [][2]int
 	cur := ""

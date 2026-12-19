@@ -141,7 +141,7 @@ type Editor struct {
 	WorkspaceLspRoots       []string `yaml:"workspace-lsp-roots"`
 }
 
-// SoftWrap mirrors [editor.soft-wrap]. Enable is a pointer so a language
+// SoftWrap holds the editor.soft-wrap options. Enable is a pointer so a language
 // can leave the global value alone.
 type SoftWrap struct {
 	Enable          *bool  `yaml:"enable"`
@@ -151,7 +151,7 @@ type SoftWrap struct {
 	WrapAtTextWidth bool   `yaml:"wrap-at-text-width"`
 }
 
-// Whitespace mirrors [editor.whitespace]. Render is "none", "all" or a
+// Whitespace holds the editor.whitespace options. Render is "none", "all" or a
 // table of per kind values.
 type Whitespace struct {
 	Render     any                  `yaml:"render"`
@@ -187,14 +187,14 @@ func (w Whitespace) RenderKind(kind string) bool {
 	return false
 }
 
-// IndentGuides mirrors [editor.indent-guides].
+// IndentGuides holds the editor.indent-guides options.
 type IndentGuides struct {
 	Render     bool   `yaml:"render"`
 	Character  string `yaml:"character"`
 	SkipLevels int    `yaml:"skip-levels"`
 }
 
-// Statusline mirrors [editor.statusline].
+// Statusline holds the editor.statusline options.
 type Statusline struct {
 	Left                 []string       `yaml:"left"`
 	Center               []string       `yaml:"center"`
@@ -212,7 +212,7 @@ type StatuslineMode struct {
 	Select string `yaml:"select"`
 }
 
-// Search mirrors [editor.search].
+// Search holds the editor.search options.
 type Search struct {
 	SmartCase  bool `yaml:"smart-case"`
 	WrapAround bool `yaml:"wrap-around"`
@@ -222,7 +222,7 @@ type Search struct {
 	HighlightMatches bool `yaml:"highlight-matches"`
 }
 
-// AutoSave mirrors [editor.auto-save].
+// AutoSave holds the editor.auto-save options.
 type AutoSave struct {
 	AfterDelay AutoSaveDelay `yaml:"after-delay"`
 	FocusLost  bool          `yaml:"focus-lost"`
@@ -234,13 +234,13 @@ type AutoSaveDelay struct {
 	Timeout int  `yaml:"timeout"`
 }
 
-// WordCompletion mirrors [editor.word-completion].
+// WordCompletion holds the editor.word-completion options.
 type WordCompletion struct {
 	Enable        bool `yaml:"enable"`
 	TriggerLength int  `yaml:"trigger-length"`
 }
 
-// InlineDiagnostics mirrors [editor.inline-diagnostics]. The filters are
+// InlineDiagnostics holds the editor.inline-diagnostics options. The filters are
 // disable, hint, info, warning or error.
 type InlineDiagnostics struct {
 	CursorLine     string `yaml:"cursor-line"`
@@ -465,11 +465,6 @@ func WorkspaceDir() string {
 	}
 }
 
-// LoadFile parses one config file onto the defaults.
-func LoadFile(path string) (Config, error) {
-	return LoadFiles(path)
-}
-
 // LoadFiles layers config files over the defaults in order, later files
 // winning. Missing files are skipped. Options override field by field
 // and key bindings merge, so a workspace .duck/config.yaml only needs the
@@ -526,7 +521,7 @@ func parseOnto(cfg Config, text string) (Config, error) {
 	for modeName, bindings := range raw.Keys {
 		mode, ok := keymap.ParseMode(modeName)
 		if !ok {
-			return cfg, fmt.Errorf("parse config: unknown mode %q in [keys]", modeName)
+			return cfg, fmt.Errorf("parse config: unknown mode %q in keys", modeName)
 		}
 
 		trie, err := keymap.FromValue(bindings)

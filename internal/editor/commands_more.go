@@ -61,7 +61,7 @@ func syntaxSymbolPicker(cx *Context) {
 	e := cx.Editor
 	doc := e.Doc()
 	if doc.syntax == nil {
-		e.SetError("Syntax tree is not available on this buffer")
+		e.SetError("syntax tree is not available on this buffer")
 
 		return
 	}
@@ -249,7 +249,7 @@ func copyBetweenRegisters(cx *Context) {
 				return
 			}
 
-			e.SetStatus("Copied register %c to %c", src, dst)
+			e.SetStatus("copied register %c to %c", src, dst)
 		})
 	})
 }

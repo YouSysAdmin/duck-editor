@@ -143,15 +143,6 @@ func (r *Range) posAssocs() [2]PosAssoc {
 	}
 }
 
-// Extend grows the range to cover at least from..to keeping its direction.
-func (r Range) Extend(from, to int) Range {
-	if r.Anchor <= r.Head {
-		return Range{Anchor: min(r.Anchor, from), Head: max(r.Head, to)}
-	}
-
-	return Range{Anchor: max(r.Anchor, to), Head: min(r.Head, from)}
-}
-
 // Merge returns a range covering both inputs, keeping a backward direction
 // only when both inputs point backwards.
 func (r Range) Merge(o Range) Range {

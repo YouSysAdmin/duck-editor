@@ -390,11 +390,6 @@ func (e *Editor) ClearStatus(seq uint64) {
 	}
 }
 
-// Messages returns the recent messages, the oldest first.
-func (e *Editor) Messages() []Status {
-	return e.messages
-}
-
 // pickerPageSize approximates the visible rows of the picker list.
 func (e *Editor) pickerPageSize() int {
 	return max(e.height*9/10-2, 1)
@@ -769,7 +764,7 @@ func (e *Editor) execute(cx *Context, name string) {
 }
 
 // trimBlankCursorLines empties the cursor lines that hold only the
-// indentation insert mode put there, as Helix does on escape.
+// indentation insert mode put there, run on escape.
 func (e *Editor) trimBlankCursorLines() {
 	doc := e.Doc()
 	text := doc.Text()

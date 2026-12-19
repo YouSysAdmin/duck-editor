@@ -245,8 +245,8 @@ func overlayKeys(mode keymap.Mode) string {
 // selectKeys lists the bindings of select mode that differ from normal
 // mode.
 func selectKeys() string {
-	maps := keymap.Default()
-	normal, sel := maps[keymap.Normal].Node, maps[keymap.Select].Node
+	keys := keymap.Default()
+	normal, sel := keys[keymap.Normal].Node, keys[keymap.Select].Node
 	var entries []keymap.Entry
 	byDesc := map[string]int{}
 	for _, key := range sel.Keys() {

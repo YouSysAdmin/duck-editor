@@ -207,6 +207,7 @@ func (r statusRenderer) plain(text string) string {
 	return r.th.Render(r.line, text)
 }
 
+// element renders one statusline element by its config name.
 func (r statusRenderer) element(name string) string {
 	s := r.s
 	switch name {

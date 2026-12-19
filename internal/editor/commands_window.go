@@ -126,7 +126,7 @@ func init() {
 	register("jump_backward", "Jump backward on jumplist", func(cx *Context) { cx.Editor.JumpBackward(cx.Count()) })
 	register("save_selection", "Save current selection to jumplist", func(cx *Context) {
 		cx.Editor.pushJump()
-		cx.Editor.SetStatus("Selection saved to jumplist")
+		cx.Editor.SetStatus("selection saved to jumplist")
 	})
 }
 

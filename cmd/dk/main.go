@@ -74,7 +74,7 @@ const usage = `usage:
   dk -H                     start with the picker of the hosts of ~/.ssh/config
   dk host:path              edit on another machine over ssh, also ssh://[user@]host[:port]/path
   dk docker://ctr/path      edit in a running container, kubectl://pod/path for a pod
-  dk k8s://deploy/api      edit a Kubernetes object as :kedit does, ?ns=name&context=ctx
+  dk k8s://deploy/api       edit a Kubernetes object as :kedit does, ?ns=name&context=ctx
   dk export <what>          copy the built in theme, config, queries or a language entry to edit
   dk grammar <command>      fetch, build or check tree-sitter grammars
   dk update [-check]        install the latest release, or only tell whether there is one

@@ -31,6 +31,8 @@ func FindNthClosestPairsPos(matcher BracketMatcher, text buffer.Rope, r Range, s
 	return findNthClosestPairsPlain(text, r, skip)
 }
 
+// findNthClosestPairsTS finds the skip-th pair around r through the
+// syntax tree.
 func findNthClosestPairsTS(matcher BracketMatcher, text buffer.Rope, r Range, skip int) (int, int, error) {
 	opening := r.From()
 	closing := r.To()
@@ -73,6 +75,8 @@ func findNthClosestPairsTS(matcher BracketMatcher, text buffer.Rope, r Range, sk
 	return closing, opening, nil
 }
 
+// findNthClosestPairsPlain finds the skip-th pair around r by counting
+// brackets in the text.
 func findNthClosestPairsPlain(text buffer.Rope, r Range, skip int) (int, int, error) {
 	stack := []rune{}
 	pos := r.From()

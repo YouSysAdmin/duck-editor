@@ -1,6 +1,7 @@
 package editor
 
 import (
+	"cmp"
 	"encoding/json/v2"
 	"errors"
 	"fmt"
@@ -530,12 +531,12 @@ func (e *Editor) handleDiagnostics(client *lsp.Client, params lsp.PublishDiagnos
 	doc.diagnostics = diags
 }
 
+// sortDiagnostics orders diags by start position and keeps the order of
+// those starting at the same char.
 func sortDiagnostics(diags []Diagnostic) {
-	for i := 1; i < len(diags); i++ {
-		for j := i; j > 0 && diags[j].Range.From() < diags[j-1].Range.From(); j-- {
-			diags[j], diags[j-1] = diags[j-1], diags[j]
-		}
-	}
+	slices.SortStableFunc(diags, func(a, b Diagnostic) int {
+		return cmp.Compare(a.Range.From(), b.Range.From())
+	})
 }
 
 // Diagnostics returns the stored diagnostics sorted by position.
@@ -563,8 +564,8 @@ func (d *Document) DiagnosticsBySeverity() [4]int {
 	return out
 }
 
-// syncChange sends an incremental change to every server and maps the
-// diagnostics.
+// syncChange tells every server about a change, in the form its sync
+// options ask for, and maps the diagnostics.
 func (e *Editor) syncChange(doc *Document, oldText buffer.Rope, changes *edit.ChangeSet) {
 	for i := range doc.diagnostics {
 		d := &doc.diagnostics[i]
@@ -771,6 +772,7 @@ func (e *Editor) handleProgress(client *lsp.Client, token string, p lsp.WorkDone
 	}
 }
 
+// clearProgress drops the progress reports of a client.
 func (e *Editor) clearProgress(client *lsp.Client) {
 	maps.DeleteFunc(e.progress, func(key progressKey, _ progressItem) bool { return key.client == client })
 }

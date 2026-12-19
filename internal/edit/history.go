@@ -101,6 +101,8 @@ func (h *History) Redo() (Transaction, bool) {
 	return h.revisions[child].transaction, true
 }
 
+// lowestCommonAncestor returns the nearest revision both a and b
+// descend from.
 func (h *History) lowestCommonAncestor(a, b int) int {
 	seenA := map[int]bool{}
 	seenB := map[int]bool{}

@@ -358,6 +358,7 @@ func run(ctx context.Context, command []string, args ...string) error {
 	return nil
 }
 
+// firstLines cuts s to n lines and marks the cut with dots.
 func firstLines(s string, n int) string {
 	lines := strings.Split(s, "\n")
 	if len(lines) > n {

@@ -136,6 +136,8 @@ const (
 	rangeWhitespace
 )
 
+// findBlockComments reports whether every range of sel is a block
+// comment and what to change in each range.
 func findBlockComments(tokens []BlockCommentToken, text buffer.Rope, sel Selection) (bool, []commentChange) {
 	commented := true
 	onlyWhitespace := true
@@ -204,6 +206,8 @@ func findBlockComments(tokens []BlockCommentToken, text buffer.Rope, sel Selecti
 	return commented, out
 }
 
+// createBlockCommentTransaction removes the comment tokens when
+// commented, adds them otherwise, and returns the ranges afterwards.
 func createBlockCommentTransaction(text buffer.Rope, commented bool, changes []commentChange) (Transaction, []Range) {
 	var edits []Change
 	var ranges []Range

@@ -79,12 +79,6 @@ func parseSave(raw jsontext.Value) (save, includeText bool) {
 	return true, opts.IncludeText
 }
 
-// Sync returns the static document sync options the server negotiated,
-// on the editor thread.
-func (c *Client) Sync() SyncOptions {
-	return c.sync
-}
-
 // syncFor returns the sync options of one document: the static ones
 // with every matching dynamic registration applied. On the editor
 // thread.

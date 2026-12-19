@@ -98,11 +98,6 @@ func (t *FileTree) RootName() string {
 	return filepath.Base(t.root.path)
 }
 
-// Root returns the root directory of the tree.
-func (t *FileTree) Root() string {
-	return t.root.path
-}
-
 // FileTreeVisible reports whether the file tree panel is shown.
 func (e *Editor) FileTreeVisible() bool {
 	return e.FileTree != nil && e.FileTree.visible
@@ -113,7 +108,7 @@ func (e *Editor) FileTreeFocused() bool {
 	return e.FileTreeVisible() && e.treeFocus
 }
 
-// newFileTree makes a tree of root on the workspace host.
+// newFileTree makes a tree of root on the host h.
 func newFileTree(h host.Host, root string) *FileTree {
 	t := &FileTree{host: h, root: &treeNode{path: filepath.Clean(root), name: filepath.Base(root), dir: true, expanded: true}, marks: map[string]bool{}, restore: map[string]bool{}}
 	t.hasGit = sync.OnceValue(func() bool {

@@ -43,8 +43,8 @@ func (s IndentStyle) IndentWidth(tabWidth int) int {
 	return s.Width
 }
 
-// Document is an open file with its selection, undo history and view
-// position. Changes are applied through transactions and composed until
+// Document is an open file with its selections per view and its undo
+// history. Changes are applied through transactions and composed until
 // they are committed to history at a command boundary.
 type Document struct {
 	ID         DocID
@@ -77,8 +77,9 @@ type Document struct {
 	// append mode.
 	RestoreCursor bool
 
-	// lastAccess orders buffers for the buffer picker and ga, and
-	// lastModified tracks the latest edit for gm.
+	// lastAccess orders buffers for the buffer picker and the last
+	// accessed file jump, lastModified is the latest edit for the last
+	// modified file jump.
 	lastAccess   int64
 	lastModified int64
 
@@ -652,11 +653,6 @@ func (d *Document) markSavedAs(text buffer.Rope) {
 	d.modified = modifiedCache{}
 }
 
-// Save writes the text to the document path.
-func (d *Document) Save() error {
-	return d.SaveWith(true)
-}
-
 // SaveWith writes the text, atomically through a temp file when asked.
 func (d *Document) SaveWith(atomic bool) error {
 	if d.path == "" {
@@ -696,11 +692,6 @@ func (d *Document) Line(i int) string {
 // LineStart implements ui.Lines and returns the char index of line i.
 func (d *Document) LineStart(i int) int {
 	return d.text.LineToChar(i)
-}
-
-// HasLineEnding reports whether line i ends with a line break.
-func (d *Document) HasLineEnding(i int) bool {
-	return buffer.LineEndingOf(d.text.Line(i)) != ""
 }
 
 // detectIndent guesses the indent style from the leading whitespace of

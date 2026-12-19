@@ -63,7 +63,7 @@ func startJumpLabels(cx *Context, extend bool) {
 	}
 
 	if len(labels) == 0 {
-		e.SetStatus("No words to jump to")
+		e.SetStatus("no words to jump to")
 
 		return
 	}

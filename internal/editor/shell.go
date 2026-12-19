@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -80,6 +81,7 @@ func init() {
 	})
 }
 
+// shellTyped runs the typed arguments as one shell command.
 func shellTyped(cx *Context, args []string, behavior shellBehavior) error {
 	if len(args) == 0 {
 		return cmdError("shell command missing")
@@ -144,7 +146,7 @@ func runShell(ctx context.Context, shell shellRunner, cmd string, input *string)
 		return "", errors.New("no shell configured")
 	}
 
-	c := host.Command{Name: shell.argv[0], Args: append(append([]string{}, shell.argv[1:]...), cmd), Dir: shell.dir}
+	c := host.Command{Name: shell.argv[0], Args: slices.Concat(shell.argv[1:], []string{cmd}), Dir: shell.dir}
 	if input != nil {
 		c.Stdin = []byte(*input)
 	}
@@ -398,7 +400,7 @@ func shellKeepPipe(cx *Context) {
 			}
 
 			if len(kept) == 0 {
-				e.SetError("No selections remaining")
+				e.SetError("no selections remaining")
 
 				return
 			}
@@ -437,7 +439,7 @@ func (e *Editor) runShellInBackground(cmd string) {
 			return
 		}
 
-		e.SetStatus("Command run")
+		e.SetStatus("command run")
 	})
 }
 
@@ -481,6 +483,8 @@ func (e *Editor) expand(s string) (string, error) {
 	return out.String(), nil
 }
 
+// expandToken expands one %kind{content} token, a variable when kind is
+// empty.
 func (e *Editor) expandToken(kind, content string) (string, error) {
 	switch kind {
 	case "":
@@ -518,6 +522,8 @@ func (e *Editor) expandToken(kind, content string) (string, error) {
 	return "", fmt.Errorf("unknown expansion kind %q", kind)
 }
 
+// expandVariable returns the value of the %{name} variable for the
+// focused document, an unknown name is an error.
 func (e *Editor) expandVariable(name string) (string, error) {
 	doc := e.Doc()
 	text := doc.Text()

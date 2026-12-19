@@ -271,7 +271,7 @@ var typedCommands = []typedCommand{
 			}
 
 			if !cx.Editor.Doc().Earlier(uk) {
-				cx.Editor.SetStatus("Already at oldest change")
+				cx.Editor.SetStatus("already at oldest change")
 			}
 
 			return nil
@@ -287,7 +287,7 @@ var typedCommands = []typedCommand{
 			}
 
 			if !cx.Editor.Doc().Later(uk) {
-				cx.Editor.SetStatus("Already at newest change")
+				cx.Editor.SetStatus("already at newest change")
 			}
 
 			return nil
@@ -598,8 +598,6 @@ func writeAll(e *Editor) error {
 	return nil
 }
 
-// buffersRemaining fails when any buffer has unsaved changes, focusing
-// the first one.
 // quitView closes a view. Closing the last one quits, which every
 // modified buffer refuses, not only the one shown.
 func (e *Editor) quitView(id ViewID) error {
@@ -614,6 +612,8 @@ func (e *Editor) quitView(id ViewID) error {
 	return nil
 }
 
+// buffersRemaining fails when any buffer has unsaved changes and shows
+// the first one in the focused view.
 func buffersRemaining(e *Editor) error {
 	var modified []string
 	var first *Document

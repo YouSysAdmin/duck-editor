@@ -31,7 +31,7 @@ type wrapLine struct {
 }
 
 // HardWrap refills each paragraph to width. A paragraph is a run of
-// lines with text and the same comment kind; lines holding only a comment
+// lines with text and the same comment kind. Lines holding only a comment
 // token, blanks or a block comment end stay as they are. The first line
 // keeps its prefix (indent and comment token), the following lines take
 // the prefix of the second line, if any, and a trailing newline is kept.

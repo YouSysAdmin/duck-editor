@@ -127,7 +127,7 @@ var ansiNames = map[string]color.Color{
 	"white":         Indexed(15),
 }
 
-// palette resolves color names from a theme's [palette] table.
+// palette resolves color names from the palette table of a theme.
 type palette map[string]color.Color
 
 func newPalette(values map[string]any) (palette, []string) {

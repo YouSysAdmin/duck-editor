@@ -73,24 +73,6 @@ func ChangeText(doc buffer.Rope, changes []Change) Transaction {
 	return FromChangeSet(ChangeSetFromChanges(doc.Len(), changes))
 }
 
-// ChangeIgnoreOverlapping builds a transaction from ranges that may
-// overlap. A range starting before the previous one ended is skipped.
-// The callback produces the replacement for every kept range.
-func ChangeIgnoreOverlapping(doc buffer.Rope, ranges [][2]int, replacement func(idx, from, to int) string) Transaction {
-	changes := make([]Change, 0, len(ranges))
-	last := 0
-	for i, r := range ranges {
-		if r[0] < last {
-			continue
-		}
-
-		changes = append(changes, Change{From: r[0], To: r[1], Text: replacement(i, r[0], r[1])})
-		last = r[1]
-	}
-
-	return ChangeText(doc, changes)
-}
-
 // DeleteRanges builds a transaction from deletions that may overlap.
 func DeleteRanges(doc buffer.Rope, deletions [][2]int) Transaction {
 	cs := ChangeSet{ops: make([]Operation, 0, 2*len(deletions)+1)}

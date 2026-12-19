@@ -115,7 +115,7 @@ type Formatter struct {
 	Paths []string
 }
 
-// Server is a [language-server.<name>] entry.
+// Server is an entry of the language-servers table.
 type Server struct {
 	Name        string
 	Command     string
@@ -146,7 +146,7 @@ func (s *Server) HidesCodeAction(kind string) bool {
 	return false
 }
 
-// Grammar is a [[grammar]] entry: where the tree-sitter parser sources
+// Grammar is a grammar entry: where the tree-sitter parser sources
 // of a language come from.
 type Grammar struct {
 	Name string
@@ -513,7 +513,7 @@ func languageFromMap(name string, m map[string]any) *Language {
 			case string:
 				lang.CodeActionsOnSave = append(lang.CodeActionsOnSave, v)
 			case map[string]any:
-				// Older form: {code-action: kind, enabled: bool}.
+				// The mapping form: {code-action: kind, enabled: bool}.
 				if kind, ok := v["code-action"].(string); ok && v["enabled"] != false {
 					lang.CodeActionsOnSave = append(lang.CodeActionsOnSave, kind)
 				}

@@ -146,6 +146,7 @@ func (e *Editor) cwdRoot() string {
 	return cwd
 }
 
+// actionFor maps the way a picker item was accepted to where it opens.
 func actionFor(action PickerAction) Action {
 	switch action {
 	case PickerHSplit:
@@ -168,6 +169,8 @@ func reopenPicker(e *Editor, p *Picker) {
 	e.openPicker(p)
 }
 
+// openItem opens the document or file of a picker item and moves to
+// its position.
 func openItem(cx *Context, item PickerItem, action PickerAction) {
 	e := cx.Editor
 	if item.DocID != 0 {
@@ -282,6 +285,7 @@ func filePicker(cx *Context, root string) *Picker {
 	return p
 }
 
+// walkOptions turns the file-picker options into walk options.
 func walkOptions(e *Editor) walk.Options {
 	opts := walk.DefaultOptions()
 	fp := e.Config.Editor.FilePicker
@@ -302,6 +306,7 @@ func unfiltered(opts walk.Options) walk.Options {
 	return walk.Options{FollowSymlinks: opts.FollowSymlinks, MaxDepth: opts.MaxDepth}
 }
 
+// bufferPicker lists the open buffers.
 func bufferPicker(cx *Context) {
 	e := cx.Editor
 	items := []PickerItem{}
@@ -332,6 +337,7 @@ func bufferPicker(cx *Context) {
 	e.openPicker(p)
 }
 
+// jumplistPicker lists the jumps of the focused view.
 func jumplistPicker(cx *Context) {
 	e := cx.Editor
 	items := []PickerItem{}
@@ -362,6 +368,7 @@ func jumplistPicker(cx *Context) {
 	e.openPicker(p)
 }
 
+// globalSearch asks for a regex and searches the workspace for it.
 func globalSearch(cx *Context) {
 	e := cx.Editor
 	root := e.workspaceRoot()
@@ -382,6 +389,8 @@ func globalSearch(cx *Context) {
 	}).withHistory('/')
 }
 
+// startGlobalSearch opens a picker that fills with the matches of re
+// under root.
 func startGlobalSearch(cx *Context, root string, re *regexp.Regexp) {
 	e := cx.Editor
 	p := NewPicker("Global search", nil, openItem)

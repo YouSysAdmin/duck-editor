@@ -119,6 +119,8 @@ func (ap *AutoPairs) HookDelete(text buffer.Rope, r Range) (int, int, Range, boo
 	return handleDelete(text, r)
 }
 
+// handleDelete returns the span of the graphemes on both sides of the
+// cursor and the range as it is once they are deleted.
 func handleDelete(text buffer.Rope, r Range) (int, int, Range, bool) {
 	cursor := r.Cursor(text)
 	endNext := text.NextGraphemeBoundary(cursor)

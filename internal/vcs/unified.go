@@ -2,6 +2,7 @@ package vcs
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -57,7 +58,7 @@ func Unified(a, b []string, context int) string {
 // start and count, the line before for an empty range.
 func span(start, end int) string {
 	if end-start == 1 {
-		return fmt.Sprint(start + 1)
+		return strconv.Itoa(start + 1)
 	}
 
 	if end == start {

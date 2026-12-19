@@ -1,5 +1,6 @@
 // Package host runs file and process operations on the machine that
-// holds the files, the local one or a remote one reached over ssh.
+// holds the files, the local one or a remote one reached over ssh,
+// docker exec or kubectl exec.
 package host
 
 import (

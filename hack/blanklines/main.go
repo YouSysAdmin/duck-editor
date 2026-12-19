@@ -1,5 +1,3 @@
-// An extension for the `gofmt` code formatter.
-//
 // Command blanklines applies the blank line rules gofmt leaves open:
 // a return is separated from the code above it, a block statement is
 // followed by a blank line, a block never starts with a blank line, and

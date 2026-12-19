@@ -28,6 +28,8 @@ func (k TextObjectKind) String() string {
 	}
 }
 
+// findWordBoundary walks from pos in dir to the edge of the word, which
+// ends at whitespace and, unless long, at a change of char category.
 func findWordBoundary(text buffer.Rope, pos int, dir Direction, long bool) int {
 	var prev CharCategory
 	switch {
@@ -209,6 +211,8 @@ func TextObjectPairSurroundClosest(matcher BracketMatcher, text buffer.Rope, r R
 	return pairRange(text, anchor, head, kind)
 }
 
+// pairRange makes the range between the pair chars at anchor and head,
+// with the pair for Around and without it for Inside.
 func pairRange(text buffer.Rope, anchor, head int, kind TextObjectKind) Range {
 	switch {
 	case kind == Inside && anchor < head:

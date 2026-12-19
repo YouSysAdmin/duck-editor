@@ -134,7 +134,7 @@ func init() {
 			return nil
 		}},
 		typedCommand{names: []string{"set-language", "lang"}, doc: "Set the language of current buffer (show current language if no value specified)", run: setLanguage},
-		typedCommand{names: []string{"encoding"}, doc: "Set encoding. Based on https://encoding.spec.whatwg.org", run: func(cx *Context, args []string) error {
+		typedCommand{names: []string{"encoding"}, doc: "Show the encoding, only UTF-8 can be set", run: func(cx *Context, args []string) error {
 			if len(args) == 0 {
 				cx.Editor.SetStatus("UTF-8")
 
@@ -220,7 +220,7 @@ func init() {
 			e := cx.Editor
 			if len(args) == 0 {
 				e.Registers = map[rune][]string{}
-				e.SetStatus("All registers cleared")
+				e.SetStatus("all registers cleared")
 
 				return nil
 			}
@@ -231,7 +231,7 @@ func init() {
 
 			reg, _ := utf8.DecodeRuneInString(args[0])
 			delete(e.Registers, reg)
-			e.SetStatus("Register %c cleared", reg)
+			e.SetStatus("register %c cleared", reg)
 
 			return nil
 		}},
@@ -830,7 +830,7 @@ func (e *Editor) changeDirectory(dir string) error {
 
 	e.cwdChosen = true
 	e.prevDir = from
-	e.SetStatus("Current working directory is now %s", e.WorkingDir())
+	e.SetStatus("current working directory is now %s", e.WorkingDir())
 
 	return nil
 }
@@ -856,7 +856,7 @@ func (e *Editor) ReloadConfig() error {
 
 	theme := cfg.Theme
 	e.themeRequest = &theme
-	e.SetStatus("Config reloaded")
+	e.SetStatus("config reloaded")
 
 	return nil
 }
@@ -1001,7 +1001,7 @@ func yankDiagnostic(cx *Context, args []string) error {
 		return err
 	}
 
-	e.SetStatus("Yanked %d diagnostic(s) to register %c", len(messages), reg)
+	e.SetStatus("yanked %d diagnostic(s) to register %c", len(messages), reg)
 
 	return nil
 }
@@ -1041,7 +1041,7 @@ func resetDiffChange(cx *Context, _ []string) error {
 
 	tx := edit.ChangeText(text, changes)
 	doc.Apply(&tx)
-	e.SetStatus("Reset %s", plural(len(changes), "change"))
+	e.SetStatus("reset %s", plural(len(changes), "change"))
 
 	return nil
 }

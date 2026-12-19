@@ -140,7 +140,8 @@ func (e *Editor) findTask(name string) (config.Task, error) {
 	return tasks[i], nil
 }
 
-// taskNameList returns the task names for completion, read once.
+// taskNameList returns the task names for completion, loading the
+// tasks file when no :task has read it yet.
 func (e *Editor) taskNameList() []string {
 	if e.taskNames == nil && e.TasksFile.Path != "" {
 		_, _ = e.loadTasks()

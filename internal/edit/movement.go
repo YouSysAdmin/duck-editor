@@ -248,6 +248,8 @@ func isLongWordBoundary(a, b rune) bool {
 	return ca != cb
 }
 
+// isSubWordBoundary reports a sub word edge between a and b: an
+// underscore next to a letter or a case change in dir.
 func isSubWordBoundary(a, b rune, dir Direction) bool {
 	ca, cb := CategorizeChar(a), CategorizeChar(b)
 	if ca == CatWord && cb == CatWord {
@@ -265,6 +267,8 @@ func isSubWordBoundary(a, b rune, dir Direction) bool {
 	return ca != cb
 }
 
+// reachedTarget reports whether a word motion stops between prev and
+// next.
 func reachedTarget(target WordMotionTarget, prev, next rune) bool {
 	switch target {
 	case NextWordStart, PrevWordEnd:

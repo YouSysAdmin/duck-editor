@@ -73,7 +73,7 @@ func init() {
 func withSyntaxMotion(cx *Context, fn func(e *Editor)) {
 	motion := func(e *Editor) {
 		if e.Doc().syntax == nil {
-			e.SetStatus("Syntax-tree is not available in current buffer")
+			e.SetStatus("syntax tree is not available on this buffer")
 
 			return
 		}
@@ -184,7 +184,7 @@ func selectTextObject(cx *Context, kind edit.TextObjectKind) {
 					}
 
 					if doc.diff.base == nil {
-						e.SetStatus("Diff is not available in current buffer")
+						e.SetStatus("diff is not available in current buffer")
 					}
 
 					return r

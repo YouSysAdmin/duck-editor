@@ -1,6 +1,7 @@
 package editor
 
 import (
+	"cmp"
 	"context"
 	"path/filepath"
 	"runtime"
@@ -155,14 +156,14 @@ func recordMacro(cx *Context) {
 			return
 		}
 
-		e.SetStatus("Recorded to register [%c]", rec.register)
+		e.SetStatus("recorded to register [%c]", rec.register)
 
 		return
 	}
 
 	reg := cx.Register('@')
 	e.macroRecording = &macroRecording{register: reg}
-	e.SetStatus("Recording to register [%c]", reg)
+	e.SetStatus("recording to register [%c]", reg)
 }
 
 // replayMacro feeds the keys stored in a register count times.
@@ -170,21 +171,21 @@ func replayMacro(cx *Context) {
 	e := cx.Editor
 	reg := cx.Register('@')
 	if slices.Contains(e.macroReplaying, reg) {
-		e.SetError("Cannot replay from register [%c] because already replaying from same register", reg)
+		e.SetError("cannot replay from register [%c] because already replaying from same register", reg)
 
 		return
 	}
 
 	values, ok := e.readRegister(reg)
 	if !ok || len(values) != 1 {
-		e.SetError("Register [%c] empty", reg)
+		e.SetError("register [%c] empty", reg)
 
 		return
 	}
 
 	keys, err := keymap.ParseMacro(values[0])
 	if err != nil {
-		e.SetError("Invalid macro: %v", err)
+		e.SetError("invalid macro: %v", err)
 
 		return
 	}
@@ -624,7 +625,7 @@ func commandPalette(cx *Context) {
 		items = append(items, PickerItem{Label: name, Match: name, Line: -1, Text: text})
 	}
 
-	sortPickerItems(items)
+	slices.SortStableFunc(items, func(a, b PickerItem) int { return cmp.Compare(a.Label, b.Label) })
 	e.openPicker(NewPicker("Commands", items, func(cx *Context, item PickerItem, _ PickerAction) {
 		name, _, _ := strings.Cut(item.Label, "  ")
 		if strings.HasPrefix(name, ":") {
@@ -640,12 +641,4 @@ func commandPalette(cx *Context) {
 
 		cx.Editor.execute(cx, name)
 	}))
-}
-
-func sortPickerItems(items []PickerItem) {
-	for i := 1; i < len(items); i++ {
-		for j := i; j > 0 && items[j].Label < items[j-1].Label; j-- {
-			items[j], items[j-1] = items[j-1], items[j]
-		}
-	}
 }

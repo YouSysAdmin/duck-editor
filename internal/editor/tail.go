@@ -78,6 +78,8 @@ func (t *tailState) name() string {
 	return t.title
 }
 
+// windowCache holds the highlights of the lines drawn last, for the
+// change count they were made at.
 type windowCache struct {
 	edits, start, end int
 	spans             []HighlightSpan

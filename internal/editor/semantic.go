@@ -14,8 +14,8 @@ import (
 type semanticState struct {
 	spans []HighlightSpan
 
-	// edits is the change count the spans were asked at, valid whether
-	// they still need a request.
+	// edits is the change count the spans were asked at, valid is false
+	// when they need a new request.
 	edits int
 	valid bool
 

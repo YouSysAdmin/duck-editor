@@ -114,6 +114,7 @@ func (x *explorer) reload(e *Editor) {
 	e.openPicker(p)
 }
 
+// title names the listed directory relative to the working directory.
 func (x *explorer) title(e *Editor) string {
 	rel := x.dir
 	if r, ok := RelativeTo(e.WorkingDir(), x.dir); ok {

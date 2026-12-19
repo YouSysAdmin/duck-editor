@@ -157,7 +157,7 @@ func gotoChange(cx *Context, dir edit.Direction) {
 	doc := e.Doc()
 	hunks := doc.diff.hunks
 	if len(hunks) == 0 {
-		e.SetStatus("No changes")
+		e.SetStatus("no changes")
 
 		return
 	}
@@ -189,7 +189,7 @@ func gotoChange(cx *Context, dir edit.Direction) {
 	}
 
 	if target == nil {
-		e.SetStatus("No more changes")
+		e.SetStatus("no more changes")
 
 		return
 	}
@@ -201,7 +201,7 @@ func gotoChangeEdge(cx *Context, first bool) {
 	e := cx.Editor
 	hunks := e.Doc().diff.hunks
 	if len(hunks) == 0 {
-		e.SetStatus("No changes")
+		e.SetStatus("no changes")
 
 		return
 	}
@@ -251,7 +251,7 @@ func changedFilePicker(cx *Context) {
 			}
 
 			if len(files) == 0 {
-				e.SetStatus("No changed files")
+				e.SetStatus("no changed files")
 
 				return
 			}

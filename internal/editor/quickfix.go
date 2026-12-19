@@ -121,7 +121,7 @@ func (e *Editor) runMake(cmd string) error {
 func stepQuickfix(e *Editor, delta int) {
 	n := len(e.quickfix)
 	if n == 0 {
-		e.SetStatus("No locations, :make collects them")
+		e.SetStatus("no locations, :make collects them")
 
 		return
 	}
@@ -161,7 +161,7 @@ func (e *Editor) gotoLocation(loc location, action Action) error {
 func quickfixPicker(cx *Context) {
 	e := cx.Editor
 	if len(e.quickfix) == 0 {
-		e.SetStatus("No locations, :make collects them")
+		e.SetStatus("no locations, :make collects them")
 
 		return
 	}

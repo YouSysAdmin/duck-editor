@@ -25,7 +25,7 @@ func NewLoader(runtimeDirs []string, langs *Languages) *Loader {
 }
 
 // ReplaceLanguages swaps the language configuration, used by config
-// reloads. Already parsed grammars stay cached.
+// reloads.
 func (l *Loader) ReplaceLanguages(langs *Languages) {
 	l.langs = langs
 }

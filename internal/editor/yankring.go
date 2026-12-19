@@ -34,7 +34,7 @@ func (e *Editor) yankTo(reg rune, values []string) error {
 func yankHistoryPicker(cx *Context) {
 	e := cx.Editor
 	if len(e.yankRing) == 0 {
-		e.SetStatus("Nothing yanked yet")
+		e.SetStatus("nothing yanked yet")
 
 		return
 	}
