@@ -49,18 +49,9 @@ var typedCommands = []typedCommand{
 		doc:   "Write changes to disk. Accepts an optional path. Flags: --no-format, --no-code-actions",
 		run: func(cx *Context, args []string) error {
 			e := cx.Editor
-			opts, args, err := splitWriteFlags(args)
+			opts, err := prepareWrite(e, e.Doc(), args, false)
 			if err != nil {
 				return err
-			}
-
-			if len(args) > 0 {
-				restore, err := e.writeTarget(e.Doc(), args[0], false)
-				if err != nil {
-					return err
-				}
-
-				opts.onFail = restore
 			}
 
 			return writeDocWith(e, e.Doc(), opts, nil)
@@ -116,18 +107,9 @@ var typedCommands = []typedCommand{
 		doc:   "Write changes to disk and close the current view",
 		run: func(cx *Context, args []string) error {
 			e := cx.Editor
-			opts, args, err := splitWriteFlags(args)
+			opts, err := prepareWrite(e, e.Doc(), args, false)
 			if err != nil {
 				return err
-			}
-
-			if len(args) > 0 {
-				restore, err := e.writeTarget(e.Doc(), args[0], false)
-				if err != nil {
-					return err
-				}
-
-				opts.onFail = restore
 			}
 
 			// The view closes only once the possibly formatted file is on disk.
@@ -352,6 +334,27 @@ func (e *Editor) writeTarget(doc *Document, arg string, force bool) (func(), err
 	}, nil
 }
 
+// prepareWrite reads the flags and the optional path of a write command
+// and points doc at the path. The options give the old path back when
+// the write fails.
+func prepareWrite(e *Editor, doc *Document, args []string, force bool) (writeOptions, error) {
+	opts, args, err := splitWriteFlags(args)
+	if err != nil {
+		return opts, err
+	}
+
+	if len(args) > 0 {
+		restore, err := e.writeTarget(doc, args[0], force)
+		if err != nil {
+			return opts, err
+		}
+
+		opts.onFail = restore
+	}
+
+	return opts, nil
+}
+
 // splitWriteFlags separates --no-format and --no-code-actions from the
 // path arguments.
 func splitWriteFlags(args []string) (writeOptions, []string, error) {
@@ -541,6 +544,19 @@ func saveDoc(e *Editor, doc *Document) error {
 	return saveDocForce(e, doc)
 }
 
+// afterSave tells the servers, the undo file and the file tree that the
+// file of doc was written.
+func (e *Editor) afterSave(doc *Document) {
+	for _, client := range doc.Clients() {
+		client.DidSave(doc.uri, doc.Text().String)
+	}
+
+	e.saveUndo(doc)
+	if e.FileTree != nil {
+		e.FileTree.written(e, doc)
+	}
+}
+
 // saveDocForce writes without the external change check, then runs the
 // check of the language on the written file.
 func saveDocForce(e *Editor, doc *Document) error {
@@ -569,15 +585,8 @@ func saveDocForce(e *Editor, doc *Document) error {
 
 	defer e.runCheck(doc, check)
 
-	for _, client := range doc.Clients() {
-		client.DidSave(doc.uri, doc.Text().String)
-	}
-
-	e.saveUndo(doc)
+	e.afterSave(doc)
 	e.SetStatus("'%s' written, %dL", e.docName(doc), doc.LineCount())
-	if e.FileTree != nil {
-		e.FileTree.written(e, doc)
-	}
 
 	return nil
 }

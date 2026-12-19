@@ -28,18 +28,9 @@ func init() {
 	typedCommands = append(typedCommands,
 		typedCommand{names: []string{"write!", "w!"}, doc: "Force write changes to disk creating necessary subdirectories. Accepts an optional path", run: func(cx *Context, args []string) error {
 			e := cx.Editor
-			opts, args, err := splitWriteFlags(args)
+			opts, err := prepareWrite(e, e.Doc(), args, true)
 			if err != nil {
 				return err
-			}
-
-			if len(args) > 0 {
-				restore, err := e.writeTarget(e.Doc(), args[0], true)
-				if err != nil {
-					return err
-				}
-
-				opts.onFail = restore
 			}
 
 			return forceWrite(e, e.Doc(), opts, nil)
@@ -49,18 +40,9 @@ func init() {
 		}},
 		typedCommand{names: []string{"write-quit!", "wq!", "x!"}, doc: "Write changes to disk and close the current view forcefully", run: func(cx *Context, args []string) error {
 			e := cx.Editor
-			opts, args, err := splitWriteFlags(args)
+			opts, err := prepareWrite(e, e.Doc(), args, true)
 			if err != nil {
 				return err
-			}
-
-			if len(args) > 0 {
-				restore, err := e.writeTarget(e.Doc(), args[0], true)
-				if err != nil {
-					return err
-				}
-
-				opts.onFail = restore
 			}
 
 			view := e.Focus
@@ -477,18 +459,9 @@ func forceSaveAll(e *Editor) error {
 func writeBufferClose(cx *Context, args []string, force bool) error {
 	e := cx.Editor
 	doc := e.Doc()
-	opts, args, err := splitWriteFlags(args)
+	opts, err := prepareWrite(e, doc, args, force)
 	if err != nil {
 		return err
-	}
-
-	if len(args) > 0 {
-		restore, err := e.writeTarget(doc, args[0], force)
-		if err != nil {
-			return err
-		}
-
-		opts.onFail = restore
 	}
 
 	closeDoc := func() {

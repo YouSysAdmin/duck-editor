@@ -251,11 +251,7 @@ func sudoTee(e *Editor, doc *Document, path string) error {
 		doc.AppendChangesToHistory()
 		doc.markSaved()
 		doc.rememberDiskTime()
-		for _, client := range doc.Clients() {
-			client.DidSave(doc.uri, doc.Text().String)
-		}
-
-		e.saveUndo(doc)
+		e.afterSave(doc)
 	}
 
 	e.SetStatus("'%s' written as root, %dL", path, doc.LineCount())
