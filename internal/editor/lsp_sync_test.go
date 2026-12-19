@@ -573,3 +573,26 @@ func TestLSPRestartDisabled(t *testing.T) {
 		t.Fatalf("%d servers started, status %+v", len(*fakes), e.Status())
 	}
 }
+
+// TestReloadLanguagesKeepsServers reloads an unchanged catalogue: the
+// running servers stay and the document keeps them.
+func TestReloadLanguagesKeepsServers(t *testing.T) {
+	e, fakes := newRestartEditor(t)
+	doc := e.Doc()
+	e.attachLSP(doc)
+	ready(t, e, *fakes)
+	before := slices.Clone(doc.Clients())
+	if len(before) == 0 {
+		t.Fatal("no server started")
+	}
+
+	langs, err := syntax.LoadLanguages("")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	e.reloadLanguages(langs)
+	if !slices.Equal(doc.Clients(), before) || len(*fakes) != len(before) {
+		t.Fatalf("reload restarted servers: %d clients before, %d after, %d started", len(before), len(doc.Clients()), len(*fakes))
+	}
+}

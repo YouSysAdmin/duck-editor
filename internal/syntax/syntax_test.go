@@ -236,3 +236,46 @@ func TestRainbowAndOpaque(t *testing.T) {
 		t.Fatalf("raw string indent = %+v ok %v", in, ok)
 	}
 }
+
+// TestLoaderCountsUses holds a grammar from acquire to release, so a
+// reload in between does not free queries a parse is about to use.
+func TestLoaderCountsUses(t *testing.T) {
+	dirs := runtimeDirs(t)
+	langs, err := LoadLanguages("")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	goLang, _ := langs.Get("go")
+	loader := NewLoader(dirs, langs)
+	data, err := loader.acquire(goLang)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	loader.ReplaceLanguages(langs)
+	if len(loader.retired) != 1 || data.layers.Load() != 1 {
+		t.Fatalf("a held grammar is retired, not freed: %d retired, %d uses", len(loader.retired), data.layers.Load())
+	}
+
+	data.release()
+	loader.ReplaceLanguages(langs)
+	if len(loader.retired) != 0 {
+		t.Fatalf("%d retired after the release", len(loader.retired))
+	}
+
+	s, err := New(loader, goLang, buffer.NewRope("package main\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	used := s.root.data
+	if used.layers.Load() != 1 {
+		t.Fatalf("%d uses of a parsed root", used.layers.Load())
+	}
+
+	s.Close()
+	if used.layers.Load() != 0 {
+		t.Fatalf("%d uses after close", used.layers.Load())
+	}
+}

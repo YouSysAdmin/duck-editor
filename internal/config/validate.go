@@ -3,6 +3,7 @@ package config
 import (
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 	"unicode/utf8"
@@ -35,7 +36,8 @@ func (e Editor) Validate() error {
 		}
 	}
 
-	for mode, shape := range e.CursorShape {
+	for _, mode := range slices.Sorted(maps.Keys(e.CursorShape)) {
+		shape := e.CursorShape[mode]
 		if !slices.Contains([]string{"normal", "insert", "select"}, mode) {
 			return fmt.Errorf("cursor-shape has no mode %q, it takes normal, insert and select", mode)
 		}
@@ -45,9 +47,13 @@ func (e Editor) Validate() error {
 		}
 	}
 
-	for key, reg := range map[string]string{"default-yank-register": e.DefaultYankRegister, "mouse-yank-register": e.MouseYankRegister} {
-		if reg != "" && utf8.RuneCountInString(reg) != 1 {
-			return fmt.Errorf("%s is one register name, not %q", key, reg)
+	registers := []struct{ key, value string }{
+		{"default-yank-register", e.DefaultYankRegister},
+		{"mouse-yank-register", e.MouseYankRegister},
+	}
+	for _, reg := range registers {
+		if reg.value != "" && utf8.RuneCountInString(reg.value) != 1 {
+			return fmt.Errorf("%s is one register name, not %q", reg.key, reg.value)
 		}
 	}
 
@@ -58,9 +64,22 @@ func (e Editor) Validate() error {
 		}
 	}
 
-	for key, n := range map[string]int{"scrolloff": e.Scrolloff, "scroll-lines": e.ScrollLines, "text-width": e.TextWidth, "idle-timeout": e.IdleTimeout, "completion-trigger-len": e.CompletionTriggerLen, "tail-lines": e.TailLines, "file-tree.width": e.FileTree.Width, "message-timeout": e.MessageTimeout} {
-		if n < 0 {
-			return fmt.Errorf("%s cannot be negative", key)
+	counts := []struct {
+		key   string
+		value int
+	}{
+		{"scrolloff", e.Scrolloff},
+		{"scroll-lines", e.ScrollLines},
+		{"text-width", e.TextWidth},
+		{"idle-timeout", e.IdleTimeout},
+		{"completion-trigger-len", e.CompletionTriggerLen},
+		{"tail-lines", e.TailLines},
+		{"file-tree.width", e.FileTree.Width},
+		{"message-timeout", e.MessageTimeout},
+	}
+	for _, n := range counts {
+		if n.value < 0 {
+			return fmt.Errorf("%s cannot be negative", n.key)
 		}
 	}
 

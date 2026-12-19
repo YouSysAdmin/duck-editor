@@ -145,7 +145,7 @@ type Editor struct {
 	previews      map[string]*Preview
 	previewGen    int
 
-	lspClients map[string]*lsp.Client
+	lspClients map[clientKey]*lsp.Client
 
 	// lspStart starts a server process, tests replace it with an in
 	// process one.

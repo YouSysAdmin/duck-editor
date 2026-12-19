@@ -537,6 +537,9 @@ func parseOnto(cfg Config, text string) (Config, error) {
 	}
 
 	keymap.MergeUser(cfg.Keys, user)
+	if err := cfg.Editor.Validate(); err != nil {
+		return cfg, fmt.Errorf("parse config: %w", err)
+	}
 
 	return cfg, nil
 }

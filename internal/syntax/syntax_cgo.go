@@ -45,18 +45,17 @@ type langData struct {
 	highlights     *tree_sitter.Query
 	highlightNames []string
 	injections     *tree_sitter.Query
-	injectionNames []string
 
 	// combined is set when an injection pattern joins its matches into
 	// one layer, which needs the whole tree to refresh.
-	combined       bool
-	textobjects    *tree_sitter.Query
-	textobjectName []string
-	tags           *tree_sitter.Query
-	indents        *tree_sitter.Query
-	rainbows       *tree_sitter.Query
+	combined    bool
+	textobjects *tree_sitter.Query
+	tags        *tree_sitter.Query
+	indents     *tree_sitter.Query
+	rainbows    *tree_sitter.Query
 
-	// layers counts the parsed layers using these queries.
+	// layers counts the uses of these queries: the layers parsed with
+	// them and the ones being made.
 	layers atomic.Int32
 }
 
@@ -118,12 +117,29 @@ func (l *Loader) RuntimeDirs() []string {
 	return l.runtimeDirs
 }
 
-// get returns the grammar and queries of a language. Loading happens
-// outside the lock, so two callers may load the same language once each.
-func (l *Loader) get(lang *Language) (*langData, error) {
+// acquire returns the grammar and queries of a language with one use
+// counted, so a reload keeps them until release or the close of the
+// layer that takes them over.
+func (l *Loader) acquire(lang *Language) (*langData, error) {
+	return l.get(lang, true)
+}
+
+// release gives back a use taken by acquire.
+func (d *langData) release() {
+	d.layers.Add(-1)
+}
+
+// get returns the grammar and queries of a language, counting a use
+// under the lock when hold is set. Loading happens outside the lock, so
+// two callers may load the same language once each.
+func (l *Loader) get(lang *Language, hold bool) (*langData, error) {
 	l.mu.Lock()
 	d, ok := l.data[lang.Name]
 	err := l.failed[lang.Name]
+	if ok && hold {
+		d.layers.Add(1)
+	}
+
 	l.mu.Unlock()
 	if ok {
 		return d, nil
@@ -146,11 +162,14 @@ func (l *Loader) get(lang *Language) (*langData, error) {
 	if cached, ok := l.data[lang.Name]; ok {
 		// Another caller loaded it first, this copy is not needed.
 		d.close()
-
-		return cached, nil
+		d = cached
+	} else {
+		l.data[lang.Name] = d
 	}
 
-	l.data[lang.Name] = d
+	if hold {
+		d.layers.Add(1)
+	}
 
 	return d, nil
 }
@@ -175,7 +194,6 @@ func (l *Loader) load(lang *Language) (*langData, error) {
 	if src := ReadQuery(l.runtimeDirs, lang.Name, "injections.scm"); src != "" {
 		if q, qerr := tree_sitter.NewQuery(grammar, src); qerr == nil {
 			d.injections = q
-			d.injectionNames = q.CaptureNames()
 			for i := range q.PatternCount() {
 				for _, prop := range q.PropertySettings(i) {
 					if prop.Key == "injection.combined" {
@@ -189,7 +207,6 @@ func (l *Loader) load(lang *Language) (*langData, error) {
 	if src := ReadQuery(l.runtimeDirs, lang.Name, "textobjects.scm"); src != "" {
 		if q, qerr := tree_sitter.NewQuery(grammar, src); qerr == nil {
 			d.textobjects = q
-			d.textobjectName = q.CaptureNames()
 		}
 	}
 
@@ -258,7 +275,7 @@ func (ly *layer) close() {
 	}
 
 	ly.parser.Close()
-	ly.data.layers.Add(-1)
+	ly.data.release()
 }
 
 // intersects reports whether the layer covers any byte of [start, end].
@@ -311,12 +328,14 @@ type Highlight struct {
 
 // New parses text as lang and resolves its injections.
 func New(loader *Loader, lang *Language, text buffer.Rope) (*Syntax, error) {
-	data, err := loader.get(lang)
+	data, err := loader.acquire(lang)
 	if err != nil {
 		return nil, err
 	}
 
 	if data.highlights == nil {
+		data.release()
+
 		return nil, fmt.Errorf("no highlights query for %s", lang.Name)
 	}
 
@@ -332,10 +351,13 @@ func New(loader *Loader, lang *Language, text buffer.Rope) (*Syntax, error) {
 	return s, nil
 }
 
+// newLayer makes an unparsed layer. It takes over the use of data its
+// caller acquired, which the close of the layer gives back.
 func (s *Syntax) newLayer(data *langData, ranges []tree_sitter.Range, depth int) (*layer, error) {
 	parser := tree_sitter.NewParser()
 	if err := parser.SetLanguage(data.grammar); err != nil {
 		parser.Close()
+		data.release()
 
 		return nil, fmt.Errorf("grammar %s: %w", data.lang.Grammar, err)
 	}
@@ -343,12 +365,11 @@ func (s *Syntax) newLayer(data *langData, ranges []tree_sitter.Range, depth int)
 	if ranges != nil {
 		if err := parser.SetIncludedRanges(ranges); err != nil {
 			parser.Close()
+			data.release()
 
 			return nil, err
 		}
 	}
-
-	data.layers.Add(1)
 
 	return &layer{data: data, parser: parser, ranges: ranges, depth: depth}, nil
 }
@@ -640,8 +661,14 @@ func (s *Syntax) buildInjections(ly *layer) {
 }
 
 func (s *Syntax) createLayer(parent *layer, inj injection) *layer {
-	data, err := s.loader.get(inj.lang)
-	if err != nil || data.highlights == nil {
+	data, err := s.loader.acquire(inj.lang)
+	if err != nil {
+		return nil
+	}
+
+	if data.highlights == nil {
+		data.release()
+
 		return nil
 	}
 
@@ -1662,7 +1689,7 @@ func (s *Syntax) RainbowBrackets(startByte, endByte int) []Highlight {
 // Check loads the grammar and queries of a language, reporting why the
 // editor could not highlight it.
 func (l *Loader) Check(lang *Language) error {
-	_, err := l.get(lang)
+	_, err := l.get(lang, false)
 
 	return err
 }

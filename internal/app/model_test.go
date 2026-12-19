@@ -208,6 +208,11 @@ func TestDisplayOptions(t *testing.T) {
 		t.Fatalf("cursor shape = %v", m.View().Cursor.Shape)
 	}
 
+	cfg.CursorShape = map[string]string{"normal": "hidden"}
+	if cur := m.View().Cursor; cur != nil {
+		t.Fatalf("a hidden cursor is drawn: %+v", cur)
+	}
+
 	// A custom gutter layout without line numbers.
 	m = typeText(t, m, ":set gutters [diagnostics, diff]")
 	m = press(t, m, tea.Key{Code: tea.KeyEnter})

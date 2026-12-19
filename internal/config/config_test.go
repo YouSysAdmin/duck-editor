@@ -85,6 +85,20 @@ func TestParseRejectsBadKeys(t *testing.T) {
 	}
 }
 
+// TestParseValidates refuses in a file what :set refuses.
+func TestParseValidates(t *testing.T) {
+	t.Parallel()
+
+	_, err := Parse("editor:\n  line-number: relativ\n")
+	if err == nil || !strings.Contains(err.Error(), "line-number") {
+		t.Fatalf("misspelled value: %v", err)
+	}
+
+	if _, err := Parse("editor:\n  line-number: relative\n"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestAdaptiveTheme(t *testing.T) {
 	t.Parallel()
 

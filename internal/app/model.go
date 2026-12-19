@@ -544,8 +544,13 @@ func (m Model) textCursor() *tea.Cursor {
 		return nil
 	}
 
+	shape, hidden := m.cursorShape()
+	if hidden {
+		return nil
+	}
+
 	c := tea.NewCursor(view.Area.X+col, view.Area.Y+row+m.bufferlineRows())
-	c.Shape = m.cursorShape()
+	c.Shape = shape
 
 	return c
 }
@@ -604,8 +609,9 @@ func (m Model) renderView(v *editor.View, focused bool) string {
 		ui.RenderStatusline(m.status(v, doc, focused), m.statuslineLayout(), v.Area.W, m.theme)
 }
 
-// cursorShape maps the mode to the configured terminal cursor shape.
-func (m Model) cursorShape() tea.CursorShape {
+// cursorShape maps the mode to the configured terminal cursor shape and
+// reports whether the mode hides the terminal cursor.
+func (m Model) cursorShape() (tea.CursorShape, bool) {
 	mode := "normal"
 	shape := tea.CursorBlock
 	switch m.editor.Mode {
@@ -617,14 +623,16 @@ func (m Model) cursorShape() tea.CursorShape {
 
 	switch m.editor.Config.Editor.CursorShape[mode] {
 	case "block":
-		return tea.CursorBlock
+		return tea.CursorBlock, false
 	case "bar":
-		return tea.CursorBar
+		return tea.CursorBar, false
 	case "underline":
-		return tea.CursorUnderline
+		return tea.CursorUnderline, false
+	case "hidden":
+		return shape, true
 	}
 
-	return shape
+	return shape, false
 }
 
 // whitespaceGlyphs returns the whitespace rendering options or nil.

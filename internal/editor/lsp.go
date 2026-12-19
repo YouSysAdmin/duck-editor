@@ -275,9 +275,9 @@ func (e *Editor) startServer(h host.Host, name, root string) *lsp.Client {
 		command = srv.Command
 	}
 
-	key := h.Name() + "\x00" + name + "\x00" + root
+	key := clientKey{host: h.Name(), name: name, root: root}
 	if e.lspClients == nil {
-		e.lspClients = map[string]*lsp.Client{}
+		e.lspClients = map[clientKey]*lsp.Client{}
 	}
 
 	if client, ok := e.lspClients[key]; ok {
@@ -307,7 +307,13 @@ func (e *Editor) startServer(h host.Host, name, root string) *lsp.Client {
 }
 
 // registerClient installs the editor side handlers of a client.
-func (e *Editor) registerClient(key string, client *lsp.Client) {
+// clientKey names a running server: one per host, server name and
+// root directory.
+type clientKey struct {
+	host, name, root string
+}
+
+func (e *Editor) registerClient(key clientKey, client *lsp.Client) {
 	e.lspClients[key] = client
 	client.OnDiagnostics = func(params lsp.PublishDiagnosticsParams) { e.handleDiagnostics(client, params) }
 	client.OnMessage = func(kind int, text string) {
@@ -800,9 +806,8 @@ func (e *Editor) reloadLanguages(langs *syntax.Languages) {
 	e.Syntax.ReplaceLanguages(langs)
 
 	for key, client := range e.lspClients {
-		name, _, _ := strings.Cut(key, "\x00")
-		before, _ := old.Server(name)
-		after, ok := langs.Server(name)
+		before, _ := old.Server(key.name)
+		after, ok := langs.Server(key.name)
 		if !e.Config.Editor.LSP.Enable || !ok || !reflect.DeepEqual(before, after) {
 			e.stopClient(key, client)
 		}
@@ -851,7 +856,7 @@ func (e *Editor) reloadLanguages(langs *syntax.Languages) {
 
 // stopClient shuts a server down and forgets it, so the next attach
 // starts a fresh one.
-func (e *Editor) stopClient(key string, client *lsp.Client) {
+func (e *Editor) stopClient(key clientKey, client *lsp.Client) {
 	delete(e.lspClients, key)
 	for _, doc := range e.Docs {
 		doc.removeClient(client)

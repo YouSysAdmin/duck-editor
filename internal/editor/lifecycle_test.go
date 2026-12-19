@@ -142,6 +142,12 @@ func TestWritePathTarget(t *testing.T) {
 		t.Fatalf("directory: path %q status %+v", doc.Path(), e.Status())
 	}
 
+	// A write that fails gives the old path back.
+	e.feed(t, ":w missing/new.txt<ret>")
+	if doc.Path() != filepath.Join(dir, "b.txt") || !e.Status().IsError {
+		t.Fatalf("failed write: path %q status %+v", doc.Path(), e.Status())
+	}
+
 	e.feed(t, ":w new.txt<ret>")
 	if doc.Path() != filepath.Join(dir, "new.txt") {
 		t.Fatalf("new path %q", doc.Path())

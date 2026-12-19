@@ -104,11 +104,14 @@ func ToggleLineComments(text buffer.Rope, sel Selection, token string) Transacti
 	commented, toChange, col, margin := findLineComment(token, text, lines)
 	changes := make([]Change, 0, len(toChange))
 	for _, line := range toChange {
-		pos := text.LineToChar(line) + col
+		start := text.LineToChar(line)
 		if commented {
+			// A token sits at the indent of its own line.
+			own, _ := FirstNonWhitespace(text.Line(line))
+			pos := start + own
 			changes = append(changes, Change{From: pos, To: pos + utf8.RuneCountInString(token) + margin})
 		} else {
-			changes = append(changes, Change{From: pos, To: pos, Text: comment})
+			changes = append(changes, Change{From: start + col, To: start + col, Text: comment})
 		}
 	}
 

@@ -48,6 +48,11 @@ func TestToggleLineComments(t *testing.T) {
 	if got := apply("#", SingleSelection(0, 0)); got != "" {
 		t.Fatalf("lone token = %q", got)
 	}
+
+	// Lines commented at different indents keep their indent.
+	if got := apply("  # a\n    # b\n", SingleSelection(0, 13)); got != "  a\n    b\n" {
+		t.Fatalf("uncomment mixed indent = %q", got)
+	}
 }
 
 func TestToggleBlockComments(t *testing.T) {

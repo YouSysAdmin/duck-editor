@@ -54,7 +54,7 @@ var typedCommands = []typedCommand{
 				return err
 			}
 
-			if len(args) > 0 && e.Doc().tail == nil && e.Doc().kube == nil {
+			if len(args) > 0 {
 				restore, err := e.writeTarget(e.Doc(), args[0], false)
 				if err != nil {
 					return err
@@ -321,10 +321,11 @@ type writeOptions struct {
 
 // writeTarget points doc at the path :w got, made absolute. An existing
 // file is replaced only with force, a directory never. The returned func
-// gives the old path back when the write fails.
+// gives the old path back when the write fails. A followed or kube
+// buffer keeps its path.
 func (e *Editor) writeTarget(doc *Document, arg string, force bool) (func(), error) {
 	path := e.absPath(arg)
-	if path == doc.Path() {
+	if path == doc.Path() || doc.tail != nil || doc.kube != nil {
 		return nil, nil
 	}
 
@@ -391,8 +392,18 @@ func shouldFormat(e *Editor, doc *Document, opts writeOptions) bool {
 // writeDocWith runs the save time code actions, then formats, then
 // writes, each step only when configured and available.
 // then runs once the file is written, which may be after asynchronous
-// code actions and formatting, and never when the write fails.
+// code actions and formatting, and never when the write fails. A failed
+// write runs opts.onFail, also when it fails later in a callback.
 func writeDocWith(e *Editor, doc *Document, opts writeOptions, then func()) error {
+	err := startWrite(e, doc, opts, then)
+	if err != nil && opts.onFail != nil {
+		opts.onFail()
+	}
+
+	return err
+}
+
+func startWrite(e *Editor, doc *Document, opts writeOptions, then func()) error {
 	if doc.tail != nil {
 		return cmdError("a tail buffer is not written, :wl path saves a copy")
 	}
