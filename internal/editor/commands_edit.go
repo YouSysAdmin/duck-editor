@@ -22,6 +22,9 @@ const (
 var lineEndingRegex = regexp.MustCompile(`\r\n|\r|\n`)
 
 func init() {
+	register("increment", "Increment item under cursor", func(cx *Context) { incrementImpl(cx, 1) })
+	register("decrement", "Decrement item under cursor", func(cx *Context) { incrementImpl(cx, -1) })
+	register("insert_register", "Insert register", insertRegister)
 	// Insert mode entry.
 	register("insert_mode", "Insert before selection", func(cx *Context) {
 		cx.Editor.Mode = Insert
@@ -706,4 +709,77 @@ func addNewline(cx *Context, dir edit.Direction) {
 
 	tx := edit.ChangeText(text, changes)
 	doc.Apply(&tx)
+}
+
+// incrementImpl adds amount times the count to the number in every
+// selection. With the # register each selection gets one more than the
+// previous.
+func incrementImpl(cx *Context, sign int64) {
+	e := cx.Editor
+	amount := sign * int64(cx.Count())
+	step := int64(0)
+	if cx.Register(0) == '#' {
+		step = sign
+	}
+
+	doc := e.Doc()
+	text := doc.Text()
+	sel := doc.Selection()
+	changes := make([]edit.Change, 0, sel.Len())
+	ranges := make([]edit.Range, 0, sel.Len())
+	offset := 0
+	for _, r := range sel.Ranges() {
+		// A date or time around the cursor changes in its smallest unit,
+		// otherwise the selected number does.
+		span := r
+		next, ok := "", false
+		if start, end, found := edit.DateTimeAt(text, r); found {
+			span = edit.NewRange(start, end)
+			next, ok = edit.IncrementDateTime(text.Slice(start, end), amount)
+		}
+
+		if !ok {
+			span = r
+			next, ok = edit.IncrementInteger(r.Fragment(text), amount)
+		}
+
+		amount += step
+		from := span.From() + offset
+		if !ok {
+			ranges = append(ranges, edit.NewRange(r.From()+offset, r.To()+offset))
+
+			continue
+		}
+
+		n := charCount(next)
+		ranges = append(ranges, edit.NewRange(from, from+n))
+		offset += n - span.Len()
+		changes = append(changes, edit.Change{From: span.From(), To: span.To(), Text: next})
+	}
+
+	if len(changes) == 0 {
+		return
+	}
+
+	tx := edit.ChangeText(text, changes).WithSelection(edit.NewSelection(ranges, sel.PrimaryIndex()))
+	doc.Apply(&tx)
+}
+
+// insertRegister pastes a register at the cursor in insert mode.
+func insertRegister(cx *Context) {
+	count := cx.Count()
+	cx.Editor.showTransientInfo(cx.Editor.registersInfo("Insert register"))
+	cx.OnNextKey(func(cx *Context, key keymap.Key) {
+		ch, ok := key.Char()
+		if !ok {
+			return
+		}
+
+		values, ok := cx.Editor.readRegister(ch)
+		if !ok {
+			return
+		}
+
+		pasteImpl(cx, values, pasteCursor, count)
+	})
 }

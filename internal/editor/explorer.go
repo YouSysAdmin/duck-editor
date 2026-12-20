@@ -589,3 +589,21 @@ func dirSource(h host.Host) walk.DirSource {
 
 	return src
 }
+
+func init() {
+	register("file_explorer", "Open file explorer in workspace root", func(cx *Context) {
+		fileExplorer(cx, cx.Editor.workspaceRoot())
+	})
+	register("file_explorer_in_current_buffer_directory", "Open file explorer at current buffer's directory", func(cx *Context) {
+		// The file of the buffer comes selected.
+		dir, path := cx.Editor.WorkingDir(), cx.Editor.Doc().Path()
+		if path != "" {
+			dir = filepath.Dir(path)
+		}
+
+		openExplorer(cx.Editor, dir, path, false, false)
+	})
+	register("file_explorer_in_current_directory", "Open file explorer at current working directory", func(cx *Context) {
+		fileExplorer(cx, cx.Editor.WorkingDir())
+	})
+}

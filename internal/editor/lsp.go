@@ -1,18 +1,14 @@
 package editor
 
 import (
-	"cmp"
 	"encoding/json/v2"
 	"errors"
 	"fmt"
-	"maps"
 	"net/url"
 	"path/filepath"
 	"reflect"
 	"slices"
-	"strconv"
 	"strings"
-	"time"
 
 	"github.com/YouSysAdmin/duck-editor/internal/buffer"
 	"github.com/YouSysAdmin/duck-editor/internal/edit"
@@ -20,17 +16,6 @@ import (
 	"github.com/YouSysAdmin/duck-editor/internal/lsp"
 	"github.com/YouSysAdmin/duck-editor/internal/syntax"
 )
-
-// Diagnostic is a server reported problem positioned in chars.
-type Diagnostic struct {
-	Range    edit.Range
-	Severity int
-	Message  string
-	Source   string
-	Code     string
-	raw      lsp.Diagnostic
-	client   *lsp.Client
-}
 
 // Language server feature names, as in the only-features and
 // except-features lists of languages.yaml.
@@ -487,89 +472,6 @@ func (d *Document) removeClient(client *lsp.Client) {
 	d.diagnostics = slices.DeleteFunc(d.diagnostics, func(diag Diagnostic) bool { return diag.client == client })
 }
 
-// handleDiagnostics replaces the diagnostics a server published before.
-func (e *Editor) handleDiagnostics(client *lsp.Client, params lsp.PublishDiagnosticsParams) {
-	path := lsp.URIToPath(params.URI)
-	doc, ok := e.DocumentByPath(path)
-	if !ok {
-		// Files that are not open count for the workspace picker.
-		if e.closedDiagnostics == nil {
-			e.closedDiagnostics = map[string]map[*lsp.Client][]lsp.Diagnostic{}
-		}
-
-		if e.closedDiagnostics[path] == nil {
-			e.closedDiagnostics[path] = map[*lsp.Client][]lsp.Diagnostic{}
-		}
-
-		e.closedDiagnostics[path][client] = params.Diagnostics
-
-		return
-	}
-
-	if !slices.ContainsFunc(doc.clients, func(dc docClient) bool { return dc.client == client && dc.allows(featDiagnostics) }) {
-		return
-	}
-
-	if params.Version != nil && *params.Version != doc.version {
-		return
-	}
-
-	text := doc.Text()
-	diags := slices.DeleteFunc(doc.diagnostics, func(d Diagnostic) bool { return d.client == client })
-	for _, d := range params.Diagnostics {
-		r, ok := lsp.LSPToRange(text, d.Range, client.Encoding)
-		if !ok {
-			continue
-		}
-
-		diags = append(diags, Diagnostic{
-			Range:    pullBackFromEOF(text, r),
-			Severity: d.Severity,
-			Message:  d.Message,
-			Source:   d.Source,
-			Code:     strings.Trim(string(d.Code), "\""),
-			raw:      d,
-			client:   client,
-		})
-	}
-
-	sortDiagnostics(diags)
-	doc.diagnostics = diags
-}
-
-// sortDiagnostics orders diags by start position and keeps the order of
-// those starting at the same char.
-func sortDiagnostics(diags []Diagnostic) {
-	slices.SortStableFunc(diags, func(a, b Diagnostic) int {
-		return cmp.Compare(a.Range.From(), b.Range.From())
-	})
-}
-
-// Diagnostics returns the stored diagnostics sorted by position.
-func (d *Document) Diagnostics() []Diagnostic {
-	return d.diagnostics
-}
-
-// DiagnosticsBySeverity counts diagnostics as hint, info, warning,
-// error.
-func (d *Document) DiagnosticsBySeverity() [4]int {
-	var out [4]int
-	for _, diag := range d.diagnostics {
-		switch diag.Severity {
-		case lsp.SeverityError:
-			out[3]++
-		case lsp.SeverityWarning:
-			out[2]++
-		case lsp.SeverityInfo:
-			out[1]++
-		default:
-			out[0]++
-		}
-	}
-
-	return out
-}
-
 // syncChange tells every server about a change, in the form its sync
 // options ask for, and maps the diagnostics.
 func (e *Editor) syncChange(doc *Document, oldText buffer.Rope, changes *edit.ChangeSet) {
@@ -720,82 +622,6 @@ func (e *Editor) StopLanguageServers() {
 	}
 }
 
-// progressKey identifies a task, tokens are unique per server only.
-type progressKey struct {
-	client *lsp.Client
-	token  string
-}
-
-// progressItem is one running server task.
-type progressItem struct {
-	Title      string
-	Message    string
-	Percentage int
-}
-
-// handleProgress tracks $/progress reports for the statusline spinner.
-func (e *Editor) handleProgress(client *lsp.Client, token string, p lsp.WorkDoneProgress) {
-	if e.progress == nil {
-		e.progress = map[progressKey]progressItem{}
-	}
-
-	key := progressKey{client: client, token: token}
-	switch p.Kind {
-	case "begin":
-		e.progress[key] = progressItem{Title: p.Title, Message: p.Message, Percentage: p.Percentage}
-	case "report":
-		item := e.progress[key]
-		if p.Message != "" {
-			item.Message = p.Message
-		}
-
-		if p.Percentage > 0 {
-			item.Percentage = p.Percentage
-		}
-
-		e.progress[key] = item
-	case "end":
-		delete(e.progress, key)
-		if e.Config.Editor.LSP.DisplayProgressMessages && p.Message != "" {
-			e.SetStatus("%s: %s", client.Name, p.Message)
-		}
-
-		return
-	}
-
-	if e.Config.Editor.LSP.DisplayProgressMessages {
-		item := e.progress[key]
-		text := item.Title
-		if item.Message != "" {
-			text += " " + item.Message
-		}
-
-		if item.Percentage > 0 {
-			text += " " + strconv.Itoa(item.Percentage) + "%"
-		}
-
-		e.SetStatus("%s: %s", client.Name, strings.TrimSpace(text))
-	}
-}
-
-// clearProgress drops the progress reports of a client.
-func (e *Editor) clearProgress(client *lsp.Client) {
-	maps.DeleteFunc(e.progress, func(key progressKey, _ progressItem) bool { return key.client == client })
-}
-
-// spinnerFrames animate while a server works.
-var spinnerFrames = []string{"⣾", "⣽", "⣻", "⢿", "⡿", "⣟", "⣯", "⣷"}
-
-// Spinner returns the current spinner frame, empty when no server
-// reports progress.
-func (e *Editor) Spinner() string {
-	if len(e.progress) == 0 {
-		return ""
-	}
-
-	return spinnerFrames[(time.Now().UnixMilli()/100)%int64(len(spinnerFrames))]
-}
-
 // reloadLanguages swaps the language configuration and brings open
 // documents and running servers up to date: documents get the new entry
 // of their language, a language chosen with :set-language stays, servers
@@ -864,22 +690,6 @@ func (e *Editor) stopClient(key clientKey, client *lsp.Client) {
 
 	e.clearProgress(client)
 	client.Stop()
-}
-
-// pullBackFromEOF moves a range that lies at the very end of a text
-// ending in a line break onto that break. Servers report errors such as
-// a missing closing quote there, on the empty line after the last one,
-// where nothing can be seen or edited.
-func pullBackFromEOF(text buffer.Rope, r edit.Range) edit.Range {
-	end := text.Len()
-	if r.From() < end || end == 0 || text.Char(end-1) != '\n' {
-		return r
-	}
-
-	last := text.LenLines() - 2
-	pos := text.LineEndCharIndex(last)
-
-	return edit.NewRange(pos, pos)
 }
 
 // showDocument opens what a server asks for: a file of the server's host

@@ -7,9 +7,12 @@ import (
 
 	"github.com/YouSysAdmin/duck-editor/internal/buffer"
 	"github.com/YouSysAdmin/duck-editor/internal/edit"
+	"github.com/YouSysAdmin/duck-editor/internal/keymap"
 )
 
 func init() {
+	register("insert_char_interactive", "Insert an interactively-chosen char", func(cx *Context) { charInteractive(cx, false) })
+	register("append_char_interactive", "Append an interactively-chosen char", func(cx *Context) { charInteractive(cx, true) })
 	register("insert_newline", "Insert newline", insertNewline)
 	register("insert_tab", "Insert tab char", func(cx *Context) { insertTab(cx, 1) })
 	register("smart_tab", "Insert tab if all cursors have all whitespace to their left", func(cx *Context) {
@@ -389,4 +392,28 @@ func cursorsAfterWhitespaceOnly(doc *Document) bool {
 	}
 
 	return true
+}
+
+// charInteractive inserts the next typed char before or after every
+// selection.
+func charInteractive(cx *Context, after bool) {
+	cx.OnNextKey(func(cx *Context, key keymap.Key) {
+		ch, ok := key.Char()
+		if !ok {
+			return
+		}
+
+		doc := cx.Editor.Doc()
+		text := doc.Text()
+		s := string(ch)
+		tx := edit.ChangeByAndWithSelection(text, doc.Selection(), func(r edit.Range) (edit.Change, edit.Range, bool) {
+			pos := r.From()
+			if after {
+				pos = r.To()
+			}
+
+			return edit.Change{From: pos, To: pos, Text: s}, edit.Range{}, false
+		})
+		doc.Apply(&tx)
+	})
 }

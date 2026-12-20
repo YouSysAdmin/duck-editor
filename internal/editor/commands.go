@@ -52,6 +52,13 @@ func transformSelection(cx *Context, f func(text buffer.Rope, r edit.Range) edit
 }
 
 func init() {
+	register("goto_file_end", "Goto file end", func(cx *Context) { gotoFileEnd(cx, cx.Editor.Mode == Select) })
+	register("extend_to_file_end", "Extend to file end", func(cx *Context) { gotoFileEnd(cx, true) })
+	register("make_search_word_bounded", "Modify current search to make it word bounded", func(cx *Context) {
+		searchSelection(cx, true)
+	})
+	register("goto_last_modification", "Goto last modification", gotoLastModification)
+	register("suspend", "Suspend and return to shell", func(cx *Context) { cx.Editor.suspend = true })
 	register("no_op", "Do nothing", func(*Context) {})
 
 	// Horizontal and vertical motions.
@@ -751,4 +758,27 @@ func TypedCommandDocs() []TypedCommandDoc {
 	}
 
 	return out
+}
+
+func gotoFileEnd(cx *Context, extend bool) {
+	cx.Editor.pushJump()
+	transformSelection(cx, func(text buffer.Rope, r edit.Range) edit.Range {
+		return r.PutCursor(text, text.Len(), extend)
+	})
+}
+
+// gotoLastModification moves the cursor to where the last edit ended.
+func gotoLastModification(cx *Context) {
+	e := cx.Editor
+	doc := e.Doc()
+	pos, ok := doc.lastEditPos()
+	if !ok {
+		return
+	}
+
+	e.pushJump()
+	extend := e.Mode == Select
+	transformSelection(cx, func(text buffer.Rope, r edit.Range) edit.Range {
+		return r.PutCursor(text, min(pos, text.Len()), extend)
+	})
 }

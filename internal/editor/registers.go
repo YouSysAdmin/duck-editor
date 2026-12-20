@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/YouSysAdmin/duck-editor/internal/clipboard"
+	"github.com/YouSysAdmin/duck-editor/internal/keymap"
 )
 
 // Clipboard registers, backed by the system clipboard.
@@ -139,4 +140,43 @@ func (e *Editor) readRegister(reg rune) ([]string, bool) {
 	values, ok := e.Registers[reg]
 
 	return values, ok && len(values) > 0
+}
+
+func init() {
+	register("copy_between_registers", "Copy between two registers", copyBetweenRegisters)
+}
+
+// copyBetweenRegisters reads a source and a destination register key.
+func copyBetweenRegisters(cx *Context) {
+	e := cx.Editor
+	e.SetStatus("copy from register:")
+	cx.OnNextKey(func(cx *Context, key keymap.Key) {
+		src, ok := key.Char()
+		if !ok {
+			return
+		}
+
+		values, ok := e.readRegister(src)
+		if !ok {
+			e.SetError("register %c is empty", src)
+
+			return
+		}
+
+		e.SetStatus("copy register %c to:", src)
+		cx.OnNextKey(func(cx *Context, key keymap.Key) {
+			dst, ok := key.Char()
+			if !ok {
+				return
+			}
+
+			if err := e.writeRegister(dst, values); err != nil {
+				e.SetError("%v", err)
+
+				return
+			}
+
+			e.SetStatus("copied register %c to %c", src, dst)
+		})
+	})
 }

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io/fs"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -517,4 +518,69 @@ func (e *Editor) dropPreviews() {
 
 	e.previews = nil
 	e.previewGen++
+}
+
+// retarget binds a document to the new path of its file.
+func (e *Editor) retarget(doc *Document, path string) {
+	e.closeLSP(doc)
+	doc.SetPath(path)
+	e.attachSyntax(doc)
+	e.attachLSP(doc)
+	e.attachVCS(doc)
+}
+
+// followMove moves the documents of files at or below from on h to
+// their place below to.
+func (e *Editor) followMove(h host.Host, from, to string) {
+	for _, doc := range e.Documents() {
+		if doc.Path() == "" || e.hostOf(doc).Name() != h.Name() {
+			continue
+		}
+
+		if rel, ok := RelativeTo(from, doc.Path()); ok {
+			e.retarget(doc, filepath.Join(to, rel))
+		}
+	}
+}
+
+// reloadDocument re-reads a file from disk, dropping local changes. The
+// document keeps its identity so views and jumps stay valid.
+func reloadDocument(e *Editor, doc *Document) error {
+	if doc.secret != nil {
+		e.decryptSecret(doc)
+
+		return nil
+	}
+
+	read := readText
+	if doc.asRoot {
+		read = sudoRead
+	}
+
+	// A missing file would read as empty and wipe the buffer.
+	if _, err := e.hostOf(doc).Stat(doc.Path()); errors.Is(err, fs.ErrNotExist) {
+		return fmt.Errorf("'%s' no longer exists on disk, the buffer keeps its text, :w writes it again", e.docName(doc))
+	}
+
+	data, err := read(e.hostOf(doc), doc.Path())
+	if err != nil {
+		return err
+	}
+
+	data, doc.bom = strings.CutPrefix(data, utf8BOM)
+
+	// Changed lines only, so cursors and the view stay where they were.
+	if doc.Text().LenBytes()+len(data) < maxLineDiffBytes {
+		replaceByLines(doc, data)
+	} else {
+		tx := edit.ChangeText(doc.Text(), []edit.Change{{From: 0, To: doc.Text().Len(), Text: data}})
+		doc.Apply(&tx)
+	}
+
+	doc.AppendChangesToHistory()
+	doc.markSaved()
+	doc.rememberDiskTime()
+	doc.SetSelection(doc.Selection().EnsureInvariants(doc.Text()))
+
+	return nil
 }
