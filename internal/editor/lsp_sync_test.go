@@ -3,6 +3,7 @@ package editor
 import (
 	"encoding/json/jsontext"
 	"encoding/json/v2"
+	"errors"
 	"os"
 	"path/filepath"
 	"slices"
@@ -594,5 +595,32 @@ func TestReloadLanguagesKeepsServers(t *testing.T) {
 	e.reloadLanguages(langs)
 	if !slices.Equal(doc.Clients(), before) || len(*fakes) != len(before) {
 		t.Fatalf("reload restarted servers: %d clients before, %d after, %d started", len(before), len(doc.Clients()), len(*fakes))
+	}
+}
+
+// TestAnswerDropsStale delivers a server answer only while the text it
+// was asked for is still there.
+func TestAnswerDropsStale(t *testing.T) {
+	t.Parallel()
+
+	e := newTestEditor(t, "#[x|]#")
+	got := 0
+	count := func(n int) { got += n }
+
+	answer(e, e.Doc(), count)(1, nil)
+	if got != 1 {
+		t.Fatalf("fresh answer: got %d", got)
+	}
+
+	stale := answer(e, e.Doc(), count)
+	e.feed(t, "iy<esc>")
+	stale(1, nil)
+	if got != 1 {
+		t.Fatalf("an answer for the old text arrived: got %d", got)
+	}
+
+	answer(e, e.Doc(), count)(1, errors.New("server down"))
+	if got != 1 || !e.Status().IsError {
+		t.Fatalf("failed request: got %d, status %+v", got, e.Status())
 	}
 }

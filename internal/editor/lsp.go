@@ -227,6 +227,27 @@ func (e *Editor) lspRootFor(doc *Document) string {
 	return lspRoot(e.hostOf(doc), abs, doc.language)
 }
 
+// answer wraps the callback of a request about the text of doc as it is
+// now. An error is shown, an answer that comes after the text changed,
+// the buffer closed or the focus moved to another buffer is dropped.
+func answer[T any](e *Editor, doc *Document, cb func(T)) func(T, error) {
+	edits := doc.edits
+
+	return func(result T, err error) {
+		if err != nil {
+			e.SetError("%v", err)
+
+			return
+		}
+
+		if e.Docs[doc.ID] != doc || doc.edits != edits || e.Doc() != doc {
+			return
+		}
+
+		cb(result)
+	}
+}
+
 // clientFor attaches the document's servers on first use and returns the
 // one offering the feature, or nil.
 func (e *Editor) clientFor(doc *Document, feature string) *lsp.Client {

@@ -276,13 +276,7 @@ func hover(cx *Context) {
 		return
 	}
 
-	client.Hover(e.lspPosition(doc, client), func(h *lsp.Hover, err error) {
-		if err != nil {
-			e.SetError("%v", err)
-
-			return
-		}
-
+	client.Hover(e.lspPosition(doc, client), answer(e, doc, func(h *lsp.Hover) {
 		var text []ui.Line
 		if h != nil {
 			text = hoverLines(h)
@@ -304,7 +298,7 @@ func hover(cx *Context) {
 		}
 
 		e.Popup = &Popup{Lines: lines}
-	})
+	}))
 }
 
 // hoverLines lays the hover contents out for the popup: markdown is
@@ -361,13 +355,7 @@ func renameSymbol(cx *Context) {
 	position := e.lspPosition(doc, client)
 	if client.PrepareRenameSupported(doc.uri, doc.languageID()) {
 		// Let the server say what is being renamed before asking.
-		client.PrepareRename(position, func(pr *lsp.PrepareRename, err error) {
-			if err != nil {
-				e.SetError("%v", err)
-
-				return
-			}
-
+		client.PrepareRename(position, answer(e, doc, func(pr *lsp.PrepareRename) {
 			if pr == nil {
 				e.SetError("nothing to rename at the cursor")
 
@@ -386,7 +374,7 @@ func renameSymbol(cx *Context) {
 			}
 
 			renamePrompt(e, client, position, placeholder)
-		})
+		}))
 
 		return
 	}
@@ -401,13 +389,7 @@ func renamePrompt(e *Editor, client *lsp.Client, position lsp.TextDocumentPositi
 			return
 		}
 
-		client.Rename(lsp.RenameParams{TextDocumentPositionParams: position, NewName: input}, func(we *lsp.WorkspaceEdit, err error) {
-			if err != nil {
-				e.SetError("%v", err)
-
-				return
-			}
-
+		client.Rename(lsp.RenameParams{TextDocumentPositionParams: position, NewName: input}, answer(e, e.Doc(), func(we *lsp.WorkspaceEdit) {
 			if we == nil {
 				e.SetError("rename produced no edits")
 
@@ -417,7 +399,7 @@ func renamePrompt(e *Editor, client *lsp.Client, position lsp.TextDocumentPositi
 			if _, err := e.applyWorkspaceEdit(client, *we); err != nil {
 				e.SetError("%v", err)
 			}
-		})
+		}))
 	})
 	for _, r := range current {
 		e.Prompt.input = append(e.Prompt.input, r)
@@ -447,13 +429,7 @@ func codeAction(cx *Context) {
 		}
 	}
 
-	client.CodeActions(params, func(actions []lsp.CodeAction, err error) {
-		if err != nil {
-			e.SetError("%v", err)
-
-			return
-		}
-
+	client.CodeActions(params, answer(e, doc, func(actions []lsp.CodeAction) {
 		// except-code-actions of the server leaves kinds out.
 		if e.Syntax != nil && e.Syntax.Languages() != nil {
 			if srv, ok := e.Syntax.Languages().Server(client.Name); ok {
@@ -487,7 +463,7 @@ func codeAction(cx *Context) {
 			applyCodeAction(cx.Editor, client, actions[index])
 		})
 		e.Menu.Kinds = kinds
-	})
+	}))
 }
 
 // actionGroup names the group of a code action kind for the menu.
@@ -575,21 +551,13 @@ func selectReferences(cx *Context) {
 		return
 	}
 
-	docID := doc.ID
-	client.DocumentHighlights(e.lspPosition(doc, client), func(highlights []lsp.DocumentHighlight, err error) {
-		if err != nil {
-			e.SetError("%v", err)
-
+	client.DocumentHighlights(e.lspPosition(doc, client), answer(e, doc, func(highlights []lsp.DocumentHighlight) {
+		if len(highlights) == 0 {
 			return
 		}
 
-		cur, ok := e.Docs[docID]
-		if !ok || len(highlights) == 0 {
-			return
-		}
-
-		text := cur.Text()
-		cursor := cur.Selection().Primary().Cursor(text)
+		text := doc.Text()
+		cursor := doc.Selection().Primary().Cursor(text)
 		var ranges []edit.Range
 		primary := 0
 		for _, h := range highlights {
@@ -609,6 +577,6 @@ func selectReferences(cx *Context) {
 			return
 		}
 
-		cur.SetSelection(edit.NewSelection(ranges, primary))
-	})
+		doc.SetSelection(edit.NewSelection(ranges, primary))
+	}))
 }
