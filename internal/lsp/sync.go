@@ -72,7 +72,7 @@ func parseSave(raw jsontext.Value) (save, includeText bool) {
 	var opts struct {
 		IncludeText bool `json:"includeText"`
 	}
-	if len(raw) == 0 || string(raw) == "null" || json.Unmarshal(raw, &opts) != nil {
+	if isNull(raw) || json.Unmarshal(raw, &opts) != nil {
 		return false, false
 	}
 

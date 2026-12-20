@@ -77,7 +77,7 @@ func (c *Client) register(r Registration) {
 	}
 	_ = json.Unmarshal(r.RegisterOptions, &opts)
 	options := r.RegisterOptions
-	if len(options) == 0 || string(options) == "null" {
+	if isNull(options) {
 		options = jsontext.Value("true")
 	}
 
