@@ -410,19 +410,33 @@ func (r *Remote) Close() error {
 func (r *Remote) begin(req *request) (*remoteConn, *call, error) {
 	r.mu.Lock()
 	conn := r.conn
-	r.nextID++
-	req.ID = r.nextID
 	r.mu.Unlock()
 	if conn == nil {
 		return nil, nil, ErrDisconnected
 	}
+
+	c, err := r.beginOn(conn, req)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	return conn, c, nil
+}
+
+// beginOn sends a request over conn, which is the connection its caller
+// already prepared for the answer, and not one made by a reconnect since.
+func (r *Remote) beginOn(conn *remoteConn, req *request) (*call, error) {
+	r.mu.Lock()
+	r.nextID++
+	req.ID = r.nextID
+	r.mu.Unlock()
 
 	c := &call{ch: make(chan response, 16), done: make(chan struct{})}
 	conn.mu.Lock()
 	if conn.dropped {
 		conn.mu.Unlock()
 
-		return nil, nil, ErrDisconnected
+		return nil, ErrDisconnected
 	}
 
 	conn.calls[req.ID] = c
@@ -431,10 +445,10 @@ func (r *Remote) begin(req *request) (*remoteConn, *call, error) {
 	if err := conn.send(*req); err != nil {
 		conn.finish(req.ID)
 
-		return nil, nil, ErrDisconnected
+		return nil, ErrDisconnected
 	}
 
-	return conn, c, nil
+	return c, nil
 }
 
 func (conn *remoteConn) send(req request) error {
@@ -462,6 +476,21 @@ func (r *Remote) call(ctx context.Context, req request) (response, error) {
 		return response{}, err
 	}
 
+	return r.await(ctx, conn, c, req)
+}
+
+// callOn is call over a given connection.
+func (r *Remote) callOn(ctx context.Context, conn *remoteConn, req request) (response, error) {
+	c, err := r.beginOn(conn, &req)
+	if err != nil {
+		return response{}, err
+	}
+
+	return r.await(ctx, conn, c, req)
+}
+
+// await waits for the single answer of a request that was sent.
+func (r *Remote) await(ctx context.Context, conn *remoteConn, c *call, req request) (response, error) {
 	defer conn.finish(req.ID)
 
 	var timeout <-chan time.Time
@@ -744,7 +773,7 @@ func (r *Remote) Start(cmd Command) (Process, error) {
 	conn.procs[id] = p
 	conn.mu.Unlock()
 
-	if _, err := r.call(context.Background(), request{Op: opStart, Cmd: cmd, Proc: id}); err != nil {
+	if _, err := r.callOn(context.Background(), conn, request{Op: opStart, Cmd: cmd, Proc: id}); err != nil {
 		conn.mu.Lock()
 		delete(conn.procs, id)
 		conn.mu.Unlock()
@@ -772,7 +801,7 @@ func (r *Remote) Dial(addr string) (io.ReadWriteCloser, error) {
 	conn.procs[id] = p
 	conn.mu.Unlock()
 
-	if _, err := r.call(context.Background(), request{Op: opDial, Path: addr, Proc: id}); err != nil {
+	if _, err := r.callOn(context.Background(), conn, request{Op: opDial, Path: addr, Proc: id}); err != nil {
 		conn.mu.Lock()
 		delete(conn.procs, id)
 		conn.mu.Unlock()

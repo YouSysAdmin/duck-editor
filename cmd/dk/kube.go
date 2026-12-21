@@ -3,7 +3,9 @@ package main
 import (
 	"errors"
 	"fmt"
+	"maps"
 	"net/url"
+	"slices"
 	"strings"
 
 	"github.com/YouSysAdmin/duck-editor/internal/config"
@@ -40,7 +42,9 @@ func parseKube(arg string) (kubeTarget, error) {
 	}
 
 	t := kubeTarget{resource: resource}
-	for key, values := range u.Query() {
+	query := u.Query()
+	for _, key := range slices.Sorted(maps.Keys(query)) {
+		values := query[key]
 		flag, ok := kubeQueryFlags[key]
 		if !ok {
 			return kubeTarget{}, fmt.Errorf("k8s:// takes ns, context and kubeconfig, not %s", key)

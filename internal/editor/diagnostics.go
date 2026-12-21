@@ -223,20 +223,14 @@ func (e *Editor) handleDiagnostics(client *lsp.Client, params lsp.PublishDiagnos
 	path := lsp.URIToPath(params.URI)
 	doc, ok := e.DocumentByPath(path)
 	if !ok {
-		// Files that are not open count for the workspace picker.
-		if e.closedDiagnostics == nil {
-			e.closedDiagnostics = map[string]map[*lsp.Client][]lsp.Diagnostic{}
-		}
-
-		if e.closedDiagnostics[path] == nil {
-			e.closedDiagnostics[path] = map[*lsp.Client][]lsp.Diagnostic{}
-		}
-
-		e.closedDiagnostics[path][client] = params.Diagnostics
+		e.setClosedDiagnostics(path, client, params.Diagnostics)
 
 		return
 	}
 
+	// What the server said while the file was closed is replaced by the
+	// diagnostics of the document.
+	e.setClosedDiagnostics(path, client, nil)
 	if !slices.ContainsFunc(doc.clients, func(dc docClient) bool { return dc.client == client && dc.allows(featDiagnostics) }) {
 		return
 	}
@@ -266,6 +260,37 @@ func (e *Editor) handleDiagnostics(client *lsp.Client, params lsp.PublishDiagnos
 
 	sortDiagnostics(diags)
 	doc.diagnostics = diags
+}
+
+// setClosedDiagnostics keeps what a server reported for a file that is
+// not open, for the workspace picker. An empty report drops the entry.
+func (e *Editor) setClosedDiagnostics(path string, client *lsp.Client, diags []lsp.Diagnostic) {
+	if len(diags) == 0 {
+		delete(e.closedDiagnostics[path], client)
+		if len(e.closedDiagnostics[path]) == 0 {
+			delete(e.closedDiagnostics, path)
+		}
+
+		return
+	}
+
+	if e.closedDiagnostics == nil {
+		e.closedDiagnostics = map[string]map[*lsp.Client][]lsp.Diagnostic{}
+	}
+
+	if e.closedDiagnostics[path] == nil {
+		e.closedDiagnostics[path] = map[*lsp.Client][]lsp.Diagnostic{}
+	}
+
+	e.closedDiagnostics[path][client] = diags
+}
+
+// dropClosedDiagnostics forgets what a client that is gone reported for
+// closed files.
+func (e *Editor) dropClosedDiagnostics(client *lsp.Client) {
+	for path := range e.closedDiagnostics {
+		e.setClosedDiagnostics(path, client, nil)
+	}
 }
 
 // sortDiagnostics orders diags by start position and keeps the order of

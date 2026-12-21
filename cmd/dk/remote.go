@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -162,7 +163,8 @@ func parseRemoteURL(kind, arg string) (remoteTarget, bool) {
 	}
 
 	q := u.Query()
-	t.namespace, t.context, t.container = q.Get("namespace"), q.Get("context"), q.Get("container")
+	// ns is the short form of namespace, as in a k8s:// URL.
+	t.namespace, t.context, t.container = cmp.Or(q.Get("namespace"), q.Get("ns")), q.Get("context"), q.Get("container")
 
 	return t, true
 }

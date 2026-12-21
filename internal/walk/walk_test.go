@@ -105,6 +105,19 @@ func TestFilesWalk(t *testing.T) {
 		t.Fatalf("parent ignore not applied: %v %v", got, err)
 	}
 
+	// So does a .ignore file of a parent.
+	got = nil
+	write(".ignore", "*.gen\n")
+	write("sub/y.gen", "")
+	err = Files(t.Context(), filepath.Join(root, "sub"), DefaultOptions(), func(rel string) bool {
+		got = append(got, rel)
+
+		return true
+	})
+	if err != nil || slices.Contains(got, "y.gen") {
+		t.Fatalf("parent .ignore not applied: %v %v", got, err)
+	}
+
 	// Stopping early.
 	count := 0
 	_ = Files(t.Context(), root, DefaultOptions(), func(string) bool {

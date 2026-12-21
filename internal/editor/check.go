@@ -50,7 +50,7 @@ func (e *Editor) prepareCheck(doc *Document, asRoot bool) *savedCheck {
 	c := &savedCheck{path: doc.Path(), command: command, asRoot: asRoot}
 	if asRoot {
 		data, err := sudoRead(h, c.path)
-		c.old, c.existed = []byte(data), err == nil && data != ""
+		c.old, c.existed = []byte(data), err == nil
 	} else {
 		data, err := h.ReadFile(c.path)
 		c.old, c.existed = data, err == nil
@@ -77,7 +77,7 @@ func (e *Editor) runCheck(doc *Document, c *savedCheck) {
 		cmd = host.Command{Name: sudoCommand, Args: append([]string{"-n", cmd.Name}, cmd.Args...), Dir: cmd.Dir}
 	}
 
-	h, docID, asRoot := e.hostOf(doc), doc.ID, c.asRoot
+	h, docID := e.hostOf(doc), doc.ID
 	e.queueJob(context.Background(), func(ctx context.Context, emit func(JobResult)) {
 		ctx, cancel := context.WithTimeout(ctx, shellTimeout)
 		defer cancel()
@@ -87,7 +87,7 @@ func (e *Editor) runCheck(doc *Document, c *savedCheck) {
 		_, failed := errors.AsType[*host.ExitError](err)
 		var restoreErr error
 		if failed {
-			restoreErr = restoreFile(h, c, asRoot)
+			restoreErr = restoreFile(h, c)
 		}
 
 		emit(func(e *Editor) {
@@ -116,18 +116,18 @@ func (e *Editor) runCheck(doc *Document, c *savedCheck) {
 
 // restoreFile puts the content before a save back, or removes a file the
 // save created.
-func restoreFile(h host.Host, c *savedCheck, asRoot bool) error {
-	ctx, cancel := context.WithTimeout(context.Background(), shellTimeout)
-	defer cancel()
-
+func restoreFile(h host.Host, c *savedCheck) error {
 	switch {
-	case asRoot && c.existed:
+	case c.asRoot && c.existed:
 		return runSudo(h, string(c.old), "-n", "tee", "--", c.path)
-	case asRoot:
+	case c.asRoot:
 		return runSudo(h, "", "-n", "rm", "-f", "--", c.path)
 	case c.existed:
 		return h.WriteFile(c.path, c.old, false)
 	default:
+		ctx, cancel := context.WithTimeout(context.Background(), shellTimeout)
+		defer cancel()
+
 		_, _, err := h.Run(ctx, host.Command{Name: "rm", Args: []string{"-f", "--", c.path}})
 
 		return err

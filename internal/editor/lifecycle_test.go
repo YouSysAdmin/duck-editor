@@ -262,6 +262,23 @@ func TestWorkspaceDiagnosticsOfClosedFiles(t *testing.T) {
 	if e.Picker == nil || len(e.Picker.Items()) != 1 || e.Picker.Items()[0].Line != 4 || e.Picker.Title != "Workspace diagnostics" {
 		t.Fatalf("picker %+v", e.Picker)
 	}
+
+	// An empty report clears the file, and so does the end of the server.
+	client := &lsp.Client{}
+	report := func(c *lsp.Client, diags ...lsp.Diagnostic) {
+		e.handleDiagnostics(c, lsp.PublishDiagnosticsParams{URI: lsp.PathToURI(path), Diagnostics: diags})
+	}
+	report(client, lsp.Diagnostic{Message: "one"})
+	report(client)
+	if len(e.closedDiagnostics[path]) != 1 {
+		t.Fatalf("after an empty report: %d clients keep diagnostics", len(e.closedDiagnostics[path]))
+	}
+
+	report(client, lsp.Diagnostic{Message: "two"})
+	e.dropClosedDiagnostics(client)
+	if len(e.closedDiagnostics[path]) != 1 {
+		t.Fatalf("after the server is gone: %d clients keep diagnostics", len(e.closedDiagnostics[path]))
+	}
 }
 
 // TestStderrReason picks the line of a crash output that explains it.

@@ -38,6 +38,7 @@ func TestParseRemote(t *testing.T) {
 			remoteTarget{kind: "kubectl", dest: "api-7f9", path: "/srv", namespace: "prod", container: "app", context: "eu"},
 			true,
 		},
+		{"kubectl://api-7f9/srv?ns=prod", remoteTarget{kind: "kubectl", dest: "api-7f9", path: "/srv", namespace: "prod"}, true},
 		{"main.go", remoteTarget{}, false},
 		{"dir/a:b", remoteTarget{}, false},
 		{":x", remoteTarget{}, false},

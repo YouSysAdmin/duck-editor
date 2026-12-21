@@ -356,6 +356,7 @@ func (e *Editor) registerClient(key clientKey, client *lsp.Client) {
 		}
 
 		e.clearProgress(client)
+		e.dropClosedDiagnostics(client)
 		if err != nil && e.hostGone(err) {
 			e.logf("language server %s stopped with the connection", client.Name)
 
@@ -689,6 +690,7 @@ func (e *Editor) stopClient(key clientKey, client *lsp.Client) {
 	}
 
 	e.clearProgress(client)
+	e.dropClosedDiagnostics(client)
 	client.Stop()
 }
 

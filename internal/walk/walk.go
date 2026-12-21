@@ -51,9 +51,7 @@ func Files(ctx context.Context, root string, opts Options, fn func(rel string) b
 	var matchers []*Matcher
 	if gitRoot, ok := findGitRoot(root); ok {
 		matchers = append(matchers, repoRules(gitRoot, opts, localSource())...)
-		if opts.GitIgnore {
-			matchers = append(matchers, parentIgnores(gitRoot, root)...)
-		}
+		matchers = append(matchers, parentIgnores(gitRoot, root, opts)...)
 	}
 
 	w := &walker{root: root, opts: opts, fn: fn, ctx: ctx, seen: map[string]bool{}}
@@ -184,14 +182,26 @@ func (w *walker) ignored(path string, isDir bool, matchers []*Matcher) bool {
 	return ignored
 }
 
-// parentIgnores loads .gitignore files from the ancestors of root up to
-// the repository root so nested project directories respect them.
-func parentIgnores(gitRoot, root string) []*Matcher {
+// parentIgnores loads the .gitignore and .ignore files the options ask
+// for from the ancestors of root up to the repository root, so nested
+// project directories respect them.
+func parentIgnores(gitRoot, root string, opts Options) []*Matcher {
+	var names []string
+	if opts.GitIgnore {
+		names = append(names, ".gitignore")
+	}
+
+	if opts.Ignore {
+		names = append(names, ".ignore")
+	}
+
 	var out []*Matcher
 	dir := gitRoot
 	for dir != root {
-		if m := loadIgnoreFile(filepath.Join(dir, ".gitignore"), dir); m != nil {
-			out = append(out, m)
+		for _, name := range names {
+			if m := loadIgnoreFile(filepath.Join(dir, name), dir); m != nil {
+				out = append(out, m)
+			}
 		}
 
 		rel, err := filepath.Rel(dir, root)
