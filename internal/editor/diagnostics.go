@@ -169,12 +169,12 @@ func diagnosticsPicker(cx *Context, workspace bool) {
 // as the servers reported them.
 func (e *Editor) closedDiagnosticItems() []PickerItem {
 	var items []PickerItem
-	for _, path := range slices.Sorted(maps.Keys(e.closedDiagnostics)) {
+	for _, path := range slices.Sorted(maps.Keys(e.lsp.closedDiagnostics)) {
 		if _, open := e.DocumentByPath(path); open {
 			continue
 		}
 
-		for _, diags := range e.closedDiagnostics[path] {
+		for _, diags := range e.lsp.closedDiagnostics[path] {
 			for _, d := range diags {
 				line := d.Range.Start.Line
 				label := fmt.Sprintf("%s %s:%d %s", severityLetter(d.Severity), e.displayDir(path), line+1, strings.ReplaceAll(d.Message, "\n", " "))
@@ -266,29 +266,29 @@ func (e *Editor) handleDiagnostics(client *lsp.Client, params lsp.PublishDiagnos
 // not open, for the workspace picker. An empty report drops the entry.
 func (e *Editor) setClosedDiagnostics(path string, client *lsp.Client, diags []lsp.Diagnostic) {
 	if len(diags) == 0 {
-		delete(e.closedDiagnostics[path], client)
-		if len(e.closedDiagnostics[path]) == 0 {
-			delete(e.closedDiagnostics, path)
+		delete(e.lsp.closedDiagnostics[path], client)
+		if len(e.lsp.closedDiagnostics[path]) == 0 {
+			delete(e.lsp.closedDiagnostics, path)
 		}
 
 		return
 	}
 
-	if e.closedDiagnostics == nil {
-		e.closedDiagnostics = map[string]map[*lsp.Client][]lsp.Diagnostic{}
+	if e.lsp.closedDiagnostics == nil {
+		e.lsp.closedDiagnostics = map[string]map[*lsp.Client][]lsp.Diagnostic{}
 	}
 
-	if e.closedDiagnostics[path] == nil {
-		e.closedDiagnostics[path] = map[*lsp.Client][]lsp.Diagnostic{}
+	if e.lsp.closedDiagnostics[path] == nil {
+		e.lsp.closedDiagnostics[path] = map[*lsp.Client][]lsp.Diagnostic{}
 	}
 
-	e.closedDiagnostics[path][client] = diags
+	e.lsp.closedDiagnostics[path][client] = diags
 }
 
 // dropClosedDiagnostics forgets what a client that is gone reported for
 // closed files.
 func (e *Editor) dropClosedDiagnostics(client *lsp.Client) {
-	for path := range e.closedDiagnostics {
+	for path := range e.lsp.closedDiagnostics {
 		e.setClosedDiagnostics(path, client, nil)
 	}
 }

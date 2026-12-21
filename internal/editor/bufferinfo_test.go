@@ -27,7 +27,7 @@ func TestBufferInfo(t *testing.T) {
 
 	e := newTestEditor(t, "#[x|]#")
 	e.Syntax = syntax.NewLoader(nil, langs)
-	e.lspDisabled = true
+	e.lsp.disabled = true
 	if _, err := e.Open(path, ActionReplace); err != nil {
 		t.Fatal(err)
 	}

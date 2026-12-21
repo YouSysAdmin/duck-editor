@@ -67,7 +67,7 @@ func init() {
 
 			// The name becomes the current theme once it loaded.
 			name := args[0]
-			e.themeRequest = &name
+			e.themes.request = &name
 
 			return nil
 		}},
@@ -250,7 +250,7 @@ func (e *Editor) ReloadConfig() error {
 	}
 
 	theme := cfg.Theme
-	e.themeRequest = &theme
+	e.themes.request = &theme
 	e.SetStatus("config reloaded")
 
 	return nil

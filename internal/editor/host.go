@@ -14,9 +14,9 @@ import (
 // used for a session on a remote machine.
 func (e *Editor) SetHost(h host.Host, dir string) {
 	e.Host = h
-	e.workDir = dir
+	e.dirs.work = dir
 	if h.Name() == "" {
-		e.workDir = ""
+		e.dirs.work = ""
 	}
 
 	// Scratch buffers are saved on the workspace host.
@@ -35,8 +35,8 @@ func (e *Editor) Remote() bool {
 // WorkingDir returns the working directory on the workspace host, "."
 // when it is unknown.
 func (e *Editor) WorkingDir() string {
-	if e.workDir != "" {
-		return e.workDir
+	if e.dirs.work != "" {
+		return e.dirs.work
 	}
 
 	cwd, err := os.Getwd()

@@ -52,8 +52,8 @@ func TestCheckAfterSave(t *testing.T) {
 		t.Fatalf("failed check left %q, modified %v, status %+v", disk(), doc.IsModified(), e.Status())
 	}
 
-	if len(e.quickfix) != 1 || e.quickfix[0].line != 2 {
-		t.Fatalf("quickfix %+v", e.quickfix)
+	if len(e.quickfix.locs) != 1 || e.quickfix.locs[0].line != 2 {
+		t.Fatalf("quickfix %+v", e.quickfix.locs)
 	}
 
 	save("fine\n", "w")

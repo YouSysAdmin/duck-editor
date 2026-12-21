@@ -24,16 +24,16 @@ type progressItem struct {
 
 // handleProgress tracks $/progress reports for the statusline spinner.
 func (e *Editor) handleProgress(client *lsp.Client, token string, p lsp.WorkDoneProgress) {
-	if e.progress == nil {
-		e.progress = map[progressKey]progressItem{}
+	if e.lsp.progress == nil {
+		e.lsp.progress = map[progressKey]progressItem{}
 	}
 
 	key := progressKey{client: client, token: token}
 	switch p.Kind {
 	case "begin":
-		e.progress[key] = progressItem{Title: p.Title, Message: p.Message, Percentage: p.Percentage}
+		e.lsp.progress[key] = progressItem{Title: p.Title, Message: p.Message, Percentage: p.Percentage}
 	case "report":
-		item := e.progress[key]
+		item := e.lsp.progress[key]
 		if p.Message != "" {
 			item.Message = p.Message
 		}
@@ -42,9 +42,9 @@ func (e *Editor) handleProgress(client *lsp.Client, token string, p lsp.WorkDone
 			item.Percentage = p.Percentage
 		}
 
-		e.progress[key] = item
+		e.lsp.progress[key] = item
 	case "end":
-		delete(e.progress, key)
+		delete(e.lsp.progress, key)
 		if e.Config.Editor.LSP.DisplayProgressMessages && p.Message != "" {
 			e.SetStatus("%s: %s", client.Name, p.Message)
 		}
@@ -53,7 +53,7 @@ func (e *Editor) handleProgress(client *lsp.Client, token string, p lsp.WorkDone
 	}
 
 	if e.Config.Editor.LSP.DisplayProgressMessages {
-		item := e.progress[key]
+		item := e.lsp.progress[key]
 		text := item.Title
 		if item.Message != "" {
 			text += " " + item.Message
@@ -69,7 +69,7 @@ func (e *Editor) handleProgress(client *lsp.Client, token string, p lsp.WorkDone
 
 // clearProgress drops the progress reports of a client.
 func (e *Editor) clearProgress(client *lsp.Client) {
-	maps.DeleteFunc(e.progress, func(key progressKey, _ progressItem) bool { return key.client == client })
+	maps.DeleteFunc(e.lsp.progress, func(key progressKey, _ progressItem) bool { return key.client == client })
 }
 
 // spinnerFrames animate while a server works.
@@ -78,7 +78,7 @@ var spinnerFrames = []string{"⣾", "⣽", "⣻", "⢿", "⡿", "⣟", "⣯", "�
 // Spinner returns the current spinner frame, empty when no server
 // reports progress.
 func (e *Editor) Spinner() string {
-	if len(e.progress) == 0 {
+	if len(e.lsp.progress) == 0 {
 		return ""
 	}
 

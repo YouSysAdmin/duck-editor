@@ -63,19 +63,15 @@ type Editor struct {
 	Keymaps *keymap.Keymaps
 	Syntax  *syntax.Loader
 
-	// Host holds the files of the workspace. workDir is the working
-	// directory on a remote host, the process one is used locally.
-	Host    host.Host
-	workDir string
+	// Host holds the files of the workspace.
+	Host host.Host
+	dirs dirState
 
 	// Version is the version of the running dk, dev for a development
 	// build, which the update check and :self-update leave alone.
 	Version string
 
-	// shellCancel stops the running shell job, shellGen tells its result
-	// from those of cancelled ones.
-	shellCancel context.CancelFunc
-	shellGen    int
+	shell shellState
 
 	// hostDown is set while the remote workspace host is unreachable.
 	// remoteDiskCheck is set while remote files are checked for
@@ -94,15 +90,8 @@ type Editor struct {
 	SelectedRegister   rune
 	lastSearchRegister rune
 
-	count  int
-	status Status
-
-	// statusSeq numbers the messages so a timeout clears only its own.
-	statusSeq   uint64
-	statusTimer bool
-
-	// messages keeps the recent messages for :messages.
-	messages []Status
+	count int
+	msg   messageState
 
 	onNextKey func(cx *Context, key keymap.Key)
 	Prompt    *Prompt
@@ -135,52 +124,40 @@ type Editor struct {
 	// SignatureHelp is the call signature shown in insert mode.
 	SignatureHelp *SignatureHelp
 
-	// Info lists the keys available in a pending or sticky key menu.
+	// Info lists the keys available in a pending or sticky key menu,
+	// infoTransient is set for one that closes with the next key.
 	Info          *Info
 	infoTransient bool
-	sigSeq        int
-	vcsDisabled   bool
-	jobs          []QueuedJob
-	events        chan JobResult
-	previews      map[string]*Preview
-	previewGen    int
 
-	lspClients map[clientKey]*lsp.Client
+	// sigSeq numbers the signature help requests, an answer to an older
+	// one is dropped.
+	sigSeq int
 
-	// lspHosts is the host each running server was started on.
-	lspHosts map[*lsp.Client]host.Host
+	// vcsDisabled turns the git lookups off.
+	vcsDisabled bool
 
-	// lspStart starts a server process, tests replace it with an in
-	// process one.
-	lspStart    func(lsp.Options, lsp.Dispatcher) (*lsp.Client, error)
-	lspDisabled bool
-	progress    map[progressKey]progressItem
-	clipboard   clipboard.Provider
+	// jobs are the background jobs waiting for the app to start them,
+	// events carries their results and the server callbacks back.
+	jobs   []QueuedJob
+	events chan JobResult
+
+	// previews caches the picker previews by path, previewGen drops the
+	// ones loaded for an older picker.
+	previews   map[string]*Preview
+	previewGen int
+
+	lsp       lspState
+	clipboard clipboard.Provider
 
 	// clipboardWrites queues OSC 52 texts for the UI.
 	clipboardWrites []string
-	macroRecording  *macroRecording
-	macroReplaying  []rune
+	macro           macroState
 
 	// suspend asks the UI to stop the program until resumed.
 	suspend bool
 
 	// exec is a program waiting to take over the terminal.
 	exec *ExecRequest
-
-	// cwdChosen is set by :cd, the working directory is then the root of
-	// pickers whatever file is open.
-	cwdChosen bool
-
-	// prevDir is the working directory before the last :cd, for :cd -.
-	prevDir string
-
-	// serverStops holds why each language server last stopped, by name.
-	serverStops map[string]string
-
-	// closedDiagnostics are what servers reported for files that are not
-	// open, by path and server.
-	closedDiagnostics map[string]map[*lsp.Client][]lsp.Diagnostic
 
 	// ConnectHost opens the hosts of :diff-host, otherHosts keeps them.
 	ConnectHost HostConnector
@@ -219,27 +196,24 @@ type Editor struct {
 	// yankRing holds recent yanks and deletes, newest first.
 	yankRing [][]string
 
-	// quickfix holds the places :make found, quickfixIdx the current one.
-	quickfix    []location
-	quickfixIdx int
+	quickfix quickfixState
 
 	// ExitCode is returned by the process after quitting.
 	ExitCode int
 
 	// ThemeNames lists the themes available for :theme completion.
-	ThemeNames   func() []string
-	themeRequest *string
+	ThemeNames func() []string
+	themes     themeState
 
-	// themePreview is a theme to show without making it current, while
-	// :theme names one in the prompt.
-	themePreview *string
-	dirStack     []string
-
-	// JumpLabels are the labels shown by goto_word until a jump happens.
+	// JumpLabels are the labels shown by goto_word until a jump happens,
+	// jumpExtend extends the selection to the label and jumpTyped holds
+	// the label chars typed so far.
 	JumpLabels []JumpLabel
 	jumpExtend bool
 	jumpTyped  string
-	dragging   bool
+
+	// dragging is set while the mouse button is held on a view.
+	dragging bool
 
 	// completionCancel stops a pending idle-timeout completion request.
 	completionCancel context.CancelFunc
@@ -277,6 +251,88 @@ type Editor struct {
 	// gutters and gutterMinWidth cache the parsed gutters option.
 	gutters        []string
 	gutterMinWidth int
+}
+
+// dirState is the working directory of the session.
+type dirState struct {
+	// work is the working directory on a remote host, the process one
+	// is used locally.
+	work string
+
+	// chosen is set by :cd, the working directory is then the root of
+	// pickers whatever file is open.
+	chosen bool
+
+	// prev is the working directory before the last :cd, for :cd -.
+	prev string
+
+	// stack holds the directories of :pushd.
+	stack []string
+}
+
+// shellState tracks the running shell job.
+type shellState struct {
+	// cancel stops the job, gen tells its result from those of
+	// cancelled ones.
+	cancel context.CancelFunc
+	gen    int
+}
+
+// messageState is the status message and the log behind it.
+type messageState struct {
+	status Status
+
+	// seq numbers the messages so a timeout clears only its own.
+	seq   uint64
+	timer bool
+
+	// log keeps the recent messages for :messages.
+	log []Status
+}
+
+// lspState holds the running language servers.
+type lspState struct {
+	clients map[clientKey]*lsp.Client
+
+	// hosts is the host each running server was started on.
+	hosts map[*lsp.Client]host.Host
+
+	// start starts a server process, tests replace it with an in
+	// process one. disabled starts none.
+	start    func(lsp.Options, lsp.Dispatcher) (*lsp.Client, error)
+	disabled bool
+
+	// progress holds the work the servers report as running.
+	progress map[progressKey]progressItem
+
+	// stops holds why each language server last stopped, by name.
+	stops map[string]string
+
+	// closedDiagnostics are what servers reported for files that are
+	// not open, by path and server.
+	closedDiagnostics map[string]map[*lsp.Client][]lsp.Diagnostic
+}
+
+// macroState is the macro being recorded and the registers replaying.
+type macroState struct {
+	recording *macroRecording
+	replaying []rune
+}
+
+// quickfixState holds the places :make found and the current one.
+type quickfixState struct {
+	locs []location
+	idx  int
+}
+
+// themeState carries theme changes to the UI.
+type themeState struct {
+	// request is a theme to make current.
+	request *string
+
+	// preview is a theme to show without making it current, while
+	// :theme names one in the prompt.
+	preview *string
 }
 
 // New creates an editor showing doc in a single view.
@@ -342,7 +398,7 @@ func (e *Editor) ShouldQuit() bool {
 
 // Status returns the current message.
 func (e *Editor) Status() Status {
-	return e.status
+	return e.msg.status
 }
 
 // SetStatus shows an informational message.
@@ -360,36 +416,36 @@ func (e *Editor) SetError(format string, args ...any) {
 const maxMessages = 200
 
 func (e *Editor) showStatus(st Status) {
-	e.status = st
-	e.statusSeq++
-	e.statusTimer = !st.IsError && st.Text != ""
+	e.msg.status = st
+	e.msg.seq++
+	e.msg.timer = !st.IsError && st.Text != ""
 	if st.Text == "" {
 		return
 	}
 
-	if n := len(e.messages); n > 0 && e.messages[n-1] == st {
+	if n := len(e.msg.log); n > 0 && e.msg.log[n-1] == st {
 		return
 	}
 
-	e.messages = append(e.messages, st)
-	if len(e.messages) > maxMessages {
-		e.messages = slices.Delete(e.messages, 0, len(e.messages)-maxMessages)
+	e.msg.log = append(e.msg.log, st)
+	if len(e.msg.log) > maxMessages {
+		e.msg.log = slices.Delete(e.msg.log, 0, len(e.msg.log)-maxMessages)
 	}
 }
 
 // TakeStatusTimer reports a new message that should go away after the
 // message timeout, once per message.
 func (e *Editor) TakeStatusTimer() (uint64, bool) {
-	ok := e.statusTimer
-	e.statusTimer = false
+	ok := e.msg.timer
+	e.msg.timer = false
 
-	return e.statusSeq, ok
+	return e.msg.seq, ok
 }
 
 // ClearStatus removes the message seq when it is still shown.
 func (e *Editor) ClearStatus(seq uint64) {
-	if seq == e.statusSeq {
-		e.status = Status{}
+	if seq == e.msg.seq {
+		e.msg.status = Status{}
 	}
 }
 
@@ -448,12 +504,12 @@ type macroRecording struct {
 // TakeThemeRequest returns a theme name set by :theme or a config
 // reload, once.
 func (e *Editor) TakeThemeRequest() (string, bool) {
-	if e.themeRequest == nil {
+	if e.themes.request == nil {
 		return "", false
 	}
 
-	name := *e.themeRequest
-	e.themeRequest = nil
+	name := *e.themes.request
+	e.themes.request = nil
 
 	return name, true
 }
@@ -461,12 +517,12 @@ func (e *Editor) TakeThemeRequest() (string, bool) {
 // TakeThemePreview returns a theme to show without making it current,
 // once. An empty name is the default theme.
 func (e *Editor) TakeThemePreview() (string, bool) {
-	if e.themePreview == nil {
+	if e.themes.preview == nil {
 		return "", false
 	}
 
-	name := *e.themePreview
-	e.themePreview = nil
+	name := *e.themes.preview
+	e.themes.preview = nil
 
 	return name, true
 }
@@ -483,7 +539,7 @@ func (e *Editor) previewTheme(input, shown string) string {
 	}
 
 	if name != shown {
-		e.themePreview = &name
+		e.themes.preview = &name
 	}
 
 	return name
@@ -515,9 +571,9 @@ func (e *Editor) TakeSuspend() bool {
 
 // HandleKey processes one key press.
 func (e *Editor) HandleKey(key keymap.Key) {
-	e.status = Status{}
-	if e.macroRecording != nil {
-		e.macroRecording.keys = append(e.macroRecording.keys, key)
+	e.msg.status = Status{}
+	if e.macro.recording != nil {
+		e.macro.recording.keys = append(e.macro.recording.keys, key)
 	}
 
 	cx := &Context{Editor: e}

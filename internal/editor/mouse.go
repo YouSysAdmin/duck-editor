@@ -47,7 +47,7 @@ func (e *Editor) HandleMouse(ev MouseEvent) {
 		return
 	}
 
-	e.status = Status{}
+	e.msg.status = Status{}
 	if e.FileTreeVisible() && e.FileTree.contains(ev.X, ev.Y) {
 		e.FileTree.handleMouse(&Context{Editor: e}, ev)
 

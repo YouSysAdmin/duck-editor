@@ -249,13 +249,13 @@ func newLSPEditor(t *testing.T, text string, opts ...func(*fakeServer)) (*Editor
 	e := New(NewDocument("", ""), cfg)
 	e.Resize(80, 24)
 	e.Syntax = syntax.NewLoader(nil, langs)
-	e.lspDisabled = true
+	e.lsp.disabled = true
 
 	fs, in, out, closer := startFakeServer(t, opts...)
 	client := lsp.NewClient("fake", dir, in, out, closer, e.dispatch)
 	client.Initialize(nil)
-	if e.lspClients == nil {
-		e.lspClients = map[clientKey]*lsp.Client{}
+	if e.lsp.clients == nil {
+		e.lsp.clients = map[clientKey]*lsp.Client{}
 	}
 
 	e.registerClient(clientKey{name: "fake"}, client)
@@ -504,7 +504,7 @@ func TestLSPLinkedEditing(t *testing.T) {
 
 func TestLSPShowDocument(t *testing.T) {
 	e, _, path := newLSPEditor(t, "package main\n")
-	client := e.lspClients[clientKey{name: "fake"}]
+	client := e.lsp.clients[clientKey{name: "fake"}]
 	pump(t, e, func() bool { return client.Encoding != 0 })
 
 	other := filepath.Join(filepath.Dir(path), "other.go")

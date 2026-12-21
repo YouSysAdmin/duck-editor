@@ -283,7 +283,7 @@ func TestCompleteQuotedPath(t *testing.T) {
 	}
 
 	e := newTestEditor(t, "#[a|]#")
-	e.workDir = dir
+	e.dirs.work = dir
 	comps := e.completeTyped(`o "dir with`)
 	if len(comps) != 1 || comps[0].Text != `dir\ with\ space/` || comps[0].Start != 2 {
 		t.Fatalf("completions %+v", comps)

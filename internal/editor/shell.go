@@ -116,7 +116,7 @@ func (e *Editor) shellCommand() shellRunner {
 		argv = e.Config.Editor.Shell
 	}
 
-	return shellRunner{host: e.Host, dir: e.workDir, argv: argv}
+	return shellRunner{host: e.Host, dir: e.dirs.work, argv: argv}
 }
 
 // shellTimeout bounds shell commands, buildTimeout the builds of :make.
@@ -288,14 +288,14 @@ func (e *Editor) shellApply(cmd string, behavior shellBehavior) error {
 // bounds it. done runs on the editor thread with the results and the
 // error of the work, a failing command still has output worth showing.
 func (e *Editor) runShellJob(cmd string, timeout time.Duration, work func(ctx context.Context, shell shellRunner) ([]string, error), done func(e *Editor, results []string, err error)) {
-	if e.shellCancel != nil {
-		e.shellCancel()
+	if e.shell.cancel != nil {
+		e.shell.cancel()
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
-	e.shellCancel = cancel
-	e.shellGen++
-	gen := e.shellGen
+	e.shell.cancel = cancel
+	e.shell.gen++
+	gen := e.shell.gen
 	shell := e.shellCommand()
 	e.SetStatus("running %s, esc cancels", firstLines(cmd, 1))
 	e.queueJob(ctx, func(ctx context.Context, emit func(JobResult)) {
@@ -303,11 +303,11 @@ func (e *Editor) runShellJob(cmd string, timeout time.Duration, work func(ctx co
 		// Read right away, the apply may run after the deadline passed.
 		ctxErr := ctx.Err()
 		emit(func(e *Editor) {
-			if e.shellGen != gen {
+			if e.shell.gen != gen {
 				return
 			}
 
-			e.shellCancel = nil
+			e.shell.cancel = nil
 			cancel()
 			switch {
 			case errors.Is(ctxErr, context.Canceled):
@@ -324,13 +324,13 @@ func (e *Editor) runShellJob(cmd string, timeout time.Duration, work func(ctx co
 
 // cancelShell stops a running shell job, reporting whether there was one.
 func (e *Editor) cancelShell() bool {
-	if e.shellCancel == nil {
+	if e.shell.cancel == nil {
 		return false
 	}
 
-	e.shellCancel()
-	e.shellCancel = nil
-	e.shellGen++
+	e.shell.cancel()
+	e.shell.cancel = nil
+	e.shell.gen++
 	e.SetStatus("shell command cancelled")
 
 	return true

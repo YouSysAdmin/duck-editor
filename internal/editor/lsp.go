@@ -246,7 +246,7 @@ func (e *Editor) startServer(h host.Host, name, root string) *lsp.Client {
 	}
 
 	command, found := findCommand(h, root, srv.Command, srv.Paths)
-	start := e.lspStart
+	start := e.lsp.start
 	if start == nil {
 		start = lsp.Start
 		if !found {
@@ -261,11 +261,11 @@ func (e *Editor) startServer(h host.Host, name, root string) *lsp.Client {
 	}
 
 	key := clientKey{host: h.Name(), name: name, root: root}
-	if e.lspClients == nil {
-		e.lspClients = map[clientKey]*lsp.Client{}
+	if e.lsp.clients == nil {
+		e.lsp.clients = map[clientKey]*lsp.Client{}
 	}
 
-	if client, ok := e.lspClients[key]; ok {
+	if client, ok := e.lsp.clients[key]; ok {
 		return client
 	}
 
@@ -286,11 +286,11 @@ func (e *Editor) startServer(h host.Host, name, root string) *lsp.Client {
 	}
 
 	e.registerClient(key, client)
-	if e.lspHosts == nil {
-		e.lspHosts = map[*lsp.Client]host.Host{}
+	if e.lsp.hosts == nil {
+		e.lsp.hosts = map[*lsp.Client]host.Host{}
 	}
 
-	e.lspHosts[client] = h
+	e.lsp.hosts[client] = h
 	client.OnShowDocument = func(p lsp.ShowDocumentParams) bool { return e.showDocument(h, client, p) }
 
 	return client
@@ -306,7 +306,7 @@ type clientKey struct {
 // paths it names are. A client the editor did not start is on the
 // workspace host.
 func (e *Editor) clientHost(client *lsp.Client) host.Host {
-	if h, ok := e.lspHosts[client]; ok {
+	if h, ok := e.lsp.hosts[client]; ok {
 		return h
 	}
 
@@ -315,7 +315,7 @@ func (e *Editor) clientHost(client *lsp.Client) host.Host {
 
 // registerClient installs the editor side handlers of a client.
 func (e *Editor) registerClient(key clientKey, client *lsp.Client) {
-	e.lspClients[key] = client
+	e.lsp.clients[key] = client
 	client.OnDiagnostics = func(params lsp.PublishDiagnosticsParams) { e.handleDiagnostics(client, params) }
 	client.OnMessage = func(kind int, text string) {
 		e.logf("%s: %s", client.Name, text)
@@ -367,9 +367,9 @@ func (e *Editor) registerClient(key clientKey, client *lsp.Client) {
 		}
 
 		// A restart may already have registered a new client under the key.
-		delete(e.lspHosts, client)
-		if e.lspClients[key] == client {
-			delete(e.lspClients, key)
+		delete(e.lsp.hosts, client)
+		if e.lsp.clients[key] == client {
+			delete(e.lsp.clients, key)
 		}
 
 		e.clearProgress(client)
@@ -390,11 +390,11 @@ func (e *Editor) registerClient(key clientKey, client *lsp.Client) {
 			}
 
 			// :info tells why a configured server is not there.
-			if e.serverStops == nil {
-				e.serverStops = map[string]string{}
+			if e.lsp.stops == nil {
+				e.lsp.stops = map[string]string{}
 			}
 
-			e.serverStops[client.Name] = reason
+			e.lsp.stops[client.Name] = reason
 
 			e.SetError("language server %s stopped: %s", client.Name, reason)
 		}
@@ -439,7 +439,7 @@ func (e *Editor) askServerMessage(client *lsp.Client, p lsp.ShowMessageRequestPa
 func (e *Editor) attachLSP(doc *Document) {
 	doc.lspAttached = true
 	// Decrypted secrets stay away from language servers.
-	if e.lspDisabled || !e.Config.Editor.LSP.Enable || e.Syntax == nil || doc.language == nil || doc.Path() == "" || doc.secret != nil {
+	if e.lsp.disabled || !e.Config.Editor.LSP.Enable || e.Syntax == nil || doc.language == nil || doc.Path() == "" || doc.secret != nil {
 		return
 	}
 
@@ -636,7 +636,7 @@ func (e *Editor) closeLSP(doc *Document) {
 
 // StopLanguageServers shuts down all servers, called on exit.
 func (e *Editor) StopLanguageServers() {
-	for _, c := range e.lspClients {
+	for _, c := range e.lsp.clients {
 		c.Stop()
 	}
 }
@@ -650,7 +650,7 @@ func (e *Editor) reloadLanguages(langs *syntax.Languages) {
 	old := e.Syntax.Languages()
 	e.Syntax.ReplaceLanguages(langs)
 
-	for key, client := range e.lspClients {
+	for key, client := range e.lsp.clients {
 		before, _ := old.Server(key.name)
 		after, ok := langs.Server(key.name)
 		if !e.Config.Editor.LSP.Enable || !ok || !reflect.DeepEqual(before, after) {
@@ -692,7 +692,7 @@ func (e *Editor) reloadLanguages(langs *syntax.Languages) {
 		}
 	}
 
-	for key, client := range e.lspClients {
+	for key, client := range e.lsp.clients {
 		if !used[client] {
 			e.stopClient(key, client)
 		}
@@ -702,14 +702,14 @@ func (e *Editor) reloadLanguages(langs *syntax.Languages) {
 // stopClient shuts a server down and forgets it, so the next attach
 // starts a fresh one.
 func (e *Editor) stopClient(key clientKey, client *lsp.Client) {
-	delete(e.lspClients, key)
+	delete(e.lsp.clients, key)
 	for _, doc := range e.Docs {
 		doc.removeClient(client)
 	}
 
 	e.clearProgress(client)
 	e.dropClosedDiagnostics(client)
-	delete(e.lspHosts, client)
+	delete(e.lsp.hosts, client)
 	client.Stop()
 }
 

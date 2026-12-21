@@ -395,7 +395,7 @@ func newRestartEditor(t *testing.T) (*Editor, *[]*fakeServer) {
 	e.Resize(80, 24)
 	e.Syntax = syntax.NewLoader(nil, langs)
 	fakes := &[]*fakeServer{}
-	e.lspStart = func(opts lsp.Options, dispatch lsp.Dispatcher) (*lsp.Client, error) {
+	e.lsp.start = func(opts lsp.Options, dispatch lsp.Dispatcher) (*lsp.Client, error) {
 		fs, in, out, closer := startFakeServer(t)
 		*fakes = append(*fakes, fs)
 		c := lsp.NewClient(opts.Name, opts.Root, in, out, closer, dispatch)
@@ -445,8 +445,8 @@ func TestLSPRestart(t *testing.T) {
 
 	ready(t, e, *fakes)
 	e.feed(t, ":lsp-stop<ret>")
-	if len(doc.Clients()) != 0 || len(e.lspClients) != 0 || e.Status().IsError {
-		t.Fatalf("after stop: %d clients, %d known, status %+v", len(doc.Clients()), len(e.lspClients), e.Status())
+	if len(doc.Clients()) != 0 || len(e.lsp.clients) != 0 || e.Status().IsError {
+		t.Fatalf("after stop: %d clients, %d known, status %+v", len(doc.Clients()), len(e.lsp.clients), e.Status())
 	}
 
 	e.feed(t, ":lsp-restart<ret>")
@@ -465,8 +465,8 @@ func TestLSPRestart(t *testing.T) {
 	// The exits of the stopped servers are no errors and keep the new
 	// ones.
 	pump(t, e, func() bool { return len(e.Events()) == 0 })
-	if len(doc.Clients()) != want || e.Status().IsError || len(e.serverStops) != 0 {
-		t.Fatalf("after exits: %d clients, status %+v, stops %v", len(doc.Clients()), e.Status(), e.serverStops)
+	if len(doc.Clients()) != want || e.Status().IsError || len(e.lsp.stops) != 0 {
+		t.Fatalf("after exits: %d clients, status %+v, stops %v", len(doc.Clients()), e.Status(), e.lsp.stops)
 	}
 }
 
@@ -545,7 +545,7 @@ func TestServerFromSearchPaths(t *testing.T) {
 	e := New(NewDocument("", ""), cfg)
 	e.Syntax = syntax.NewLoader(nil, langs)
 	var command string
-	e.lspStart = func(opts lsp.Options, dispatch lsp.Dispatcher) (*lsp.Client, error) {
+	e.lsp.start = func(opts lsp.Options, dispatch lsp.Dispatcher) (*lsp.Client, error) {
 		command = opts.Command
 		_, in, out, closer := startFakeServer(t)
 		c := lsp.NewClient(opts.Name, opts.Root, in, out, closer, dispatch)
@@ -653,9 +653,9 @@ func TestDiagnosticsOnServerHost(t *testing.T) {
 
 	client := &lsp.Client{}
 	doc.clients = []docClient{{client: client}}
-	e.lspHosts = map[*lsp.Client]host.Host{client: host.Local{}}
+	e.lsp.hosts = map[*lsp.Client]host.Host{client: host.Local{}}
 	e.handleDiagnostics(client, lsp.PublishDiagnosticsParams{URI: lsp.PathToURI(path), Diagnostics: []lsp.Diagnostic{{Message: "unused"}}})
-	if len(doc.Diagnostics()) != 1 || len(e.closedDiagnostics) != 0 {
-		t.Fatalf("%d on the document, %d files kept as closed", len(doc.Diagnostics()), len(e.closedDiagnostics))
+	if len(doc.Diagnostics()) != 1 || len(e.lsp.closedDiagnostics) != 0 {
+		t.Fatalf("%d on the document, %d files kept as closed", len(doc.Diagnostics()), len(e.lsp.closedDiagnostics))
 	}
 }

@@ -171,7 +171,7 @@ func TestNewlineInPairWithSyntax(t *testing.T) {
 
 		e := newTestEditor(t, "#[x|]#")
 		e.Syntax = syntax.NewLoader([]string{runtime}, langs)
-		e.lspDisabled = true
+		e.lsp.disabled = true
 		doc, err := e.Open(path, ActionReplace)
 		if err != nil || doc.Syntax() == nil {
 			t.Fatalf("open: %v", err)
@@ -214,7 +214,7 @@ func TestIndentMatchesHelix(t *testing.T) {
 
 		e := newTestEditor(t, "#[x|]#")
 		e.Syntax = syntax.NewLoader([]string{runtime}, langs)
-		e.lspDisabled = true
+		e.lsp.disabled = true
 		doc, err := e.Open(path, ActionReplace)
 		if err != nil {
 			t.Fatal(err)
@@ -252,7 +252,7 @@ func TestTextObjectFromComment(t *testing.T) {
 
 		e := newTestEditor(t, "#[x|]#")
 		e.Syntax = syntax.NewLoader([]string{runtime}, langs)
-		e.lspDisabled = true
+		e.lsp.disabled = true
 		doc, err := e.Open(path, ActionReplace)
 		if err != nil {
 			t.Fatal(err)

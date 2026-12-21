@@ -69,7 +69,7 @@ var projectMarkers = []string{"REVISION", "Gemfile", "go.mod", "package.json", "
 // the working directory always wins.
 func (e *Editor) workspaceRoot() string {
 	root := e.cwdRoot()
-	if e.cwdChosen {
+	if e.dirs.chosen {
 		return root
 	}
 

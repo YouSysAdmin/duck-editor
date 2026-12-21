@@ -121,7 +121,7 @@ func (e *Editor) serverInfo(doc *Document, name string) string {
 	}
 
 	switch {
-	case e.lspDisabled || !e.Config.Editor.LSP.Enable:
+	case e.lsp.disabled || !e.Config.Editor.LSP.Enable:
 		return "off, lsp.enable is false"
 	case doc.secret != nil:
 		return "not started, decrypted secrets stay away from servers"
@@ -142,7 +142,7 @@ func (e *Editor) serverInfo(doc *Document, name string) string {
 		return srv.Command + " is not installed"
 	}
 
-	if reason := e.serverStops[name]; reason != "" {
+	if reason := e.lsp.stops[name]; reason != "" {
 		return "stopped: " + reason + ", :log-open has its output, :lsp-restart tries again"
 	}
 

@@ -691,8 +691,8 @@ func TestTypedExtras(t *testing.T) {
 
 	cwd := e.WorkingDir()
 	e.feed(t, ":pushd "+dir+"<ret>")
-	if got, _ := filepath.EvalSymlinks(e.WorkingDir()); got != mustEval(dir) || len(e.dirStack) != 1 {
-		t.Fatalf("pushd cwd=%q stack=%v", e.WorkingDir(), e.dirStack)
+	if got, _ := filepath.EvalSymlinks(e.WorkingDir()); got != mustEval(dir) || len(e.dirs.stack) != 1 {
+		t.Fatalf("pushd cwd=%q stack=%v", e.WorkingDir(), e.dirs.stack)
 	}
 
 	e.feed(t, ":popd<ret>")
@@ -1531,7 +1531,7 @@ func TestReloadLanguagesUpdatesDocuments(t *testing.T) {
 
 	e := newTestEditor(t, "#[x|]#")
 	e.Syntax = syntax.NewLoader(nil, langs)
-	e.lspDisabled = true
+	e.lsp.disabled = true
 	path := filepath.Join(t.TempDir(), "a.go")
 	if err := os.WriteFile(path, []byte("package a\n"), 0o644); err != nil {
 		t.Fatal(err)
@@ -2049,7 +2049,7 @@ func TestRestoreSession(t *testing.T) {
 	}
 
 	e := newTestEditor(t, "#[a|]#")
-	e.workDir = dir
+	e.dirs.work = dir
 	e.SetStateDir(state)
 	for _, name := range []string{"a.txt", "b.txt"} {
 		if _, err := e.Open(filepath.Join(dir, name), ActionReplace); err != nil {
@@ -2061,7 +2061,7 @@ func TestRestoreSession(t *testing.T) {
 	e.SaveSession()
 
 	next := New(NewDocument("", ""), e.Config)
-	next.workDir = dir
+	next.dirs.work = dir
 	next.SetStateDir(state)
 	n, err := next.RestoreSession()
 	if err != nil || n != 2 || len(next.Docs) != 2 || next.Doc().Path() != filepath.Join(dir, "a.txt") {
@@ -2069,7 +2069,7 @@ func TestRestoreSession(t *testing.T) {
 	}
 
 	other := New(NewDocument("", ""), e.Config)
-	other.workDir = t.TempDir()
+	other.dirs.work = t.TempDir()
 	other.SetStateDir(state)
 	if _, err := other.RestoreSession(); err == nil {
 		t.Fatal("another directory has no session")
@@ -2164,7 +2164,7 @@ func TestWorkspaceRootFollowsFile(t *testing.T) {
 
 	e := newTestEditor(t, "#[a|]#")
 	e.Host = homeHost{home: home}
-	e.workDir = home
+	e.dirs.work = home
 	cases := map[string]string{
 		repoFile:    filepath.Join(home, "work/app"),
 		releaseFile: filepath.Join(home, "srv/shop/current"),
@@ -2186,16 +2186,16 @@ func TestWorkspaceRootFollowsFile(t *testing.T) {
 	}
 
 	// What :cd leaves, without changing the directory of the test.
-	e.workDir, e.cwdChosen = filepath.Join(home, "srv"), true
+	e.dirs.work, e.dirs.chosen = filepath.Join(home, "srv"), true
 
 	if got := e.workspaceRoot(); got != filepath.Join(home, "srv") {
 		t.Fatalf("root after :cd %s", got)
 	}
 
-	e.cwdChosen = false
+	e.dirs.chosen = false
 
 	// A session in a project keeps it for files inside.
-	e.workDir = filepath.Join(home, "work/app")
+	e.dirs.work = filepath.Join(home, "work/app")
 	if _, err := e.Open(repoFile, ActionReplace); err != nil {
 		t.Fatal(err)
 	}

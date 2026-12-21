@@ -126,7 +126,7 @@ func TestWritePathTarget(t *testing.T) {
 	t.Parallel()
 
 	e := newTestEditor(t, "#[x|]#")
-	e.workDir = dir
+	e.dirs.work = dir
 	doc, err := e.Open(filepath.Join(dir, "b.txt"), ActionReplace)
 	if err != nil {
 		t.Fatal(err)
@@ -270,14 +270,14 @@ func TestWorkspaceDiagnosticsOfClosedFiles(t *testing.T) {
 	}
 	report(client, lsp.Diagnostic{Message: "one"})
 	report(client)
-	if len(e.closedDiagnostics[path]) != 1 {
-		t.Fatalf("after an empty report: %d clients keep diagnostics", len(e.closedDiagnostics[path]))
+	if len(e.lsp.closedDiagnostics[path]) != 1 {
+		t.Fatalf("after an empty report: %d clients keep diagnostics", len(e.lsp.closedDiagnostics[path]))
 	}
 
 	report(client, lsp.Diagnostic{Message: "two"})
 	e.dropClosedDiagnostics(client)
-	if len(e.closedDiagnostics[path]) != 1 {
-		t.Fatalf("after the server is gone: %d clients keep diagnostics", len(e.closedDiagnostics[path]))
+	if len(e.lsp.closedDiagnostics[path]) != 1 {
+		t.Fatalf("after the server is gone: %d clients keep diagnostics", len(e.lsp.closedDiagnostics[path]))
 	}
 }
 

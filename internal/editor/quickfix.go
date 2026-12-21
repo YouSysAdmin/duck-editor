@@ -105,7 +105,7 @@ func (e *Editor) runMake(cmd string) error {
 			}
 		}
 
-		e.quickfix, e.quickfixIdx = locs, -1
+		e.quickfix.locs, e.quickfix.idx = locs, -1
 		switch {
 		case len(locs) > 0:
 			stepQuickfix(e, 1)
@@ -119,15 +119,15 @@ func (e *Editor) runMake(cmd string) error {
 
 // stepQuickfix moves through the places of :make by delta, wrapping.
 func stepQuickfix(e *Editor, delta int) {
-	n := len(e.quickfix)
+	n := len(e.quickfix.locs)
 	if n == 0 {
 		e.SetStatus("no locations, :make collects them")
 
 		return
 	}
 
-	e.quickfixIdx = ((e.quickfixIdx+delta)%n + n) % n
-	loc := e.quickfix[e.quickfixIdx]
+	e.quickfix.idx = ((e.quickfix.idx+delta)%n + n) % n
+	loc := e.quickfix.locs[e.quickfix.idx]
 	e.pushJump()
 	if err := e.gotoLocation(loc, ActionReplace); err != nil {
 		e.SetError("%v", err)
@@ -135,7 +135,7 @@ func stepQuickfix(e *Editor, delta int) {
 		return
 	}
 
-	e.SetStatus("[%d/%d] %s", e.quickfixIdx+1, n, loc.text)
+	e.SetStatus("[%d/%d] %s", e.quickfix.idx+1, n, loc.text)
 }
 
 // gotoLocation opens the file of a location at its line and column.
@@ -160,20 +160,20 @@ func (e *Editor) gotoLocation(loc location, action Action) error {
 
 func quickfixPicker(cx *Context) {
 	e := cx.Editor
-	if len(e.quickfix) == 0 {
+	if len(e.quickfix.locs) == 0 {
 		e.SetStatus("no locations, :make collects them")
 
 		return
 	}
 
-	locs := e.quickfix
+	locs := e.quickfix.locs
 	items := make([]PickerItem, len(locs))
 	for i, loc := range locs {
 		items[i] = PickerItem{Label: locationLabelOf(e, loc), Path: loc.path, Line: loc.line - 1, Index: i}
 	}
 
 	e.openPicker(NewPicker("Make", items, func(cx *Context, item PickerItem, action PickerAction) {
-		cx.Editor.quickfixIdx = item.Index
+		cx.Editor.quickfix.idx = item.Index
 		if err := cx.Editor.gotoLocation(locs[item.Index], actionFor(action)); err != nil {
 			cx.Editor.SetError("%v", err)
 		}

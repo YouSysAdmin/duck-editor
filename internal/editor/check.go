@@ -150,7 +150,7 @@ func (e *Editor) showCheckOutput(out string) {
 	}
 
 	if len(locs) > 0 {
-		e.quickfix, e.quickfixIdx = locs, -1
+		e.quickfix.locs, e.quickfix.idx = locs, -1
 	}
 }
 

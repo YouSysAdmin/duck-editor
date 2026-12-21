@@ -73,7 +73,7 @@ func TestJoinCommentLines(t *testing.T) {
 
 	e := newTestEditor(t, "#[x|]#")
 	e.Syntax = syntax.NewLoader(nil, langs)
-	e.lspDisabled = true
+	e.lsp.disabled = true
 	doc, err := e.Open(path, ActionReplace)
 	if err != nil {
 		t.Fatal(err)

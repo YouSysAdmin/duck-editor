@@ -157,7 +157,7 @@ func TestChangedFilePreviewDiff(t *testing.T) {
 
 	e := newTestEditor(t, "#[x|]#")
 	e.vcsDisabled = false
-	e.workDir = dir
+	e.dirs.work = dir
 	e.Run("changed_file_picker")
 	runJobs(e)
 	if e.Picker == nil || len(e.Picker.Items()) != 1 || !e.Picker.Items()[0].Diff {

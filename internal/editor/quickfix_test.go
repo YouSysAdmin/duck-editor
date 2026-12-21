@@ -49,12 +49,12 @@ func TestMakeAndPickFrom(t *testing.T) {
 	}
 
 	e := newTestEditor(t, "#[a|]#")
-	e.workDir = dir
+	e.dirs.work = dir
 	cx := &Context{Editor: e}
 	e.runTyped(cx, `make printf 'a.txt:2:2: first\nnoise\nb.txt:1: second\n' >&2; exit 2`)
 	runJobs(e)
-	if len(e.quickfix) != 2 || e.Doc().Path() != filepath.Join(dir, "a.txt") {
-		t.Fatalf("quickfix %+v doc %q status %+v", e.quickfix, e.Doc().Path(), e.Status())
+	if len(e.quickfix.locs) != 2 || e.Doc().Path() != filepath.Join(dir, "a.txt") {
+		t.Fatalf("quickfix %+v doc %q status %+v", e.quickfix.locs, e.Doc().Path(), e.Status())
 	}
 
 	if got := e.annotated(); got != "one\nt#[w|]#o\nthree\n" || e.Status().Text != "[1/2] first" {
@@ -255,7 +255,7 @@ func TestWorkspaceAdd(t *testing.T) {
 	root := t.TempDir()
 	e.ProjectWorkspacesFile = filepath.Join(root, ".duck", "workspaces.yaml")
 	e.Place = config.Workspace{Path: root}
-	e.workDir = filepath.Join(root, "ansible")
+	e.dirs.work = filepath.Join(root, "ansible")
 	e.runTyped(&Context{Editor: e}, "ws-add --project ans")
 	ws, err = config.LoadWorkspaces(e.ProjectWorkspacesFile)
 	if err != nil || len(ws) != 1 || ws[0].Path != "ansible" {

@@ -34,30 +34,30 @@ func init() {
 				return err
 			}
 
-			cx.Editor.dirStack = append(cx.Editor.dirStack, cwd)
+			cx.Editor.dirs.stack = append(cx.Editor.dirs.stack, cwd)
 
 			return nil
 		}},
 		typedCommand{names: []string{"pop-directory", "popd"}, doc: "Pop a directory off the stack and change to it", run: func(cx *Context, _ []string) error {
 			e := cx.Editor
-			if len(e.dirStack) == 0 {
+			if len(e.dirs.stack) == 0 {
 				return cmdError("directory stack is empty")
 			}
 
-			dir := e.dirStack[len(e.dirStack)-1]
-			e.dirStack = e.dirStack[:len(e.dirStack)-1]
+			dir := e.dirs.stack[len(e.dirs.stack)-1]
+			e.dirs.stack = e.dirs.stack[:len(e.dirs.stack)-1]
 
 			return e.changeDirectory(dir)
 		}},
 		typedCommand{names: []string{"show-directory-stack", "dirs"}, doc: "Show the directory stack", run: func(cx *Context, _ []string) error {
 			e := cx.Editor
-			if len(e.dirStack) == 0 {
+			if len(e.dirs.stack) == 0 {
 				e.SetStatus("directory stack is empty")
 
 				return nil
 			}
 
-			e.SetStatus("%s", strings.Join(e.dirStack, " "))
+			e.SetStatus("%s", strings.Join(e.dirs.stack, " "))
 
 			return nil
 		}},
@@ -67,11 +67,11 @@ func init() {
 // changeDirectory switches the working directory, defaulting to home.
 func (e *Editor) changeDirectory(dir string) error {
 	if dir == "-" {
-		if e.prevDir == "" {
+		if e.dirs.prev == "" {
 			return cmdError("no previous directory")
 		}
 
-		dir = e.prevDir
+		dir = e.dirs.prev
 	}
 
 	from := e.WorkingDir()
@@ -86,13 +86,13 @@ func (e *Editor) changeDirectory(dir string) error {
 			return fmt.Errorf("cd %s: not a directory", dir)
 		}
 
-		e.workDir = dir
+		e.dirs.work = dir
 	} else if err := os.Chdir(dir); err != nil {
 		return err
 	}
 
-	e.cwdChosen = true
-	e.prevDir = from
+	e.dirs.chosen = true
+	e.dirs.prev = from
 	e.SetStatus("current working directory is now %s", e.WorkingDir())
 
 	return nil

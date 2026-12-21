@@ -10,12 +10,12 @@ import (
 // last with the cursor on it.
 func openMessages(cx *Context, _ []string) error {
 	e := cx.Editor
-	if len(e.messages) == 0 {
+	if len(e.msg.log) == 0 {
 		return cmdError("no messages")
 	}
 
 	var sb strings.Builder
-	for _, m := range e.messages {
+	for _, m := range e.msg.log {
 		if m.IsError {
 			sb.WriteString("error: ")
 		}

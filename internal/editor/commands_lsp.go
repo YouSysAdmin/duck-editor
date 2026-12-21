@@ -71,7 +71,7 @@ func init() {
 				return cmdError("no language server configured for this buffer")
 			}
 
-			if e.lspDisabled || !e.Config.Editor.LSP.Enable {
+			if e.lsp.disabled || !e.Config.Editor.LSP.Enable {
 				return cmdError("language servers are disabled, lsp.enable is off")
 			}
 
@@ -85,7 +85,7 @@ func init() {
 			}
 
 			for _, name := range doc.language.LanguageServers {
-				delete(e.serverStops, name)
+				delete(e.lsp.stops, name)
 			}
 
 			for _, d := range affected {
@@ -111,7 +111,7 @@ func (e *Editor) stopDocServers(doc *Document) ([]*Document, bool) {
 		}
 
 		found := false
-		for key, c := range e.lspClients {
+		for key, c := range e.lsp.clients {
 			if c == client {
 				e.stopClient(key, client)
 				found = true

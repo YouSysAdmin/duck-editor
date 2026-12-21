@@ -166,7 +166,7 @@ func TestShellCommandCancelled(t *testing.T) {
 			t.Fatalf("%s: escape did not stop the command", cmd)
 		}
 
-		if e.Popup != nil || len(e.quickfix) != 0 {
+		if e.Popup != nil || len(e.quickfix.locs) != 0 {
 			t.Fatalf("%s: a cancelled command left results", cmd)
 		}
 	}

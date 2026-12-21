@@ -32,8 +32,8 @@ func macroString(keys []keymap.Key) string {
 // the recording.
 func recordMacro(cx *Context) {
 	e := cx.Editor
-	if rec := e.macroRecording; rec != nil {
-		e.macroRecording = nil
+	if rec := e.macro.recording; rec != nil {
+		e.macro.recording = nil
 		// The key that ended the recording is not part of it.
 		keys := rec.keys
 		if len(keys) > 0 {
@@ -52,7 +52,7 @@ func recordMacro(cx *Context) {
 	}
 
 	reg := cx.Register('@')
-	e.macroRecording = &macroRecording{register: reg}
+	e.macro.recording = &macroRecording{register: reg}
 	e.SetStatus("recording to register [%c]", reg)
 }
 
@@ -60,7 +60,7 @@ func recordMacro(cx *Context) {
 func replayMacro(cx *Context) {
 	e := cx.Editor
 	reg := cx.Register('@')
-	if slices.Contains(e.macroReplaying, reg) {
+	if slices.Contains(e.macro.replaying, reg) {
 		e.SetError("cannot replay from register [%c] because already replaying from same register", reg)
 
 		return
@@ -81,8 +81,8 @@ func replayMacro(cx *Context) {
 	}
 
 	count := cx.Count()
-	e.macroReplaying = append(e.macroReplaying, reg)
-	defer func() { e.macroReplaying = e.macroReplaying[:len(e.macroReplaying)-1] }()
+	e.macro.replaying = append(e.macro.replaying, reg)
+	defer func() { e.macro.replaying = e.macro.replaying[:len(e.macro.replaying)-1] }()
 	// The whole replay is one undo step in every document it changes.
 	held := e.documentsByID()
 	for _, doc := range held {
