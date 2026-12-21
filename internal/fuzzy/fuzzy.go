@@ -120,6 +120,12 @@ func (p Pattern) MatchTight(text string) (score int, positions []int, tight, ok 
 }
 
 func (t Term) match(text string) (int, []int, bool, bool) {
+	// Every kind of term needs its chars in the text in order, most
+	// candidates fail here before anything is allocated.
+	if !t.subsequenceOf(text) {
+		return 0, nil, false, false
+	}
+
 	// Case is folded per rune so rune indexes line up with text.
 	hay := []rune(text)
 	if t.ignoreCase {
@@ -161,6 +167,35 @@ func (t Term) match(text string) (int, []int, bool, bool) {
 	}
 
 	return fuzzyMatch(text, hay, pat, byteOff)
+}
+
+// subsequenceOf reports whether the chars of the term occur in text in
+// order, folding case the way the term matches.
+func (t Term) subsequenceOf(text string) bool {
+	rest := t.Text
+	if rest == "" {
+		return true
+	}
+
+	want, size := utf8.DecodeRuneInString(rest)
+	for _, r := range text {
+		if t.ignoreCase && r >= 'A' && (r <= 'Z' || r >= utf8.RuneSelf) {
+			r = unicode.ToLower(r)
+		}
+
+		if r != want {
+			continue
+		}
+
+		rest = rest[size:]
+		if rest == "" {
+			return true
+		}
+
+		want, size = utf8.DecodeRuneInString(rest)
+	}
+
+	return false
 }
 
 // byteOffsets maps every rune index of text, and the end, to its byte

@@ -1,6 +1,9 @@
 package fuzzy
 
-import "testing"
+import (
+	"fmt"
+	"testing"
+)
 
 func TestMatchRanking(t *testing.T) {
 	t.Parallel()
@@ -128,5 +131,25 @@ func TestMatchTight(t *testing.T) {
 	_, pos, tight, ok := Parse("domain").MatchTight("do_mail_in_x/domain")
 	if !ok || !tight || pos[0] != len("do_mail_in_x/") {
 		t.Fatalf("whole occurrence not preferred: %v %v", pos, tight)
+	}
+}
+
+// BenchmarkMatch scores a file list the way a picker does, most paths
+// do not match the query.
+func BenchmarkMatch(b *testing.B) {
+	paths := make([]string, 0, 4000)
+	for _, dir := range []string{"internal/editor", "internal/ui", "cmd/dk", "docs/guide", "runtime/queries/go"} {
+		for i := range 800 {
+			paths = append(paths, fmt.Sprintf("%s/file_%d_handler.go", dir, i))
+		}
+	}
+
+	pattern := Parse("dkhand")
+
+	b.ReportAllocs()
+	for b.Loop() {
+		for _, p := range paths {
+			pattern.Match(p)
+		}
 	}
 }

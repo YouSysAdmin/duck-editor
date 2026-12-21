@@ -216,7 +216,7 @@ func (m Model) renderView(v *editor.View, focused bool) string {
 		LineCount:       doc.LineCount(),
 		Gutters:         layout,
 		NumberMinWidth:  minWidth,
-		RelativeNumbers: cfg.LineNumber == "relative" || cfg.LineNumber == "rel",
+		RelativeNumbers: cfg.LineNumber == "relative",
 		CursorLine:      primary.CursorLine(text),
 		Cursorline:      cfg.Cursorline,
 		Cursorcolumn:    -1,

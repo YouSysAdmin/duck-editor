@@ -23,6 +23,12 @@ func (r Rope) NthPrevGraphemeBoundary(charIdx, n int) int {
 			return 0
 		}
 
+		if r.asciiBoundary(charIdx - 1) {
+			charIdx--
+
+			continue
+		}
+
 		line := r.CharToLine(charIdx)
 		lineStart := r.LineToChar(line)
 		if charIdx == lineStart {
@@ -49,6 +55,12 @@ func (r Rope) NthNextGraphemeBoundary(charIdx, n int) int {
 			return total
 		}
 
+		if charIdx+1 == total || r.asciiBoundary(charIdx+1) {
+			charIdx++
+
+			continue
+		}
+
 		line := r.CharToLine(charIdx)
 		lineStart := r.LineToChar(line)
 		lineEnd := r.LineToChar(line + 1)
@@ -56,6 +68,22 @@ func (r Rope) NthNextGraphemeBoundary(charIdx, n int) int {
 	}
 
 	return charIdx
+}
+
+// asciiBoundary reports a boundary at pos that the chars beside it
+// settle: two ASCII chars always break, except inside a CRLF. Anything
+// else is left to the segmenter, a long line is then not read whole for
+// one step.
+func (r Rope) asciiBoundary(pos int) bool {
+	if pos <= 0 {
+		return pos == 0
+	}
+
+	it := r.CharIter(pos - 1)
+	prev, _ := it.Next()
+	next, ok := it.Next()
+
+	return ok && prev < utf8.RuneSelf && next < utf8.RuneSelf && (prev != '\r' || next != '\n')
 }
 
 // EnsureGraphemeBoundaryNext returns charIdx if it is a boundary, else

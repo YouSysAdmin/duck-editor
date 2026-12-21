@@ -1,8 +1,10 @@
 package buffer
 
 import (
+	"slices"
 	"strings"
 	"testing"
+	"unicode/utf8"
 )
 
 // TestCharIter walks a rope of several leaves with chars of every UTF-8
@@ -50,5 +52,50 @@ func TestCharIter(t *testing.T) {
 
 	if _, ok := NewRope("").CharIter(0).Next(); ok {
 		t.Fatal("a char in an empty rope")
+	}
+}
+
+// BenchmarkGraphemeStepLongLine steps over a char in the middle of one
+// long line, the way a cursor motion does.
+func BenchmarkGraphemeStepLongLine(b *testing.B) {
+	r := NewRope(strings.Repeat("lorem ipsum ", 20000))
+	mid := r.Len() / 2
+
+	b.ReportAllocs()
+	for b.Loop() {
+		r.PrevGraphemeBoundary(r.NextGraphemeBoundary(mid))
+	}
+}
+
+// TestGraphemeStepMatchesSegmenter compares the boundary helpers with a
+// walk over the clusters of the whole text.
+func TestGraphemeStepMatchesSegmenter(t *testing.T) {
+	t.Parallel()
+
+	text := "ab\r\ncd\u0301e\n\u0301x\U0001f468\u200d\U0001f469 y\u0600z\r\r\n\n"
+	r := NewRope(text)
+	bounds := []int{0}
+	for g := range Graphemes(text) {
+		bounds = append(bounds, bounds[len(bounds)-1]+utf8.RuneCountInString(g))
+	}
+
+	for pos := range r.Len() + 1 {
+		i, _ := slices.BinarySearch(bounds, pos)
+		if pos > 0 {
+			if got := r.PrevGraphemeBoundary(pos); got != bounds[i-1] {
+				t.Errorf("before %d: got %d, want %d", pos, got, bounds[i-1])
+			}
+		}
+
+		if pos < r.Len() {
+			want := bounds[i]
+			if want == pos {
+				want = bounds[i+1]
+			}
+
+			if got := r.NextGraphemeBoundary(pos); got != want {
+				t.Errorf("after %d: got %d, want %d", pos, got, want)
+			}
+		}
 	}
 }
