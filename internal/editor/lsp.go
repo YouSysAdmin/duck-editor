@@ -286,18 +286,34 @@ func (e *Editor) startServer(h host.Host, name, root string) *lsp.Client {
 	}
 
 	e.registerClient(key, client)
+	if e.lspHosts == nil {
+		e.lspHosts = map[*lsp.Client]host.Host{}
+	}
+
+	e.lspHosts[client] = h
 	client.OnShowDocument = func(p lsp.ShowDocumentParams) bool { return e.showDocument(h, client, p) }
 
 	return client
 }
 
-// registerClient installs the editor side handlers of a client.
 // clientKey names a running server: one per host, server name and
 // root directory.
 type clientKey struct {
 	host, name, root string
 }
 
+// clientHost returns the host a server runs on, which is where the
+// paths it names are. A client the editor did not start is on the
+// workspace host.
+func (e *Editor) clientHost(client *lsp.Client) host.Host {
+	if h, ok := e.lspHosts[client]; ok {
+		return h
+	}
+
+	return e.Host
+}
+
+// registerClient installs the editor side handlers of a client.
 func (e *Editor) registerClient(key clientKey, client *lsp.Client) {
 	e.lspClients[key] = client
 	client.OnDiagnostics = func(params lsp.PublishDiagnosticsParams) { e.handleDiagnostics(client, params) }
@@ -351,6 +367,7 @@ func (e *Editor) registerClient(key clientKey, client *lsp.Client) {
 		}
 
 		// A restart may already have registered a new client under the key.
+		delete(e.lspHosts, client)
 		if e.lspClients[key] == client {
 			delete(e.lspClients, key)
 		}
@@ -534,7 +551,7 @@ func (e *Editor) applyWorkspaceEdit(client *lsp.Client, we lsp.WorkspaceEdit) (i
 		}
 
 		if v := tde.TextDocument.Version; v != nil {
-			if doc, ok := e.DocumentByPath(lsp.URIToPath(tde.TextDocument.URI)); ok && doc.version > 0 && doc.version != *v {
+			if doc, ok := e.documentOn(e.clientHost(client), lsp.URIToPath(tde.TextDocument.URI)); ok && doc.version > 0 && doc.version != *v {
 				return i, fmt.Errorf("%s changed since the edit of %s was made (version %d, now %d)", e.docName(doc), client.Name, *v, doc.version)
 			}
 		}
@@ -578,10 +595,11 @@ func (e *Editor) applyTextEdits(client *lsp.Client, uri string, edits []lsp.Text
 			return nil
 		}
 
-		doc, ok := e.DocumentByPath(path)
+		h := e.clientHost(client)
+		doc, ok := e.documentOn(h, path)
 		if !ok {
 			var err error
-			doc, err = e.Open(path, ActionLoad)
+			doc, err = e.openOn(h, path, ActionLoad)
 			if err != nil {
 				return err
 			}
@@ -691,6 +709,7 @@ func (e *Editor) stopClient(key clientKey, client *lsp.Client) {
 
 	e.clearProgress(client)
 	e.dropClosedDiagnostics(client)
+	delete(e.lspHosts, client)
 	client.Stop()
 }
 

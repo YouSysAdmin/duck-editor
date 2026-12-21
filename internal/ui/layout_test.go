@@ -3,6 +3,8 @@ package ui
 import (
 	"strings"
 	"testing"
+
+	"github.com/YouSysAdmin/duck-editor/internal/edit"
 )
 
 func TestLayout(t *testing.T) {
@@ -119,5 +121,18 @@ func TestInvalidAndZeroWidthEscaped(t *testing.T) {
 
 	if got := sb.String(); got != "a<FF>b<200B>c" || width != len(got) {
 		t.Fatalf("rendered %q width %d", got, width)
+	}
+}
+
+// TestWidthsAgreeWithEdit keeps the cursor column the editor computes on
+// the cell the renderer draws: both count the same cells per cluster.
+func TestWidthsAgreeWithEdit(t *testing.T) {
+	t.Parallel()
+
+	for _, cluster := range []string{"a", "\x01", "\x7f", "\u009b", "\xff", "\u200b", "\u4e16", "e\u0301", "\U0001f600"} {
+		glyphs := LayoutWith(cluster, LayoutOptions{TabWidth: 4})
+		if len(glyphs) != 1 || glyphs[0].Width != edit.GraphemeWidth(cluster) {
+			t.Errorf("%q: the renderer draws %+v, the editor counts %d cells", cluster, glyphs, edit.GraphemeWidth(cluster))
+		}
 	}
 }

@@ -221,7 +221,7 @@ type Diagnostic struct {
 // handleDiagnostics replaces the diagnostics a server published before.
 func (e *Editor) handleDiagnostics(client *lsp.Client, params lsp.PublishDiagnosticsParams) {
 	path := lsp.URIToPath(params.URI)
-	doc, ok := e.DocumentByPath(path)
+	doc, ok := e.documentOn(e.clientHost(client), path)
 	if !ok {
 		e.setClosedDiagnostics(path, client, params.Diagnostics)
 

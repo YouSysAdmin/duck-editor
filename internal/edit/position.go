@@ -1,6 +1,8 @@
 package edit
 
 import (
+	"fmt"
+	"unicode"
 	"unicode/utf8"
 
 	"github.com/rivo/uniseg"
@@ -14,14 +16,41 @@ type Position struct {
 	Col int
 }
 
-// GraphemeWidth returns the terminal cells a cluster occupies, never less
-// than one so every cluster stays editable.
+// GraphemeWidth returns the terminal cells a cluster occupies the way
+// the renderer draws it: a control char in caret notation, a stray byte
+// and a C1 control as its hex value in angle brackets, a zero width
+// cluster as its code point. Never less than one, so every cluster stays
+// editable.
 func GraphemeWidth(g string) int {
-	if len(g) > 0 && g[0] < 0x80 {
+	if len(g) == 0 {
 		return 1
 	}
 
-	return max(uniseg.StringWidth(g), 1)
+	if len(g) == 1 {
+		switch c := g[0]; {
+		case c < 0x20 || c == 0x7f:
+			return len("^X")
+		case c < utf8.RuneSelf:
+			return 1
+		default:
+			return len("<XX>")
+		}
+	}
+
+	if g[0] < utf8.RuneSelf {
+		return 1
+	}
+
+	r, size := utf8.DecodeRuneInString(g)
+	if size == len(g) && unicode.IsControl(r) {
+		return len("<XX>")
+	}
+
+	if w := uniseg.StringWidth(g); w > 0 {
+		return w
+	}
+
+	return len(fmt.Sprintf("<%04X>", r))
 }
 
 // CoordsAtPos converts a char index to a line and grapheme column.

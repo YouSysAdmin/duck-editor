@@ -147,6 +147,9 @@ type Editor struct {
 
 	lspClients map[clientKey]*lsp.Client
 
+	// lspHosts is the host each running server was started on.
+	lspHosts map[*lsp.Client]host.Host
+
 	// lspStart starts a server process, tests replace it with an in
 	// process one.
 	lspStart    func(lsp.Options, lsp.Dispatcher) (*lsp.Client, error)

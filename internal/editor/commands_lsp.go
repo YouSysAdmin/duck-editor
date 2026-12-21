@@ -162,7 +162,7 @@ func (e *Editor) jumpToLocation(loc lsp.Location, client *lsp.Client, action Act
 	}
 
 	e.pushJump()
-	if _, err := e.Open(path, action); err != nil {
+	if _, err := e.openOn(e.clientHost(client), path, action); err != nil {
 		e.SetError("%v", err)
 
 		return

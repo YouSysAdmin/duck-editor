@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/YouSysAdmin/duck-editor/internal/config"
+	"github.com/YouSysAdmin/duck-editor/internal/host"
 	"github.com/YouSysAdmin/duck-editor/internal/lsp"
 	"github.com/YouSysAdmin/duck-editor/internal/syntax"
 	"github.com/YouSysAdmin/duck-editor/internal/ui"
@@ -622,5 +623,39 @@ func TestAnswerDropsStale(t *testing.T) {
 	answer(e, e.Doc(), count)(1, errors.New("server down"))
 	if got != 1 || !e.Status().IsError {
 		t.Fatalf("failed request: got %d, status %+v", got, e.Status())
+	}
+}
+
+// namedHost is the local machine under another name, the way a remote
+// workspace host differs from the local one.
+type namedHost struct {
+	host.Local
+}
+
+func (namedHost) Name() string { return "ssh://box" }
+
+// TestDiagnosticsOnServerHost attaches the diagnostics of a server that
+// runs locally to the local document, also when the workspace is remote.
+func TestDiagnosticsOnServerHost(t *testing.T) {
+	t.Parallel()
+
+	path := filepath.Join(t.TempDir(), "config.go")
+	if err := os.WriteFile(path, []byte("package main\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	e := newTestEditor(t, "#[x|]#")
+	e.Host = namedHost{}
+	doc, err := e.OpenLocal(path, ActionReplace)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	client := &lsp.Client{}
+	doc.clients = []docClient{{client: client}}
+	e.lspHosts = map[*lsp.Client]host.Host{client: host.Local{}}
+	e.handleDiagnostics(client, lsp.PublishDiagnosticsParams{URI: lsp.PathToURI(path), Diagnostics: []lsp.Diagnostic{{Message: "unused"}}})
+	if len(doc.Diagnostics()) != 1 || len(e.closedDiagnostics) != 0 {
+		t.Fatalf("%d on the document, %d files kept as closed", len(doc.Diagnostics()), len(e.closedDiagnostics))
 	}
 }
