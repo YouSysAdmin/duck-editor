@@ -85,8 +85,12 @@ func findNthClosestPairsPlain(text buffer.Rope, r Range, skip int) (int, int, er
 		closePos = -1
 	}
 
-	for p := pos; p < text.Len(); p++ {
-		ch := text.Char(p)
+	for it := text.CharIter(pos); ; {
+		ch, ok := it.Next()
+		if !ok {
+			break
+		}
+
 		closePos++
 
 		if IsOpenBracket(ch) {
@@ -188,63 +192,43 @@ func FindNthPairsPos(matcher BracketMatcher, text buffer.Rope, ch rune, r Range,
 // findNthOpenPair scans backwards from pos for the nth unbalanced open
 // char, skipping nested pairs.
 func findNthOpenPair(text buffer.Rope, open, closer rune, pos, n int) (int, bool) {
-	if pos < 0 || pos >= text.Len() {
-		return 0, false
-	}
-
-	if text.Char(pos) == open {
-		return pos, true
-	}
-
-	p := pos
-	for range n {
-		stepOver := 0
-		for {
-			if p == 0 {
-				return 0, false
-			}
-
-			p--
-			c := text.Char(p)
-			if c == closer {
-				stepOver++
-			} else if c == open {
-				if stepOver == 0 {
-					break
-				}
-
-				stepOver--
-			}
-		}
-	}
-
-	return p, true
+	return findNthUnbalanced(text, open, closer, pos, n, Backward)
 }
 
 // findNthClosePair scans forwards from pos for the nth unbalanced close
 // char, skipping nested pairs.
 func findNthClosePair(text buffer.Rope, open, closer rune, pos, n int) (int, bool) {
+	return findNthUnbalanced(text, closer, open, pos, n, Forward)
+}
+
+// findNthUnbalanced scans from pos in dir for the nth target char that
+// no nested char before it pairs with. A target at pos itself is taken.
+func findNthUnbalanced(text buffer.Rope, target, nested rune, pos, n int, dir Direction) (int, bool) {
 	if pos < 0 || pos >= text.Len() {
 		return 0, false
 	}
 
-	if text.Char(pos) == closer {
+	if text.Char(pos) == target {
 		return pos, true
 	}
 
-	p := pos
+	start := pos
+	if dir == Forward {
+		start = pos + 1
+	}
+
+	c := newCharCursor(text, start, dir == Backward)
 	for range n {
 		stepOver := 0
 		for {
-			p++
-			if p >= text.Len() {
+			ch, ok := c.next()
+			if !ok {
 				return 0, false
 			}
 
-			c := text.Char(p)
-			if c == open {
+			if ch == nested {
 				stepOver++
-			} else if c == closer {
+			} else if ch == target {
 				if stepOver == 0 {
 					break
 				}
@@ -254,7 +238,15 @@ func findNthClosePair(text buffer.Rope, open, closer rune, pos, n int) (int, boo
 		}
 	}
 
-	return p, true
+	if n <= 0 {
+		return pos, true
+	}
+
+	if dir == Forward {
+		return c.it.Pos() - 1, true
+	}
+
+	return c.it.Pos(), true
 }
 
 // GetSurroundPos finds the surround positions around every range as a

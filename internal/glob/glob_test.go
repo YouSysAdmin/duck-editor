@@ -59,3 +59,19 @@ func TestCompileInvalid(t *testing.T) {
 		t.Fatal("an invalid class matches nothing")
 	}
 }
+
+// TestWideRangeStaysLiteral keeps a huge numeric range from growing the
+// regexp, it matches as the text it is.
+func TestWideRangeStaysLiteral(t *testing.T) {
+	t.Parallel()
+
+	opts := Options{Braces: true, NumericRanges: true}
+	if !Compile("f{1..3}", opts).MatchString("f2") {
+		t.Fatal("a small range expands")
+	}
+
+	wide := Compile("f{1..3000000}", opts)
+	if wide.MatchString("f2") || !wide.MatchString("f1..3000000") {
+		t.Fatal("a wide range is matched as its text")
+	}
+}

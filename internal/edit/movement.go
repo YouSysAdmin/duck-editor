@@ -124,53 +124,36 @@ func WordMove(text buffer.Rope, r Range, count int, target WordMotionTarget) Ran
 // charCursor walks the chars of a rope, next in its direction and prev
 // back the other way. rev makes the direction backwards.
 type charCursor struct {
-	text buffer.Rope
-	pos  int
-	rev  bool
+	it  *buffer.CharIter
+	rev bool
+}
+
+// newCharCursor returns a cursor standing before the char at pos.
+func newCharCursor(text buffer.Rope, pos int, rev bool) *charCursor {
+	return &charCursor{it: text.CharIter(pos), rev: rev}
 }
 
 func (c *charCursor) next() (rune, bool) {
 	if c.rev {
-		return c.backward()
+		return c.it.Prev()
 	}
 
-	return c.forward()
+	return c.it.Next()
 }
 
 func (c *charCursor) prev() (rune, bool) {
 	if c.rev {
-		return c.forward()
+		return c.it.Next()
 	}
 
-	return c.backward()
-}
-
-func (c *charCursor) forward() (rune, bool) {
-	if c.pos >= c.text.Len() {
-		return 0, false
-	}
-
-	ch := c.text.Char(c.pos)
-	c.pos++
-
-	return ch, true
-}
-
-func (c *charCursor) backward() (rune, bool) {
-	if c.pos <= 0 {
-		return 0, false
-	}
-
-	c.pos--
-
-	return c.text.Char(c.pos), true
+	return c.it.Prev()
 }
 
 // rangeToTarget advances from the head of origin to the next target
 // boundary. The anchor only changes when the head starts on a boundary.
 func rangeToTarget(text buffer.Rope, target WordMotionTarget, origin Range) Range {
 	isPrev := target.isPrev()
-	chars := &charCursor{text: text, pos: origin.Head, rev: isPrev}
+	chars := newCharCursor(text, origin.Head, isPrev)
 
 	advance := func(idx int) int {
 		if isPrev {

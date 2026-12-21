@@ -9,30 +9,28 @@ func FindNthChar(n int, text buffer.Rope, pred func(rune) bool, pos int, dir Dir
 		return 0, false
 	}
 
-	if dir == Forward {
-		for pos < text.Len() {
-			if pred(text.Char(pos)) {
-				n--
-				if n == 0 {
-					return pos, true
-				}
-			}
-
-			pos++
+	// The char found lies behind the cursor going forward and at it
+	// going backward.
+	c := newCharCursor(text, pos, dir == Backward)
+	for {
+		ch, ok := c.next()
+		if !ok {
+			return 0, false
 		}
 
-		return 0, false
-	}
-
-	for pos > 0 {
-		pos--
-		if pred(text.Char(pos)) {
-			n--
-			if n == 0 {
-				return pos, true
-			}
+		if !pred(ch) {
+			continue
 		}
-	}
 
-	return 0, false
+		n--
+		if n > 0 {
+			continue
+		}
+
+		if dir == Forward {
+			return c.it.Pos() - 1, true
+		}
+
+		return c.it.Pos(), true
+	}
 }

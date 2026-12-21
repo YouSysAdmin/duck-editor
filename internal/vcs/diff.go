@@ -12,8 +12,9 @@ type Hunk struct {
 	BStart, BEnd int
 }
 
-// maxDiffCost bounds the Myers search so pathological inputs stay fast.
-const maxDiffCost = 4000
+// maxDiffCost bounds the Myers search, whose memory grows with the
+// square of the cost. Texts further apart become one hunk.
+const maxDiffCost = 1000
 
 // Diff compares two line slices and returns the hunks in order.
 func Diff(a, b []string) []Hunk {

@@ -52,19 +52,23 @@ func LineEndingOf(line string) LineEnding {
 // LineEndCharIndex returns the char index of the end of line l, not
 // including its line ending.
 func (r Rope) LineEndCharIndex(l int) int {
-	end := r.LineToChar(l + 1)
+	start, end := r.LineToChar(l), r.LineToChar(l+1)
+	if end > start && r.Char(end-1) == '\n' {
+		end--
+		if end > start && r.Char(end-1) == '\r' {
+			end--
+		}
+	}
 
-	return end - len(LineEndingOf(r.Line(l)))
+	return end
 }
 
 // LineWithoutEnding returns the text of line l without its ending.
 func (r Rope) LineWithoutEnding(l int) string {
-	line := r.Line(l)
-
-	return strings.TrimSuffix(line, string(LineEndingOf(line)))
+	return r.Slice(r.LineToChar(l), r.LineEndCharIndex(l))
 }
 
 // IsLineBlank reports whether line l holds only its line ending.
 func (r Rope) IsLineBlank(l int) bool {
-	return r.LineWithoutEnding(l) == ""
+	return r.LineEndCharIndex(l) == r.LineToChar(l)
 }

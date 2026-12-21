@@ -325,11 +325,17 @@ func allMatches(text buffer.Rope, re *regexp.Regexp) [][2]int {
 	return out
 }
 
-// matchesWithin returns the matches that lie inside [from, to).
+// matchesWithin returns the matches that lie inside [from, to). The
+// matches are sorted and do not overlap.
 func matchesWithin(matches [][2]int, from, to int) [][2]int {
+	first, _ := slices.BinarySearchFunc(matches, from, func(m [2]int, from int) int { return cmp.Compare(m[0], from) })
 	var out [][2]int
-	for _, m := range matches {
-		if m[0] >= from && m[1] <= to {
+	for _, m := range matches[first:] {
+		if m[0] > to {
+			break
+		}
+
+		if m[1] <= to {
 			out = append(out, m)
 		}
 	}

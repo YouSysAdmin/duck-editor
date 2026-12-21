@@ -41,7 +41,7 @@ func findWordBoundary(text buffer.Rope, pos int, dir Direction, long bool) int {
 		prev = CategorizeChar(text.Char(pos))
 	}
 
-	c := &charCursor{text: text, pos: pos, rev: dir == Backward}
+	c := newCharCursor(text, pos, dir == Backward)
 	for {
 		ch, ok := c.next()
 		if !ok {

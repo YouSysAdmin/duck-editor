@@ -130,12 +130,16 @@ func Body(glob string, opts Options) string {
 	return sb.String()
 }
 
+// maxRange is the widest numeric range that expands, a wider one is
+// matched as the text it is.
+const maxRange = 10000
+
 // braces converts the inside of a brace group to a regexp group.
 func braces(body string, opts Options) string {
 	if lo, hi, ok := strings.Cut(body, ".."); ok && opts.NumericRanges {
 		a, errA := strconv.Atoi(lo)
 		b, errB := strconv.Atoi(hi)
-		if errA == nil && errB == nil {
+		if errA == nil && errB == nil && b-a < maxRange {
 			var nums []string
 			for n := a; n <= b; n++ {
 				nums = append(nums, strconv.Itoa(n))

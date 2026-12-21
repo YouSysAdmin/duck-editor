@@ -102,33 +102,30 @@ func FindMatchingBracketPlaintext(text buffer.Rope, pos int) (int, bool) {
 	}
 
 	forward := IsOpenBracket(bracket)
-	depth := 1
+	start := pos
 	if forward {
-		for i, p := 0, pos+1; i < maxPlaintextScan && p < text.Len(); i, p = i+1, p+1 {
-			ch := text.Char(p)
-			switch ch {
-			case bracket:
-				depth++
-			case matching:
-				depth--
-				if depth == 0 {
-					return p, true
-				}
-			}
-		}
-
-		return 0, false
+		start = pos + 1
 	}
 
-	for i, p := 0, pos-1; i < maxPlaintextScan && p >= 0; i, p = i+1, p-1 {
-		ch := text.Char(p)
+	depth := 1
+	c := newCharCursor(text, start, !forward)
+	for range maxPlaintextScan {
+		ch, ok := c.next()
+		if !ok {
+			break
+		}
+
 		switch ch {
 		case bracket:
 			depth++
 		case matching:
 			depth--
 			if depth == 0 {
-				return p, true
+				if forward {
+					return c.it.Pos() - 1, true
+				}
+
+				return c.it.Pos(), true
 			}
 		}
 	}
