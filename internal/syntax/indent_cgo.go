@@ -74,6 +74,13 @@ func (s *Syntax) HasIndentQuery() bool {
 // indents of outer nodes. ok is false when the language has no indent
 // query.
 func (s *Syntax) IndentFor(text buffer.Rope, pos int, newLine bool) (Indent, bool) {
+	return s.indentFor(text, pos, newLine, false)
+}
+
+// indentFor is IndentFor. whole runs the query over the whole tree
+// instead of the line of the position, which gives the same answer and
+// is what tests compare with.
+func (s *Syntax) indentFor(text buffer.Rope, pos int, newLine, whole bool) (Indent, bool) {
 	result := Indent{Align: -1}
 	bytePos := text.CharToByte(min(pos, text.Len()))
 	ly := s.layerFor(bytePos, bytePos)
@@ -89,7 +96,18 @@ func (s *Syntax) IndentFor(text buffer.Rope, pos int, newLine bool) (Indent, boo
 		targetLine = line + 1
 	}
 
-	captures, aligns := collectIndentCaptures(ly, src)
+	// Every node the walk below looks at holds a byte of the line or the
+	// one before the position, the query is run for those only.
+	lo, hi := 0, len(src)
+	if !whole {
+		lo = max(min(text.LineToByte(line), bytePos-1), 0)
+		hi = len(src)
+		if line+1 < text.LenLines() {
+			hi = text.LineToByte(line + 1)
+		}
+	}
+
+	captures, aligns := collectIndentCaptures(ly, src, lo, hi)
 	root := ly.tree.RootNode()
 	node := root.DescendantForByteRange(uint(bytePos), uint(bytePos))
 	if node == nil {
@@ -257,14 +275,17 @@ func firstTokenOfLine(text buffer.Rope, root *tree_sitter.Node, src []byte, targ
 
 // collectIndentCaptures runs the indent query and maps node ids to the
 // captures that apply after evaluating the custom predicates, plus the
-// alignment anchors of @align captures.
-func collectIndentCaptures(ly *layer, src []byte) (map[uintptr][]indentCapture, map[uintptr]alignInfo) {
+// alignment anchors of @align captures. Only matches that reach into
+// the bytes from lo to hi are looked at.
+func collectIndentCaptures(ly *layer, src []byte, lo, hi int) (map[uintptr][]indentCapture, map[uintptr]alignInfo) {
 	q := ly.data.indents
 	names := q.CaptureNames()
 	out := map[uintptr][]indentCapture{}
 	aligns := map[uintptr]alignInfo{}
 	cursor := tree_sitter.NewQueryCursor()
 	defer cursor.Close()
+
+	cursor.SetByteRange(uint(lo), uint(max(hi, lo+1)))
 	matches := cursor.Matches(q, ly.tree.RootNode(), src)
 	for match := matches.Next(); match != nil; match = matches.Next() {
 		if !indentPredicatesHold(q, match) {
