@@ -395,7 +395,7 @@ func TestClipboardRegisters(t *testing.T) {
 	}
 
 	// The terminal provider queues writes for the UI.
-	e.Config.Editor.ClipboardProvider = "termcode"
+	e.Config.Editor.ClipboardProvider = config.ClipboardProvider{Name: "termcode"}
 	e.SetClipboard(nil)
 	e.feed(t, " y")
 	if writes := e.TakeClipboardWrites(); len(writes) != 1 || writes[0] != "zz" {
@@ -2277,5 +2277,36 @@ func TestRedrawRequest(t *testing.T) {
 	e.feed(t, ":redraw<ret>")
 	if !e.TakeRedraw() || e.TakeRedraw() {
 		t.Fatal(":redraw must ask for one redraw")
+	}
+}
+
+// TestSetTableOptions sets options that take a value or a table, a bad
+// value leaves the option as it was.
+func TestSetTableOptions(t *testing.T) {
+	t.Parallel()
+
+	e := newTestEditor(t, "#[x|]#")
+	e.feed(t, ":set gutters [diff,line-numbers]<ret>")
+	if !slices.Equal(e.gutters, []string{"diff", "line-numbers"}) {
+		t.Fatalf("gutters: %q, %q", e.gutters, e.Status().Text)
+	}
+
+	e.feed(t, ":set gutters [numbers]<ret>")
+	if !e.Status().IsError || !slices.Equal(e.gutters, []string{"diff", "line-numbers"}) {
+		t.Fatalf("a bad gutter name: %q, %+v", e.gutters, e.Status())
+	}
+
+	e.feed(t, ":set auto-pairs false<ret>")
+	if e.Config.Editor.AutoPairs.Enable {
+		t.Fatal("auto-pairs stayed on")
+	}
+
+	e.feed(t, ":get auto-pairs<ret>")
+	if got := e.Status().Text; got != "false" {
+		t.Fatalf(":get auto-pairs shows %q", got)
+	}
+
+	if !slices.Contains(optionKeys(), "smart-tab") || slices.Contains(optionKeys(), "smart-tab.enable") {
+		t.Fatalf("option keys: %q", optionKeys())
 	}
 }

@@ -1,8 +1,6 @@
 package editor
 
 import (
-	"unicode/utf8"
-
 	"github.com/YouSysAdmin/duck-editor/internal/edit"
 )
 
@@ -13,24 +11,18 @@ func (e *Editor) autoPairs(doc *Document) *edit.AutoPairs {
 		return nil
 	}
 
-	switch v := e.Config.Editor.AutoPairs.(type) {
-	case bool:
-		if !v {
-			return nil
-		}
-	case map[string]any:
-		if doc.language == nil || doc.language.AutoPairs == nil {
-			pairs := make([]edit.Pair, 0, len(v))
-			for open, closeV := range v {
-				if closeStr, ok := closeV.(string); ok && open != "" && closeStr != "" {
-					o, _ := utf8.DecodeRuneInString(open)
-					c, _ := utf8.DecodeRuneInString(closeStr)
-					pairs = append(pairs, edit.Pair{Open: o, Close: c})
-				}
-			}
+	cfg := e.Config.Editor.AutoPairs
+	if !cfg.Enable {
+		return nil
+	}
 
-			return edit.NewAutoPairs(pairs)
+	if cfg.Pairs != nil && (doc.language == nil || doc.language.AutoPairs == nil) {
+		pairs := make([]edit.Pair, 0, len(cfg.Pairs))
+		for open, closeR := range cfg.Pairs {
+			pairs = append(pairs, edit.Pair{Open: open, Close: closeR})
 		}
+
+		return edit.NewAutoPairs(pairs)
 	}
 
 	if doc.language != nil {

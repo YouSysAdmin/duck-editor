@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/YouSysAdmin/duck-editor/internal/config"
 	"github.com/YouSysAdmin/duck-editor/internal/edit"
 	"github.com/YouSysAdmin/duck-editor/internal/syntax"
 )
@@ -57,14 +58,14 @@ func TestAutoPairsDisabled(t *testing.T) {
 	t.Parallel()
 
 	e := newTestEditor(t, "#[\n|]#")
-	e.Config.Editor.AutoPairs = false
+	e.Config.Editor.AutoPairs = config.AutoPairs{}
 	e.feed(t, "i(")
 	if got := e.annotated(); got != "(#[|\n]#" {
 		t.Fatalf("disabled = %q", got)
 	}
 
 	e = newTestEditor(t, "#[\n|]#")
-	e.Config.Editor.AutoPairs = map[string]any{"<": ">"}
+	e.Config.Editor.AutoPairs = config.AutoPairs{Enable: true, Pairs: map[rune]rune{'<': '>'}}
 	e.feed(t, "i<lt>")
 	if got := e.annotated(); got != "<#[|>]#\n" {
 		t.Fatalf("configured = %q", got)

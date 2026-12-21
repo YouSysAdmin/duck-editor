@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/YouSysAdmin/duck-editor/internal/clipboard"
+	"github.com/YouSysAdmin/duck-editor/internal/config"
 	"github.com/YouSysAdmin/duck-editor/internal/keymap"
 )
 
@@ -29,32 +30,24 @@ func (e *Editor) SetClipboard(p clipboard.Provider) {
 }
 
 func (e *Editor) configuredClipboard() clipboard.Provider {
-	switch v := e.Config.Editor.ClipboardProvider.(type) {
-	case string:
-		if p, ok := clipboard.Named(v); ok {
+	cfg := e.Config.Editor.ClipboardProvider
+	if cfg.Custom {
+		command := func(c config.ClipboardCommand) clipboard.Command {
+			return clipboard.Command{Command: c.Command, Args: c.Args}
+		}
+
+		return &clipboard.Custom{
+			Yank: command(cfg.Yank), Paste: command(cfg.Paste),
+			PrimaryYank: command(cfg.PrimaryYank), PrimaryPaste: command(cfg.PrimaryPaste),
+		}
+	}
+
+	if cfg.Name != "" {
+		if p, ok := clipboard.Named(cfg.Name); ok {
 			return e.withTerminalFallback(p)
 		}
 
-		e.SetError("unknown clipboard provider %q", v)
-	case map[string]any:
-		custom := &clipboard.Custom{}
-		for key, target := range map[string]*clipboard.Command{
-			"yank": &custom.Yank, "paste": &custom.Paste,
-			"primary-yank": &custom.PrimaryYank, "primary-paste": &custom.PrimaryPaste,
-		} {
-			if m, ok := v[key].(map[string]any); ok {
-				target.Command, _ = m["command"].(string)
-				if args, ok := m["args"].([]any); ok {
-					for _, a := range args {
-						if s, ok := a.(string); ok {
-							target.Args = append(target.Args, s)
-						}
-					}
-				}
-			}
-		}
-
-		return custom
+		e.SetError("unknown clipboard provider %q", cfg.Name)
 	}
 
 	return e.withTerminalFallback(clipboard.Detect())

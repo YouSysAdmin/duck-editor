@@ -172,7 +172,7 @@ func TestDisplayOptions(t *testing.T) {
 	cfg.Cursorline = true
 	cfg.Cursorcolumn = true
 	cfg.Rulers = []int{20}
-	cfg.Whitespace.Render = "all"
+	cfg.Whitespace.Render = config.WhitespaceRender{All: true}
 	cfg.IndentGuides.Render = true
 	cfg.Bufferline = "always"
 	cfg.Statusline.Right = []string{"position-percentage", "total-line-numbers", "file-type", "separator"}

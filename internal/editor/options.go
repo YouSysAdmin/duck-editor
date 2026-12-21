@@ -50,7 +50,8 @@ func optionKeys() []string {
 				continue
 			}
 
-			if f.Type.Kind() == reflect.Struct {
+			// An option with its own yaml form is set as a whole.
+			if f.Type.Kind() == reflect.Struct && !reflect.PointerTo(f.Type).Implements(reflect.TypeFor[yaml.Unmarshaler]()) {
 				walk(f.Type, prefix+tag+".")
 
 				continue

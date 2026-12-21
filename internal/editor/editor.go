@@ -555,13 +555,7 @@ func (e *Editor) tabSupersedesMenu(key keymap.Key) bool {
 		return false
 	}
 
-	if m, ok := e.Config.Editor.SmartTab.(map[string]any); ok {
-		if v, ok := m["supersede-menu"].(bool); ok {
-			return v
-		}
-	}
-
-	return false
+	return e.Config.Editor.SmartTab.SupersedeMenu
 }
 
 // TakeSuspend reports and clears a pending suspend request.

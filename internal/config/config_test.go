@@ -3,10 +3,13 @@ package config
 import (
 	"os"
 	"path/filepath"
+	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
 	"github.com/YouSysAdmin/duck-editor/internal/keymap"
+	"go.yaml.in/yaml/v3"
 )
 
 func TestParse(t *testing.T) {
@@ -210,6 +213,107 @@ func TestOverlayKeys(t *testing.T) {
 	} {
 		if _, err := Parse(text); err == nil {
 			t.Errorf("%q should be rejected", text)
+		}
+	}
+}
+
+// TestOptionForms reads both forms of the options that take a value or
+// a table, and writes them back the way they were read.
+func TestOptionForms(t *testing.T) {
+	t.Parallel()
+
+	cfg, err := Parse(`
+editor:
+  auto-pairs:
+    "<": ">"
+  smart-tab:
+    supersede-menu: true
+  gutters:
+    layout: [diff, line-numbers]
+    line-numbers:
+      min-width: 5
+  clipboard-provider:
+    yank: { command: pbpaste }
+    paste: { command: pbcopy, args: [-x] }
+  whitespace:
+    render:
+      default: all
+      tab: none
+`)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	e := cfg.Editor
+	if !e.AutoPairs.Enable || e.AutoPairs.Pairs['<'] != '>' || len(e.AutoPairs.Pairs) != 1 {
+		t.Errorf("auto-pairs: %+v", e.AutoPairs)
+	}
+
+	if !e.SmartTab.Enable || !e.SmartTab.SupersedeMenu {
+		t.Errorf("smart-tab: %+v", e.SmartTab)
+	}
+
+	if layout, width := e.GutterLayout(); !slices.Equal(layout, []string{"diff", "line-numbers"}) || width != 5 {
+		t.Errorf("gutters: %q, %d", layout, width)
+	}
+
+	if c := e.ClipboardProvider; !c.Custom || c.Yank.Command != "pbpaste" || c.Paste.Command != "pbcopy" || !slices.Equal(c.Paste.Args, []string{"-x"}) {
+		t.Errorf("clipboard-provider: %+v", c)
+	}
+
+	if ws := e.Whitespace; !ws.RenderKind("space") || ws.RenderKind("tab") {
+		t.Errorf("whitespace.render: %+v", ws.Render)
+	}
+
+	// What is written reads back as the same value.
+	for name, value := range map[string]any{
+		"auto-pairs": &e.AutoPairs, "smart-tab": &e.SmartTab, "gutters": &e.Gutters,
+		"clipboard-provider": &e.ClipboardProvider, "whitespace.render": &e.Whitespace.Render,
+	} {
+		text, err := yaml.Marshal(value)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		back := reflect.New(reflect.TypeOf(value).Elem())
+		if err := yaml.Unmarshal(text, back.Interface()); err != nil || !reflect.DeepEqual(back.Interface(), value) {
+			t.Errorf("%s: %s read back as %+v, %v", name, text, back.Elem().Interface(), err)
+		}
+	}
+
+	short, err := Parse("editor:\n  auto-pairs: false\n  smart-tab: false\n  gutters: [diff]\n  clipboard-provider: tmux\n  whitespace:\n    render: all\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	s := short.Editor
+	if s.AutoPairs.Enable || s.SmartTab.Enable || !slices.Equal(s.Gutters.Layout, []string{"diff"}) || s.ClipboardProvider.Name != "tmux" || !s.Whitespace.RenderKind("newline") {
+		t.Errorf("short forms: %+v", s)
+	}
+}
+
+// TestOptionFormErrors refuses a value or a key the options cannot take.
+func TestOptionFormErrors(t *testing.T) {
+	t.Parallel()
+
+	for _, text := range []string{
+		"auto-pairs: 5",
+		"auto-pairs: { ab: c }",
+		"smart-tab: { enabled: true }",
+		"smart-tab: maybe",
+		"gutters: [diff, numbers]",
+		"gutters: { layuot: [diff] }",
+		"gutters: { line-numbers: { width: 3 } }",
+		"gutters: diff",
+		"clipboard-provider: { copy: { command: x } }",
+		"clipboard-provider: { yank: { cmd: x } }",
+		"clipboard-provider: [a]",
+		"whitespace: { render: some }",
+		"whitespace: { render: { tabs: all } }",
+		"whitespace: { render: { tab: yes } }",
+	} {
+		if _, err := Parse("editor:\n  " + text + "\n"); err == nil {
+			t.Errorf("%s: no error", text)
 		}
 	}
 }

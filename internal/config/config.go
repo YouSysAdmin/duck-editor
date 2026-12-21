@@ -24,17 +24,17 @@ type Editor struct {
 	FileTree   FileTree   `yaml:"file-tree"`
 
 	// AutoPairs is true, false or a table of open to close chars.
-	AutoPairs        any  `yaml:"auto-pairs"`
-	ContinueComments bool `yaml:"continue-comments"`
-	AutoInfo         bool `yaml:"auto-info"`
-	LSP              LSP  `yaml:"lsp"`
+	AutoPairs        AutoPairs `yaml:"auto-pairs"`
+	ContinueComments bool      `yaml:"continue-comments"`
+	AutoInfo         bool      `yaml:"auto-info"`
+	LSP              LSP       `yaml:"lsp"`
 
 	// Shell runs external commands, the command text is its last argument.
 	Shell []string `yaml:"shell"`
 
 	// ClipboardProvider is a provider name or a table of yank and paste
 	// commands, empty for auto detection.
-	ClipboardProvider any `yaml:"clipboard-provider"`
+	ClipboardProvider ClipboardProvider `yaml:"clipboard-provider"`
 
 	// TextWidth is the reflow width when the language sets none.
 	TextWidth int `yaml:"text-width"`
@@ -61,7 +61,7 @@ type Editor struct {
 
 	// Gutters is a list of gutter names or a table with layout and
 	// line-numbers settings.
-	Gutters    any        `yaml:"gutters"`
+	Gutters    Gutters    `yaml:"gutters"`
 	Statusline Statusline `yaml:"statusline"`
 
 	// CommandLine places the prompt and messages: statusline draws them
@@ -91,11 +91,11 @@ type Editor struct {
 	DefaultYankRegister    string   `yaml:"default-yank-register"`
 
 	// SmartTab is true, false or a table with enable and supersede-menu.
-	SmartTab        any    `yaml:"smart-tab"`
-	IdleTimeout     int    `yaml:"idle-timeout"`
-	IndentHeuristic string `yaml:"indent-heuristic"`
-	EditorConfig    bool   `yaml:"editor-config"`
-	AtomicSave      bool   `yaml:"atomic-save"`
+	SmartTab        SmartTab `yaml:"smart-tab"`
+	IdleTimeout     int      `yaml:"idle-timeout"`
+	IndentHeuristic string   `yaml:"indent-heuristic"`
+	EditorConfig    bool     `yaml:"editor-config"`
+	AtomicSave      bool     `yaml:"atomic-save"`
 
 	// Completion options.
 	AutoCompletion          bool           `yaml:"auto-completion"`
@@ -154,7 +154,7 @@ type SoftWrap struct {
 // Whitespace holds the editor.whitespace options. Render is "none", "all" or a
 // table of per kind values.
 type Whitespace struct {
-	Render     any                  `yaml:"render"`
+	Render     WhitespaceRender     `yaml:"render"`
 	Characters WhitespaceCharacters `yaml:"characters"`
 }
 
@@ -171,20 +171,7 @@ type WhitespaceCharacters struct {
 // RenderKind reports whether whitespace of a kind is drawn: kind is
 // space, nbsp, nnbsp, tab or newline.
 func (w Whitespace) RenderKind(kind string) bool {
-	switch r := w.Render.(type) {
-	case string:
-		return r == "all"
-	case map[string]any:
-		if v, ok := r[kind].(string); ok {
-			return v == "all"
-		}
-
-		if v, ok := r["default"].(string); ok {
-			return v == "all"
-		}
-	}
-
-	return false
+	return w.Render.Kind(kind)
 }
 
 // IndentGuides holds the editor.indent-guides options.
@@ -253,52 +240,13 @@ type InlineDiagnostics struct {
 // line number column from the gutters option. A nil layout and a zero
 // width leave the renderer defaults in place.
 func (e *Editor) GutterLayout() ([]string, int) {
-	var layout []string
-	minWidth := 0
-	switch g := e.Gutters.(type) {
-	case []any:
-		layout = []string{}
-		for _, item := range g {
-			if s, ok := item.(string); ok {
-				layout = append(layout, s)
-			}
-		}
-	case map[string]any:
-		if list, ok := g["layout"].([]any); ok {
-			layout = []string{}
-			for _, item := range list {
-				if s, ok := item.(string); ok {
-					layout = append(layout, s)
-				}
-			}
-		}
-
-		if ln, ok := g["line-numbers"].(map[string]any); ok {
-			switch mw := ln["min-width"].(type) {
-			case int:
-				minWidth = mw
-			case float64:
-				minWidth = int(mw)
-			}
-		}
-	}
-
-	return layout, minWidth
+	return e.Gutters.Layout, e.Gutters.MinWidth
 }
 
 // SmartTabEnabled reports whether tab in insert mode moves to the parent
 // node end when the line already has text.
 func (e Editor) SmartTabEnabled() bool {
-	switch v := e.SmartTab.(type) {
-	case bool:
-		return v
-	case map[string]any:
-		if enable, ok := v["enable"].(bool); ok {
-			return enable
-		}
-	}
-
-	return true
+	return e.SmartTab.Enable
 }
 
 // LSP holds the editor.lsp options.
@@ -359,7 +307,7 @@ func Default() Config {
 		Theme: "terminal",
 		Editor: Editor{
 			Scrolloff:         5,
-			AutoPairs:         true,
+			AutoPairs:         AutoPairs{Enable: true},
 			ContinueComments:  true,
 			AutoInfo:          true,
 			Shell:             []string{"sh", "-c"},
@@ -368,7 +316,7 @@ func Default() Config {
 			LineNumber:        "absolute",
 			Rulers:            []int{},
 			CursorShape:       map[string]string{},
-			Whitespace: Whitespace{Render: "none", Characters: WhitespaceCharacters{
+			Whitespace: Whitespace{Characters: WhitespaceCharacters{
 				Space: "·", Nbsp: "⍽", Nnbsp: "␣", Tab: "→", Tabpad: " ", Newline: "⏎",
 			}},
 			IndentGuides: IndentGuides{Character: "│"},
@@ -396,7 +344,7 @@ func Default() Config {
 			InsertFinalNewline:      true,
 			DefaultLineEnding:       "native",
 			DefaultYankRegister:     "\"",
-			SmartTab:                true,
+			SmartTab:                SmartTab{Enable: true},
 			IdleTimeout:             250,
 			IndentHeuristic:         "hybrid",
 			EditorConfig:            true,
