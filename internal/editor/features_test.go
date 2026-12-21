@@ -1058,6 +1058,11 @@ func TestPathCompletion(t *testing.T) {
 
 	e := newTestEditor(t, "#[\n|]#")
 	e.feed(t, "i"+dir+"/")
+	if e.Completion != nil {
+		t.Fatal("the directory was listed on the editor thread")
+	}
+
+	runJobs(e)
 	if e.Completion == nil || len(e.Completion.Items()) != 2 {
 		t.Fatalf("path completion = %+v", e.Completion)
 	}
@@ -1065,6 +1070,22 @@ func TestPathCompletion(t *testing.T) {
 	e.feed(t, "tw<C-n><ret>")
 	if got := e.Doc().Text().String(); got != dir+"/two.txt\n" {
 		t.Fatalf("after path accept = %q", got)
+	}
+
+	// A listing that arrives after more was typed opens filtered, one
+	// for a path the cursor left is dropped.
+	e = newTestEditor(t, "#[\n|]#")
+	e.feed(t, "i"+dir+"/on")
+	runJobs(e)
+	if e.Completion == nil || len(e.Completion.Items()) != 1 {
+		t.Fatalf("late listing = %+v", e.Completion)
+	}
+
+	e = newTestEditor(t, "#[\n|]#")
+	e.feed(t, "i"+dir+"/ x")
+	runJobs(e)
+	if e.Completion != nil {
+		t.Fatalf("listing for a path left behind = %+v", e.Completion)
 	}
 }
 

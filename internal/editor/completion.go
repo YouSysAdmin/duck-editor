@@ -8,9 +8,11 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/YouSysAdmin/duck-editor/internal/edit"
 	"github.com/YouSysAdmin/duck-editor/internal/fuzzy"
+	"github.com/YouSysAdmin/duck-editor/internal/host"
 	"github.com/YouSysAdmin/duck-editor/internal/keymap"
 	"github.com/YouSysAdmin/duck-editor/internal/lsp"
 	"github.com/YouSysAdmin/duck-editor/internal/ui"
@@ -689,12 +691,38 @@ func (e *Editor) pathCompletion() {
 
 	typed := text.Slice(start, cursor)
 	dir := e.resolvePath(doc, typed)
-	entries, err := e.hostOf(doc).ReadDir(dir)
-	if err != nil {
+	h := e.hostOf(doc)
+	e.queueJob(context.Background(), func(_ context.Context, emit func(JobResult)) {
+		entries, err := h.ReadDir(dir)
+		if err != nil {
+			return
+		}
+
+		emit(func(e *Editor) { e.showPathCompletion(doc, typed, cursor, entries) })
+	})
+}
+
+// showPathCompletion opens the menu with the listed entries when the
+// typed path is still in front of the cursor. What was typed after it
+// meanwhile filters the menu.
+func (e *Editor) showPathCompletion(doc *Document, typed string, at int, entries []host.DirEntry) {
+	if e.Mode != Insert || e.Doc() != doc || len(entries) == 0 {
 		return
 	}
 
-	var items []lsp.CompletionItem
+	text := doc.Text()
+	cursor := doc.Selection().Primary().Cursor(text)
+	start := at - utf8.RuneCountInString(typed)
+	if cursor < at || text.Slice(start, at) != typed {
+		return
+	}
+
+	since := text.Slice(at, cursor)
+	if strings.ContainsAny(since, "/ \t\n") {
+		return
+	}
+
+	items := make([]lsp.CompletionItem, 0, len(entries))
 	for _, entry := range entries {
 		name := entry.Name
 		kind := lsp.CompletionKindFile
@@ -706,12 +734,8 @@ func (e *Editor) pathCompletion() {
 		items = append(items, lsp.CompletionItem{Label: name, Kind: kind, InsertText: name})
 	}
 
-	if len(items) == 0 {
-		return
-	}
-
-	menu := &CompletionMenu{items: items, start: cursor, docID: doc.ID}
-	menu.filter("")
+	menu := &CompletionMenu{items: items, start: at, docID: doc.ID}
+	menu.filter(since)
 	e.Completion = menu
 }
 
