@@ -19,7 +19,11 @@ func init() {
 			return nil
 		}},
 		typedCommand{names: []string{"noop"}, doc: "Does nothing", run: func(*Context, []string) error { return nil }},
-		typedCommand{names: []string{"redraw"}, doc: "Clear and re-render the whole UI", run: func(*Context, []string) error { return nil }},
+		typedCommand{names: []string{"redraw"}, doc: "Clear and re-render the whole UI", run: func(cx *Context, _ []string) error {
+			cx.Editor.redraw = true
+
+			return nil
+		}},
 		typedCommand{names: []string{"character-info", "char"}, doc: "Get info about the character under the primary cursor", run: characterInfo},
 		typedCommand{names: []string{"tree-sitter-scopes"}, doc: "Display tree sitter scopes, primarily for theming and development", run: func(cx *Context, _ []string) error {
 			e := cx.Editor

@@ -229,6 +229,10 @@ func (m Model) afterEditor(next ...tea.Cmd) (tea.Model, tea.Cmd) {
 		cmds = append(cmds, tea.Suspend)
 	}
 
+	if m.editor.TakeRedraw() {
+		cmds = append(cmds, tea.ClearScreen)
+	}
+
 	if seq, ok := m.editor.TakeStatusTimer(); ok && m.editor.Config.Editor.MessageTimeout > 0 {
 		wait := time.Duration(m.editor.Config.Editor.MessageTimeout) * time.Millisecond
 		cmds = append(cmds, tea.Tick(wait, func(time.Time) tea.Msg { return statusTimeoutMsg{seq: seq} }))

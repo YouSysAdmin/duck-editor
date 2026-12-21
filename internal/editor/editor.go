@@ -156,6 +156,9 @@ type Editor struct {
 	// suspend asks the UI to stop the program until resumed.
 	suspend bool
 
+	// redraw asks the UI to clear the screen and draw everything again.
+	redraw bool
+
 	// exec is a program waiting to take over the terminal.
 	exec *ExecRequest
 
@@ -567,6 +570,14 @@ func (e *Editor) TakeSuspend() bool {
 	e.suspend = false
 
 	return s
+}
+
+// TakeRedraw reports and clears a pending redraw request.
+func (e *Editor) TakeRedraw() bool {
+	r := e.redraw
+	e.redraw = false
+
+	return r
 }
 
 // HandleKey processes one key press.

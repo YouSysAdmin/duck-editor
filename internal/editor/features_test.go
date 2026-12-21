@@ -2264,3 +2264,18 @@ func TestExplorerShowAll(t *testing.T) {
 		t.Fatalf("filtered again %q", got)
 	}
 }
+
+// TestRedrawRequest hands :redraw to the UI once.
+func TestRedrawRequest(t *testing.T) {
+	t.Parallel()
+
+	e := newTestEditor(t, "#[x|]#")
+	if e.TakeRedraw() {
+		t.Fatal("a redraw is pending before the command")
+	}
+
+	e.feed(t, ":redraw<ret>")
+	if !e.TakeRedraw() || e.TakeRedraw() {
+		t.Fatal(":redraw must ask for one redraw")
+	}
+}
