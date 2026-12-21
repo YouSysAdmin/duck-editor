@@ -30,7 +30,7 @@ func testInstall(t *testing.T, gz bool) {
 	var last, size atomic.Int64
 	d := &commandDialer{
 		name:     "test",
-		argv:     func(_ bool, script string) []string { return []string{"sh", "-c", script} },
+		argv:     func(_ execMode, script string) []string { return []string{"sh", "-c", script} },
 		agent:    func(string, string, bool) (string, error) { return bin, nil },
 		progress: func(sent, total int64) { last.Store(sent); size.Store(total) },
 		ids:      map[string]fileID{},

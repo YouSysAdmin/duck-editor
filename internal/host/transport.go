@@ -29,11 +29,8 @@ type AgentFunc func(goos, goarch string, download bool) (string, error)
 // from a background goroutine.
 type ProgressFunc func(sent, size int64)
 
-// SSHOptions configure a host reached with the ssh command.
-type SSHOptions struct {
-	// Port is passed with -p, Identity with -i when set.
-	Port     string
-	Identity string
+// AgentOptions say how the agent of a host gets there and starts.
+type AgentOptions struct {
 	Agent    AgentFunc
 	Progress ProgressFunc
 
@@ -41,48 +38,72 @@ type SSHOptions struct {
 	AgentArgs []string
 }
 
+// execMode says what a command reaching the other side is for.
+type execMode int
+
+const (
+	// execBatch carries the agent and may not prompt.
+	execBatch execMode = iota
+
+	// execInteractive carries the agent on the first connection, which
+	// may ask for a password.
+	execInteractive
+
+	// execTerminal runs a program of the user on a terminal.
+	execTerminal
+)
+
+// argvFunc is the command line running a sh script on the other side.
+type argvFunc func(mode execMode, script string) []string
+
+// newCommandRemote returns the host named name that argv reaches. label
+// says what is connected to, for errors.
+func newCommandRemote(label, name string, argv argvFunc, opts AgentOptions) *Remote {
+	d := &commandDialer{name: label, argv: argv, agent: opts.Agent, progress: opts.Progress, agentArgs: opts.AgentArgs, ids: map[string]fileID{}}
+	r := NewRemote(name, d.dial)
+	r.terminal = func(script string) []string { return argv(execTerminal, script) }
+
+	return r
+}
+
+// SSHOptions configure a host reached with the ssh command.
+type SSHOptions struct {
+	// Port is passed with -p, Identity with -i when set.
+	Port     string
+	Identity string
+	AgentOptions
+}
+
 // NewSSH returns a host reached by running the ssh command, so the
 // user's ssh config, keys and agent apply. dest is a host name or
 // user@host. The host is named ssh://dest.
 func NewSSH(dest string, opts SSHOptions) *Remote {
-	d := &commandDialer{name: "ssh " + dest, argv: sshArgv(dest, opts), agent: opts.Agent, progress: opts.Progress, agentArgs: opts.AgentArgs, ids: map[string]fileID{}}
 	name := "ssh://" + dest
 	if opts.Port != "" {
 		name += ":" + opts.Port
 	}
 
-	r := NewRemote(name, d.dial)
-	r.terminal = func(script string) []string {
-		args := append([]string{"ssh", "-t"}, opts.flags()...)
-
-		return append(args, dest, "--", "sh -c "+ShellQuote(script))
-	}
-
-	return r
+	return newCommandRemote("ssh "+dest, name, sshArgv(dest, opts), opts.AgentOptions)
 }
 
-// flags are the ssh options for the port and the identity.
-func (o SSHOptions) flags() []string {
-	var args []string
-	if o.Port != "" {
-		args = append(args, "-p", o.Port)
-	}
+func sshArgv(dest string, opts SSHOptions) argvFunc {
+	return func(mode execMode, script string) []string {
+		args := []string{"ssh", "-t"}
+		if mode != execTerminal {
+			args = []string{"ssh", "-T", "-o", "ConnectTimeout=10", "-o", "ServerAliveInterval=5", "-o", "ServerAliveCountMax=3"}
+		}
 
-	if o.Identity != "" {
-		args = append(args, "-i", o.Identity)
-	}
-
-	return args
-}
-
-func sshArgv(dest string, opts SSHOptions) func(bool, string) []string {
-	return func(interactive bool, script string) []string {
-		args := []string{"ssh", "-T", "-o", "ConnectTimeout=10", "-o", "ServerAliveInterval=5", "-o", "ServerAliveCountMax=3"}
-		if !interactive {
+		if mode == execBatch {
 			args = append(args, "-o", "BatchMode=yes")
 		}
 
-		args = append(args, opts.flags()...)
+		if opts.Port != "" {
+			args = append(args, "-p", opts.Port)
+		}
+
+		if opts.Identity != "" {
+			args = append(args, "-i", opts.Identity)
+		}
 
 		// ssh hands the command to the login shell of the user as one
 		// string, quoted here for a POSIX shell.
@@ -93,37 +114,44 @@ func sshArgv(dest string, opts SSHOptions) func(bool, string) []string {
 // DockerOptions configure a host that is a running container.
 type DockerOptions struct {
 	// User runs the agent as this user, the container default when empty.
-	User      string
-	Agent     AgentFunc
-	Progress  ProgressFunc
-	AgentArgs []string
+	User string
+	AgentOptions
 }
 
 // NewDocker returns a host that is a running container, reached with
 // docker exec. The host is named docker://container.
 func NewDocker(container string, opts DockerOptions) *Remote {
-	d := &commandDialer{name: "docker " + container, argv: dockerArgv(container, opts), agent: opts.Agent, progress: opts.Progress, agentArgs: opts.AgentArgs, ids: map[string]fileID{}}
-
-	r := NewRemote("docker://"+container, d.dial)
-	r.terminal = func(script string) []string {
-		args := dockerArgv(container, opts)(false, script)
-		args[2] = "-it"
-
-		return args
-	}
-
-	return r
+	return newCommandRemote("docker "+container, "docker://"+container, dockerArgv(container, opts), opts.AgentOptions)
 }
 
-func dockerArgv(container string, opts DockerOptions) func(bool, string) []string {
-	return func(_ bool, script string) []string {
-		args := []string{"docker", "exec", "-i"}
+func dockerArgv(container string, opts DockerOptions) argvFunc {
+	return func(mode execMode, script string) []string {
+		args := []string{"docker", "exec", execInput(mode)}
 		if opts.User != "" {
 			args = append(args, "-u", opts.User)
 		}
 
 		return append(args, container, "sh", "-c", script)
 	}
+}
+
+// agentMode is the mode of a command carrying the agent.
+func agentMode(interactive bool) execMode {
+	if interactive {
+		return execInteractive
+	}
+
+	return execBatch
+}
+
+// execInput is the exec flag of docker and kubectl that keeps stdin
+// open, with a terminal for a program of the user.
+func execInput(mode execMode) string {
+	if mode == execTerminal {
+		return "-it"
+	}
+
+	return "-i"
 }
 
 // KubectlOptions configure a host that is a pod.
@@ -134,34 +162,23 @@ type KubectlOptions struct {
 	// Container picks one container of the pod, the default one when
 	// empty.
 	Container string
-	Agent     AgentFunc
-	Progress  ProgressFunc
-	AgentArgs []string
+	AgentOptions
 }
 
 // NewKubectl returns a host that is a running pod, reached with kubectl
 // exec. The host is named kubectl://pod.
 func NewKubectl(pod string, opts KubectlOptions) *Remote {
-	d := &commandDialer{name: "kubectl " + pod, argv: kubectlArgv(pod, opts), agent: opts.Agent, progress: opts.Progress, agentArgs: opts.AgentArgs, ids: map[string]fileID{}}
 	name := "kubectl://"
 	if opts.Namespace != "" {
 		name += opts.Namespace + "/"
 	}
 
-	r := NewRemote(name+pod, d.dial)
-	r.terminal = func(script string) []string {
-		args := kubectlArgv(pod, opts)(false, script)
-		args[2] = "-it"
-
-		return args
-	}
-
-	return r
+	return newCommandRemote("kubectl "+pod, name+pod, kubectlArgv(pod, opts), opts.AgentOptions)
 }
 
-func kubectlArgv(pod string, opts KubectlOptions) func(bool, string) []string {
-	return func(_ bool, script string) []string {
-		args := []string{"kubectl", "exec", "-i"}
+func kubectlArgv(pod string, opts KubectlOptions) argvFunc {
+	return func(mode execMode, script string) []string {
+		args := []string{"kubectl", "exec", execInput(mode)}
 		if opts.Context != "" {
 			args = append(args, "--context", opts.Context)
 		}
@@ -184,9 +201,7 @@ type commandDialer struct {
 	// name says what is connected to, for errors.
 	name string
 
-	// argv is the command line running a sh script on the other side.
-	// interactive is set for the first connection, which may prompt.
-	argv     func(interactive bool, script string) []string
+	argv     argvFunc
 	agent    AgentFunc
 	progress ProgressFunc
 
@@ -343,7 +358,7 @@ func (d *commandDialer) start(ctx context.Context, interactive bool) (Conn, *nee
 	ctx, cancel := context.WithTimeout(ctx, dialTimeout)
 	defer cancel()
 
-	argv := d.argv(interactive, d.startScript())
+	argv := d.argv(agentMode(interactive), d.startScript())
 	cmd := termux.Command(context.Background(), argv[0], argv[1:]...)
 	cmd.WaitDelay = time.Second
 	stdin, err := cmd.StdinPipe()
@@ -501,7 +516,7 @@ func (d *commandDialer) install(ctx context.Context, interactive bool, need need
 	}
 
 	script := `d="${HOME:-/tmp}/.cache/duck/agent/` + id + `"; mkdir -p "$d" && ` + receive + ` > "$d/dk.tmp" && chmod 755 "$d/dk.tmp" && mv "$d/dk.tmp" "$d/dk"`
-	argv := d.argv(interactive, script)
+	argv := d.argv(agentMode(interactive), script)
 	cmd := termux.Command(ctx, argv[0], argv[1:]...)
 	cmd.WaitDelay = time.Second
 	cmd.Stdin = stdin

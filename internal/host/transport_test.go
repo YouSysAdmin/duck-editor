@@ -11,7 +11,7 @@ func TestTransportCommandLines(t *testing.T) {
 
 	tests := []struct {
 		name string
-		argv func(bool, string) []string
+		argv argvFunc
 		want []string
 	}{
 		{
@@ -31,7 +31,7 @@ func TestTransportCommandLines(t *testing.T) {
 		},
 	}
 	for _, tt := range tests {
-		if got := tt.argv(false, "echo 'hi'"); !slices.Equal(got, tt.want) {
+		if got := tt.argv(execBatch, "echo 'hi'"); !slices.Equal(got, tt.want) {
 			t.Errorf("%s:\n got %q\nwant %q", tt.name, got, tt.want)
 		}
 	}

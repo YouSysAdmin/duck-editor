@@ -181,18 +181,16 @@ func (t remoteTarget) connect(envMode string, progress host.ProgressFunc) *host.
 		return host.AgentBinary(agents, version, goos, goarch, download)
 	}
 
-	args := []string{"-env", envMode}
+	ao := host.AgentOptions{Agent: agent, Progress: progress, AgentArgs: []string{"-env", envMode}}
 	switch t.kind {
 	case "docker":
-		return host.NewDocker(t.dest, host.DockerOptions{User: t.user, Agent: agent, Progress: progress, AgentArgs: args})
+		return host.NewDocker(t.dest, host.DockerOptions{User: t.user, AgentOptions: ao})
 	case "kubectl":
 		return host.NewKubectl(t.dest, host.KubectlOptions{
-			Namespace: t.namespace,
-			Context:   t.context,
-			Container: t.container,
-			Agent:     agent,
-			Progress:  progress,
-			AgentArgs: args,
+			Namespace:    t.namespace,
+			Context:      t.context,
+			Container:    t.container,
+			AgentOptions: ao,
 		})
 	}
 
@@ -201,7 +199,7 @@ func (t remoteTarget) connect(envMode string, progress host.ProgressFunc) *host.
 		dest = t.user + "@" + dest
 	}
 
-	return host.NewSSH(dest, host.SSHOptions{Port: t.port, Identity: t.identity, Agent: agent, Progress: progress, AgentArgs: args})
+	return host.NewSSH(dest, host.SSHOptions{Port: t.port, Identity: t.identity, AgentOptions: ao})
 }
 
 // remoteEnvMode reads remote-env from the user config, which is all the
