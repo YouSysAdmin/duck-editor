@@ -184,7 +184,7 @@ func RenderMenu(items []MenuItem, selected, offset, width, height int, th *Theme
 		}
 
 		text = ansi.Truncate(text, width, "")
-		sb.WriteString(th.Render(style, text+strings.Repeat(" ", max(width-lipgloss.Width(text), 0))))
+		sb.WriteString(th.Render(style, padRight(text, width)))
 		if row < height-1 {
 			sb.WriteByte('\n')
 		}
@@ -362,7 +362,7 @@ func RenderPromptCompletions(items []string, selected, width, height int, th *Th
 				}
 			}
 
-			cell := text + strings.Repeat(" ", max(colWidth-lipgloss.Width(text), 0))
+			cell := padRight(text, colWidth)
 			if col < cols-1 {
 				cell += " "
 			}
@@ -466,18 +466,18 @@ func RenderInfo(title string, entries []InfoEntry, maxRows, width, height int, t
 				cell = e.Keys + strings.Repeat(" ", c.keyWidth-lipgloss.Width(e.Keys)) + "  " + ansi.Truncate(e.Desc, maxInfoDesc, "…")
 			}
 
-			line.WriteString(" " + cell + strings.Repeat(" ", max(c.width()-lipgloss.Width(cell), 0)) + " ")
+			line.WriteString(" " + padRight(cell, c.width()) + " ")
 		}
 
 		cells := ansi.Truncate(line.String(), inner, "…")
 		sb.WriteByte('\n')
 		sb.WriteString(th.Render(border, "│"))
-		sb.WriteString(th.Render(text, cells+strings.Repeat(" ", max(inner-lipgloss.Width(cells), 0))))
+		sb.WriteString(th.Render(text, padRight(cells, inner)))
 		sb.WriteString(th.Render(border, "│"))
 	}
 
 	sb.WriteByte('\n')
-	sb.WriteString(th.Render(border, "└"+strings.Repeat("─", inner)+"┘"))
+	sb.WriteString(boxBottom(width, th, border))
 
 	return sb.String()
 }

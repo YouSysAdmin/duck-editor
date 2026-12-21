@@ -196,7 +196,7 @@ func renderPickerPanes(v PickerView, height int, th *Theme) string {
 	list := make([]string, 0, height)
 	list = append(list, boxTop(v.Title, l.ListBox, th, border, bg.Patch(th.PickerTitle)))
 	list = append(list, boxRow(pickerPrompt(v.Query, counter, l.ListWidth, th, base), th, border, base))
-	list = append(list, th.Render(border, "│")+th.Render(base.Patch(th.Separator), strings.Repeat("─", max(l.ListBox-2, 0)))+th.Render(border, "│"))
+	list = append(list, boxRule(l.ListBox, th, border, base.Patch(th.Separator)))
 	for i := range l.ListHeight {
 		line := th.Render(base, strings.Repeat(" ", l.ListWidth))
 		if i < len(v.Rows) {
@@ -260,29 +260,6 @@ func pickerPrompt(query, counter string, width int, th *Theme, base theme.Style)
 	gap := width - lipgloss.Width(prompt) - len(counter)
 
 	return th.Render(base, prompt+strings.Repeat(" ", gap)) + th.Render(base.Patch(th.TextInactive), counter)
-}
-
-// boxTop is a top border of width cells with title set into it.
-func boxTop(title string, width int, th *Theme, border, titleStyle theme.Style) string {
-	inner := max(width-2, 0)
-	if title != "" && inner > 2 {
-		title = ansi.Truncate(" "+title+" ", inner-1, "… ")
-
-		return th.Render(border, "┌─") + th.Render(titleStyle, title) + th.Render(border, strings.Repeat("─", max(inner-1-lipgloss.Width(title), 0))+"┐")
-	}
-
-	return th.Render(border, "┌"+strings.Repeat("─", inner)+"┐")
-}
-
-// boxRow frames a line with the side borders and one blank column on
-// each side.
-func boxRow(line string, th *Theme, border, pad theme.Style) string {
-	return th.Render(border, "│") + th.Render(pad, " ") + line + th.Render(pad, " ") + th.Render(border, "│")
-}
-
-// boxBottom is a bottom border of width cells.
-func boxBottom(width int, th *Theme, border theme.Style) string {
-	return th.Render(border, "└"+strings.Repeat("─", max(width-2, 0))+"┘")
 }
 
 // truncateStart cuts s to width cells by dropping its start.

@@ -5,8 +5,6 @@ import (
 
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
-
-	"github.com/YouSysAdmin/duck-editor/internal/theme"
 )
 
 // DialogView is a modal question to draw: a message, or a prefix with
@@ -57,9 +55,4 @@ func RenderDialog(v DialogView, th *Theme) (string, int) {
 	}
 
 	return strings.Join(rows, "\n"), col
-}
-
-// padded renders text in style filled with spaces to width cells.
-func padded(th *Theme, style theme.Style, text string, width int) string {
-	return th.Render(style, text+strings.Repeat(" ", max(width-lipgloss.Width(text), 0)))
 }

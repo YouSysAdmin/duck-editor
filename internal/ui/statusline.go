@@ -448,30 +448,8 @@ func RenderMessage(c CommandLine, rows []string, width int, th *Theme) string {
 
 	out := make([]string, len(rows))
 	for i, r := range rows {
-		out[i] = th.Render(style, r+strings.Repeat(" ", max(width-lipgloss.Width(r), 0)))
+		out[i] = th.Render(style, padRight(r, width))
 	}
 
 	return strings.Join(out, "\n")
-}
-
-// Bordered wraps content in a single line box of the given style. The
-// content must have rows of equal width.
-func Bordered(content string, th *Theme, style theme.Style) string {
-	rows := strings.Split(content, "\n")
-	width := 0
-	for _, r := range rows {
-		width = max(width, lipgloss.Width(r))
-	}
-
-	var sb strings.Builder
-	sb.WriteString(th.Render(style, "┌"+strings.Repeat("─", width)+"┐"))
-	for _, r := range rows {
-		sb.WriteByte('\n')
-		sb.WriteString(th.Render(style, "│") + r + th.Render(style, strings.Repeat(" ", max(width-lipgloss.Width(r), 0))+"│"))
-	}
-
-	sb.WriteByte('\n')
-	sb.WriteString(th.Render(style, "└"+strings.Repeat("─", width)+"┘"))
-
-	return sb.String()
 }

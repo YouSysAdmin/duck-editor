@@ -59,7 +59,7 @@ func RenderKeyHelp(v KeyHelpView, th *Theme) string {
 	lines := make([]string, 0, v.Height)
 	lines = append(lines, boxTop(v.Title, v.Width, th, border, bg.Patch(th.PickerTitle)))
 	lines = append(lines, boxRow(pickerPrompt(v.Query, counter, inner, th, base), th, border, base))
-	lines = append(lines, th.Render(border, "│")+th.Render(base.Patch(th.Separator), strings.Repeat("─", max(v.Width-2, 0)))+th.Render(border, "│"))
+	lines = append(lines, boxRule(v.Width, th, border, base.Patch(th.Separator)))
 	for i := range max(v.Height-4, 0) {
 		line := th.Render(base, strings.Repeat(" ", inner))
 		if i < len(v.Rows) {
@@ -82,7 +82,7 @@ func keyHelpRow(r KeyHelpRow, width, keyWidth int, th *Theme, base theme.Style) 
 	}
 
 	keys := ansi.Truncate(r.Keys, keyWidth, "…")
-	keys = "  " + keys + strings.Repeat(" ", max(keyWidth-lipgloss.Width(keys), 0)) + "  "
+	keys = "  " + padRight(keys, keyWidth) + "  "
 	desc := ansi.Truncate(r.Desc, max(width-lipgloss.Width(keys), 0), "…")
 	pad := max(width-lipgloss.Width(keys)-lipgloss.Width(desc), 0)
 
