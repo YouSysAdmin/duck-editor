@@ -54,11 +54,7 @@ func fileExplorer(cx *Context, dir string) {
 func openExplorer(e *Editor, dir, from string, asRoot, all bool) *explorer {
 	h := e.Host
 	x := &explorer{host: h, asRoot: asRoot}
-	x.hasGit = sync.OnceValue(func() bool {
-		_, err := h.LookPath("git")
-
-		return err == nil
-	})
+	x.hasGit = gitOn(h)
 	p := NewPicker("", nil, func(cx *Context, item PickerItem, action PickerAction) { x.pick(cx, item, action) })
 	p.explorer = x
 	p.Paths = true
@@ -176,14 +172,12 @@ func (x *explorer) loader(e *Editor, dir string) func(ctx context.Context, gen i
 			x.selectNext = ""
 		})
 
-		// Git runs only for a directory of a repository on a host that
-		// has it.
-		if listErr != nil || !git || !vcs.InRepository(h, dir) || !hasGit() {
+		if listErr != nil || !git {
 			return
 		}
 
-		kinds, err := vcs.DirStatus(ctx, h, dir)
-		if err != nil || len(kinds) == 0 {
+		kinds := dirStatus(ctx, h, dir, hasGit)
+		if len(kinds) == 0 {
 			return
 		}
 
@@ -199,6 +193,30 @@ func (x *explorer) loader(e *Editor, dir string) func(ctx context.Context, gen i
 			}
 		})
 	}
+}
+
+// gitOn returns a check for git on the host that looks it up once.
+func gitOn(h host.Host) func() bool {
+	return sync.OnceValue(func() bool {
+		_, err := h.LookPath("git")
+
+		return err == nil
+	})
+}
+
+// dirStatus returns the git state of the entries of dir by name, nil
+// outside a repository or on a host without git.
+func dirStatus(ctx context.Context, h host.Host, dir string, hasGit func() bool) map[string]rune {
+	if !vcs.InRepository(h, dir) || !hasGit() {
+		return nil
+	}
+
+	kinds, err := vcs.DirStatus(ctx, h, dir)
+	if err != nil {
+		return nil
+	}
+
+	return kinds
 }
 
 // listDir lists the entries of dir as picker items, directories first,

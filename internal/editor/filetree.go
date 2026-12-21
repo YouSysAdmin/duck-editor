@@ -5,12 +5,10 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
-	"sync"
 
 	"github.com/YouSysAdmin/duck-editor/internal/host"
 	"github.com/YouSysAdmin/duck-editor/internal/keymap"
 	"github.com/YouSysAdmin/duck-editor/internal/splits"
-	"github.com/YouSysAdmin/duck-editor/internal/vcs"
 )
 
 // FileTree is the panel beside the views that shows the workspace as a
@@ -111,11 +109,7 @@ func (e *Editor) FileTreeFocused() bool {
 // newFileTree makes a tree of root on the host h.
 func newFileTree(h host.Host, root string) *FileTree {
 	t := &FileTree{host: h, root: &treeNode{path: filepath.Clean(root), name: filepath.Base(root), dir: true, expanded: true}, marks: map[string]bool{}, restore: map[string]bool{}}
-	t.hasGit = sync.OnceValue(func() bool {
-		_, err := h.LookPath("git")
-
-		return err == nil
-	})
+	t.hasGit = gitOn(h)
 
 	return t
 }
@@ -263,12 +257,12 @@ func (t *FileTree) load(e *Editor, n *treeNode) {
 			t.revealPending(e)
 		})
 
-		if err != nil || !git || !vcs.InRepository(h, dir) || !hasGit() {
+		if err != nil || !git {
 			return
 		}
 
-		kinds, err := vcs.DirStatus(ctx, h, dir)
-		if err != nil || len(kinds) == 0 {
+		kinds := dirStatus(ctx, h, dir, hasGit)
+		if len(kinds) == 0 {
 			return
 		}
 

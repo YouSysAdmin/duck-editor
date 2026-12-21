@@ -1,6 +1,7 @@
 package editor
 
 import (
+	"cmp"
 	"encoding/json/v2"
 	"errors"
 	"fmt"
@@ -164,48 +165,26 @@ func (e *Editor) dispatch(fn func()) {
 // the git root or the file directory.
 func lspRoot(h host.Host, path string, lang *syntax.Language) string {
 	dir := filepath.Dir(path)
-	markers := append(slices.Clone(lang.Roots), ".git")
-	var dirs, candidates []string
-	for d := dir; ; d = filepath.Dir(d) {
-		for _, marker := range markers {
-			dirs = append(dirs, d)
-			candidates = append(candidates, filepath.Join(d, marker))
-		}
-
-		if filepath.Dir(d) == d {
-			break
-		}
-	}
+	dirs := ancestors(dir)
+	git := len(lang.Roots)
+	rows := markersIn(h, dirs, append(slices.Clone(lang.Roots), ".git"))
 
 	// Markers above the nearest repository belong to another project, a
 	// stray package.json in the home directory must not win.
-	found, _ := h.Exists(candidates)
-	limit := len(found)
-	gitRoot := ""
-	for i, ok := range found {
-		if ok && i%len(markers) == len(markers)-1 {
+	best, gitRoot := "", ""
+	for i, row := range rows {
+		if slices.Contains(row[:git], true) {
+			best = dirs[i]
+		}
+
+		if row[git] {
 			gitRoot = dirs[i]
-			limit = i + 1
 
 			break
 		}
 	}
 
-	best := ""
-	for i, ok := range found[:limit] {
-		if ok && i%len(markers) != len(markers)-1 {
-			best = dirs[i]
-		}
-	}
-
-	switch {
-	case best != "":
-		return best
-	case gitRoot != "":
-		return gitRoot
-	default:
-		return dir
-	}
+	return cmp.Or(best, gitRoot, dir)
 }
 
 // lspRootFor prefers a configured workspace-lsp-roots entry holding the

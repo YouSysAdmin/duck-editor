@@ -220,13 +220,7 @@ func findCommand(h host.Host, dir, command string, paths []string) (string, bool
 // searchPaths finds the command name in paths. A relative path is tried
 // in dir and its parents up to the nearest repository root.
 func searchPaths(h host.Host, dir string, paths []string, name string) (string, bool) {
-	var dirs []string
-	for d := dir; d != ""; d = filepath.Dir(d) {
-		dirs = append(dirs, d)
-		if filepath.Dir(d) == d {
-			break
-		}
-	}
+	dirs := ancestors(dir)
 
 	// One lookup holds the .git markers of dirs, then the candidates of
 	// every path: one for an absolute path, one per dir for a relative one.

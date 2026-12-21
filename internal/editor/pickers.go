@@ -98,25 +98,19 @@ func (e *Editor) fileProjectRoot(doc *Document, home string) string {
 	}
 
 	stops := []string{".git", ".duck"}
-	per := len(stops) + len(markers)
-	var dirs, candidates []string
+	var dirs []string
 	for dir := filepath.Dir(doc.Path()); dir != home && filepath.Dir(dir) != dir; dir = filepath.Dir(dir) {
 		dirs = append(dirs, dir)
-		for _, m := range append(slices.Clone(stops), markers...) {
-			candidates = append(candidates, filepath.Join(dir, m))
-		}
 	}
 
-	found, _ := e.Host.Exists(candidates)
 	best := filepath.Dir(doc.Path())
-	for i, dir := range dirs {
-		row := found[min(i*per, len(found)):min((i+1)*per, len(found))]
-		if slices.Contains(row[:min(len(stops), len(row))], true) {
-			return dir
+	for i, row := range markersIn(e.Host, dirs, slices.Concat(stops, markers)) {
+		if slices.Contains(row[:len(stops)], true) {
+			return dirs[i]
 		}
 
 		if slices.Contains(row, true) {
-			best = dir
+			best = dirs[i]
 		}
 	}
 
@@ -127,18 +121,9 @@ func (e *Editor) fileProjectRoot(doc *Document, home string) string {
 // directory itself.
 func (e *Editor) cwdRoot() string {
 	cwd := e.WorkingDir()
-	var dirs, candidates []string
-	for dir := cwd; ; dir = filepath.Dir(dir) {
-		dirs = append(dirs, dir)
-		candidates = append(candidates, filepath.Join(dir, ".git"))
-		if filepath.Dir(dir) == dir {
-			break
-		}
-	}
-
-	found, _ := e.Host.Exists(candidates)
-	for i, ok := range found {
-		if ok {
+	dirs := ancestors(cwd)
+	for i, row := range markersIn(e.Host, dirs, []string{".git"}) {
+		if row[0] {
 			return dirs[i]
 		}
 	}
