@@ -83,7 +83,7 @@ var typedCommands = []typedCommand{
 				return err
 			}
 
-			cx.Editor.quit = true
+			cx.Editor.ask.quit = true
 
 			return nil
 		},
@@ -92,7 +92,7 @@ var typedCommands = []typedCommand{
 		names: []string{"quit-all!", "qa!"},
 		doc:   "Force close all views ignoring unsaved changes",
 		run: func(cx *Context, _ []string) error {
-			cx.Editor.quit = true
+			cx.Editor.ask.quit = true
 
 			return nil
 		},
@@ -125,7 +125,7 @@ var typedCommands = []typedCommand{
 				return err
 			}
 
-			cx.Editor.quit = true
+			cx.Editor.ask.quit = true
 
 			return nil
 		},

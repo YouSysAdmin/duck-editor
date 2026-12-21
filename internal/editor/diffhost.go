@@ -50,7 +50,7 @@ func (e *Editor) diffHost(doc *Document, w config.Workspace, path string) error 
 		return cmdError("no other hosts in this session")
 	}
 
-	h, cached := e.otherHosts[w.Name]
+	h, cached := e.remote.others[w.Name]
 	connect := e.ConnectHost
 	text := doc.Text().String()
 	name := doc.displayName()
@@ -72,11 +72,11 @@ func (e *Editor) diffHost(doc *Document, w config.Workspace, path string) error 
 
 		emit(func(e *Editor) {
 			if !cached && h != nil {
-				if e.otherHosts == nil {
-					e.otherHosts = map[string]host.Host{}
+				if e.remote.others == nil {
+					e.remote.others = map[string]host.Host{}
 				}
 
-				e.otherHosts[w.Name] = h
+				e.remote.others[w.Name] = h
 			}
 
 			if err != nil {
@@ -112,11 +112,11 @@ func (e *Editor) diffHost(doc *Document, w config.Workspace, path string) error 
 
 // CloseHosts ends the connections opened for other hosts.
 func (e *Editor) CloseHosts() {
-	for _, h := range e.otherHosts {
+	for _, h := range e.remote.others {
 		if c, ok := h.(interface{ Close() error }); ok {
 			_ = c.Close()
 		}
 	}
 
-	e.otherHosts = nil
+	e.remote.others = nil
 }

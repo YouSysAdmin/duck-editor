@@ -37,7 +37,7 @@ type undoFile struct {
 // SetStateDir turns session persistence on, storing in dir, and restores
 // the documents already open.
 func (e *Editor) SetStateDir(dir string) {
-	e.stateDir = dir
+	e.session.dir = dir
 	for _, doc := range e.documentsByID() {
 		e.restoreUndo(doc)
 		e.restorePosition(doc)
@@ -45,7 +45,7 @@ func (e *Editor) SetStateDir(dir string) {
 }
 
 func (e *Editor) persisting() bool {
-	return e.stateDir != "" && e.Config.Editor.PersistSession
+	return e.session.dir != "" && e.Config.Editor.PersistSession
 }
 
 // restoreUndo gives a freshly opened file its stored history, when the
@@ -145,7 +145,7 @@ func (e *Editor) SaveSession() {
 
 	data, err := json.Marshal(positions)
 	if err == nil {
-		err = writeFileAtomic(filepath.Join(e.stateDir, "positions.json"), data)
+		err = writeFileAtomic(filepath.Join(e.session.dir, "positions.json"), data)
 	}
 
 	if err != nil {
@@ -167,7 +167,7 @@ type bufferList struct {
 func (e *Editor) bufferListPath() string {
 	sum := sha256.Sum256([]byte(e.Host.Name() + e.WorkingDir()))
 
-	return filepath.Join(e.stateDir, "sessions", hex.EncodeToString(sum[:16])+".json")
+	return filepath.Join(e.session.dir, "sessions", hex.EncodeToString(sum[:16])+".json")
 }
 
 // saveBufferList records the files open on the workspace host. A session
@@ -202,7 +202,7 @@ func (e *Editor) saveBufferList() {
 // directory and shows the one that was current. An empty scratch buffer
 // the editor started with goes away. It reports how many files opened.
 func (e *Editor) RestoreSession() (int, error) {
-	if e.stateDir == "" {
+	if e.session.dir == "" {
 		return 0, cmdError("session state is off")
 	}
 
@@ -243,14 +243,14 @@ func (e *Editor) RestoreSession() (int, error) {
 }
 
 func (e *Editor) loadPositions() map[string]savedPosition {
-	if e.positions == nil {
-		e.positions = map[string]savedPosition{}
-		if data, err := os.ReadFile(filepath.Join(e.stateDir, "positions.json")); err == nil {
-			_ = json.Unmarshal(data, &e.positions)
+	if e.session.positions == nil {
+		e.session.positions = map[string]savedPosition{}
+		if data, err := os.ReadFile(filepath.Join(e.session.dir, "positions.json")); err == nil {
+			_ = json.Unmarshal(data, &e.session.positions)
 		}
 	}
 
-	return e.positions
+	return e.session.positions
 }
 
 // sessionKey names the file of doc in the session state, the path for a
@@ -266,7 +266,7 @@ func (e *Editor) sessionKey(doc *Document) string {
 func (e *Editor) undoPath(path string) string {
 	sum := sha256.Sum256([]byte(path))
 
-	return filepath.Join(e.stateDir, "undo", hex.EncodeToString(sum[:16])+".json")
+	return filepath.Join(e.session.dir, "undo", hex.EncodeToString(sum[:16])+".json")
 }
 
 func textHash(text string) string {

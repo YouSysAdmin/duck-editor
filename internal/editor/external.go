@@ -89,11 +89,11 @@ func (e *Editor) CheckDiskChanges() {
 		}
 	}
 
-	if len(remote) == 0 || e.remoteDiskCheck {
+	if len(remote) == 0 || e.remote.diskCheck {
 		return
 	}
 
-	e.remoteDiskCheck = true
+	e.remote.diskCheck = true
 	e.queueJob(context.Background(), func(ctx context.Context, emit func(JobResult)) {
 		times := make([]time.Time, len(remote))
 		gone := make([]bool, len(remote))
@@ -108,7 +108,7 @@ func (e *Editor) CheckDiskChanges() {
 		}
 
 		emit(func(e *Editor) {
-			e.remoteDiskCheck = false
+			e.remote.diskCheck = false
 			for i, f := range remote {
 				doc, ok := e.Docs[f.id]
 				switch {

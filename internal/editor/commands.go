@@ -58,7 +58,7 @@ func init() {
 		searchSelection(cx, true)
 	})
 	register("goto_last_modification", "Goto last modification", gotoLastModification)
-	register("suspend", "Suspend and return to shell", func(cx *Context) { cx.Editor.suspend = true })
+	register("suspend", "Suspend and return to shell", func(cx *Context) { cx.Editor.ask.suspend = true })
 	register("no_op", "Do nothing", func(*Context) {})
 
 	// Horizontal and vertical motions.
@@ -282,7 +282,7 @@ func init() {
 					}
 				}
 
-				cx.Editor.lastMotion = motion
+				cx.Editor.repeat.motion = motion
 				motion(cx.Editor)
 			})
 		}
@@ -296,8 +296,8 @@ func init() {
 	register("extend_till_prev_char", "Extend till previous occurrence of char", findChar(edit.Backward, false, true))
 	register("extend_prev_char", "Extend to previous occurrence of char", findChar(edit.Backward, true, true))
 	register("repeat_last_motion", "Repeat last motion", func(cx *Context) {
-		if cx.Editor.lastMotion != nil {
-			cx.Editor.lastMotion(cx.Editor)
+		if cx.Editor.repeat.motion != nil {
+			cx.Editor.repeat.motion(cx.Editor)
 		}
 	})
 

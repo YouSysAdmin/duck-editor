@@ -80,7 +80,7 @@ func withSyntaxMotion(cx *Context, fn func(e *Editor)) {
 
 		fn(e)
 	}
-	cx.Editor.lastMotion = motion
+	cx.Editor.repeat.motion = motion
 	motion(cx.Editor)
 }
 
@@ -197,7 +197,7 @@ func selectTextObject(cx *Context, kind edit.TextObjectKind) {
 				return edit.TextObjectPairSurround(matcher, text, r, kind, ch, count)
 			}))
 		}
-		cx.Editor.lastMotion = motion
+		cx.Editor.repeat.motion = motion
 		motion(cx.Editor)
 	})
 }
@@ -369,6 +369,6 @@ func shrinkSelection(cx *Context) {
 			doc.SetSelection(doc.syntax.ShrinkSelection(doc.Text(), current))
 		}
 	}
-	cx.Editor.lastMotion = motion
+	cx.Editor.repeat.motion = motion
 	motion(cx.Editor)
 }

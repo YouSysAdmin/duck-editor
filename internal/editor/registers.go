@@ -57,7 +57,7 @@ func (e *Editor) configuredClipboard() clipboard.Provider {
 // so the UI can send them to the terminal.
 func (e *Editor) withTerminalFallback(p clipboard.Provider) clipboard.Provider {
 	if mem, ok := p.(*clipboard.Memory); ok && mem.Title == "termcode" {
-		mem.OnSet = func(text string) { e.clipboardWrites = append(e.clipboardWrites, text) }
+		mem.OnSet = func(text string) { e.ask.clipboardWrites = append(e.ask.clipboardWrites, text) }
 	}
 
 	return p
@@ -66,8 +66,8 @@ func (e *Editor) withTerminalFallback(p clipboard.Provider) clipboard.Provider {
 // TakeClipboardWrites returns the texts the terminal escape provider
 // stored since the last call.
 func (e *Editor) TakeClipboardWrites() []string {
-	out := e.clipboardWrites
-	e.clipboardWrites = nil
+	out := e.ask.clipboardWrites
+	e.ask.clipboardWrites = nil
 
 	return out
 }

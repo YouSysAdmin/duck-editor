@@ -289,7 +289,7 @@ func (e *Editor) CloseView(id ViewID) {
 	}
 
 	if e.Tree.Len() <= 1 {
-		e.quit = true
+		e.ask.quit = true
 
 		return
 	}
@@ -330,9 +330,9 @@ func (e *Editor) CloseDocument(id DocID, force bool) error {
 
 	if doc.Path() != "" {
 		e.rememberPosition(doc)
-		e.closed = append(e.closed, closedBuffer{path: doc.Path(), selection: doc.Selection()})
-		if len(e.closed) > maxClosedBuffers {
-			e.closed = e.closed[len(e.closed)-maxClosedBuffers:]
+		e.session.closed = append(e.session.closed, closedBuffer{path: doc.Path(), selection: doc.Selection()})
+		if len(e.session.closed) > maxClosedBuffers {
+			e.session.closed = e.session.closed[len(e.session.closed)-maxClosedBuffers:]
 		}
 	}
 
@@ -497,12 +497,12 @@ func (e *Editor) PreviewDocument(path string) *Document {
 		return nil
 	}
 
-	if e.previews == nil {
-		e.previews = map[string]*Preview{}
+	if e.preview.cache == nil {
+		e.preview.cache = map[string]*Preview{}
 	}
 
 	// Labels need a line only, the preview highlights it when shown.
-	e.previews[previewKey(path, false)] = &Preview{Doc: doc, plain: true}
+	e.preview.cache[previewKey(path, false)] = &Preview{Doc: doc, plain: true}
 
 	return doc
 }
@@ -510,14 +510,14 @@ func (e *Editor) PreviewDocument(path string) *Document {
 // dropPreviews frees cached preview documents, results of previews still
 // loading are dropped when they arrive.
 func (e *Editor) dropPreviews() {
-	for _, p := range e.previews {
+	for _, p := range e.preview.cache {
 		if p != nil && p.Doc != nil && p.Doc.syntax != nil && p.Doc.ID == 0 {
 			p.Doc.syntax.Close()
 		}
 	}
 
-	e.previews = nil
-	e.previewGen++
+	e.preview.cache = nil
+	e.preview.gen++
 }
 
 // retarget binds a document to the new path of its file.

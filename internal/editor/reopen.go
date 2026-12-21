@@ -28,9 +28,9 @@ func init() {
 // with the selection it had.
 func reopenBuffer(cx *Context) {
 	e := cx.Editor
-	for len(e.closed) > 0 {
-		last := e.closed[len(e.closed)-1]
-		e.closed = e.closed[:len(e.closed)-1]
+	for len(e.session.closed) > 0 {
+		last := e.session.closed[len(e.session.closed)-1]
+		e.session.closed = e.session.closed[:len(e.session.closed)-1]
 		if _, open := e.DocumentByPath(last.path); open {
 			continue
 		}

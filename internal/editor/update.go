@@ -20,7 +20,7 @@ func init() {
 // once a day, and says so in the statusline. A development build asks
 // nothing.
 func (e *Editor) CheckUpdate() {
-	current, cacheDir := e.Version, e.stateDir
+	current, cacheDir := e.Version, e.session.dir
 	e.queueJob(context.Background(), func(ctx context.Context, emit func(JobResult)) {
 		latest, newer, err := update.Check(ctx, cacheDir, current)
 		emit(func(e *Editor) {

@@ -48,7 +48,7 @@ func previewKey(path string, diff bool) string {
 // Preview returns the cached preview of a file, ok is false while it is
 // not prepared yet.
 func (e *Editor) Preview(path string, diff bool) (*Preview, bool) {
-	p, ok := e.previews[previewKey(path, diff)]
+	p, ok := e.preview.cache[previewKey(path, diff)]
 	if !ok || p == nil {
 		return nil, false
 	}
@@ -62,7 +62,7 @@ func (e *Editor) Preview(path string, diff bool) (*Preview, bool) {
 // editor thread, a slow host must not hold up drawing.
 func (e *Editor) PreparePreview(path string, diff bool) {
 	key := previewKey(path, diff)
-	if p, ok := e.previews[key]; ok {
+	if p, ok := e.preview.cache[key]; ok {
 		if p != nil && p.plain {
 			p.plain = false
 			if p.Doc.Text().Len() < asyncParseThreshold {
@@ -73,19 +73,19 @@ func (e *Editor) PreparePreview(path string, diff bool) {
 		return
 	}
 
-	if e.previews == nil {
-		e.previews = map[string]*Preview{}
+	if e.preview.cache == nil {
+		e.preview.cache = map[string]*Preview{}
 	}
 
 	open, isOpen := e.DocumentByPath(path)
 	if isOpen && !diff {
-		e.previews[key] = &Preview{Doc: open}
+		e.preview.cache[key] = &Preview{Doc: open}
 
 		return
 	}
 
-	e.previews[key] = nil
-	gen := e.previewGen
+	e.preview.cache[key] = nil
+	gen := e.preview.gen
 	h, abs := e.Host, e.absPath(path)
 	opts := walkOptions(e)
 	current := ""
@@ -103,7 +103,7 @@ func (e *Editor) PreparePreview(path string, diff bool) {
 		}
 
 		emit(func(e *Editor) {
-			if e.previewGen != gen {
+			if e.preview.gen != gen {
 				return
 			}
 
@@ -111,7 +111,7 @@ func (e *Editor) PreparePreview(path string, diff bool) {
 				p.Doc = e.previewDocument(h, abs, text, diff)
 			}
 
-			e.previews[key] = p
+			e.preview.cache[key] = p
 		})
 	})
 }

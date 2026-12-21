@@ -52,21 +52,21 @@ func (e *Editor) runInteractive(cmd string) error {
 			return cmdError("this remote host cannot run interactive programs")
 		}
 
-		e.exec = &ExecRequest{Argv: argv}
+		e.ask.exec = &ExecRequest{Argv: argv}
 
 		return nil
 	}
 
 	shell := e.shellCommand()
-	e.exec = &ExecRequest{Argv: append(append([]string{}, shell.argv...), cmd), Dir: shell.dir}
+	e.ask.exec = &ExecRequest{Argv: append(append([]string{}, shell.argv...), cmd), Dir: shell.dir}
 
 	return nil
 }
 
 // TakeExec returns and clears a pending program for the terminal.
 func (e *Editor) TakeExec() *ExecRequest {
-	req := e.exec
-	e.exec = nil
+	req := e.ask.exec
+	e.ask.exec = nil
 
 	return req
 }

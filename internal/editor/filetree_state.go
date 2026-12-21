@@ -21,7 +21,7 @@ type fileTreeState struct {
 func (e *Editor) fileTreeStatePath() string {
 	sum := sha256.Sum256([]byte(e.Host.Name() + e.WorkingDir()))
 
-	return filepath.Join(e.stateDir, "file-tree", hex.EncodeToString(sum[:16])+".json")
+	return filepath.Join(e.session.dir, "file-tree", hex.EncodeToString(sum[:16])+".json")
 }
 
 // saveFileTree records whether the tree is shown and the directories it

@@ -39,7 +39,7 @@ func init() {
 				return err
 			}
 
-			cx.Editor.quit = true
+			cx.Editor.ask.quit = true
 
 			return nil
 		}},

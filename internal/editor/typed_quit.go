@@ -46,7 +46,7 @@ func cquit(e *Editor, args []string) error {
 	}
 
 	e.ExitCode = code
-	e.quit = true
+	e.ask.quit = true
 
 	return nil
 }

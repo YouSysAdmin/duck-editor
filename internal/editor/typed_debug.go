@@ -20,7 +20,7 @@ func init() {
 		}},
 		typedCommand{names: []string{"noop"}, doc: "Does nothing", run: func(*Context, []string) error { return nil }},
 		typedCommand{names: []string{"redraw"}, doc: "Clear and re-render the whole UI", run: func(cx *Context, _ []string) error {
-			cx.Editor.redraw = true
+			cx.Editor.ask.redraw = true
 
 			return nil
 		}},

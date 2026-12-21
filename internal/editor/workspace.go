@@ -320,7 +320,7 @@ func (e *Editor) switchWorkspace(w config.Workspace) error {
 	}
 
 	e.nextWorkspace = &w
-	e.quit = true
+	e.ask.quit = true
 
 	return nil
 }

@@ -73,15 +73,7 @@ type Editor struct {
 
 	shell shellState
 
-	// hostDown is set while the remote workspace host is unreachable.
-	// remoteDiskCheck is set while remote files are checked for
-	// changes in the background.
-	hostDown        bool
-	remoteDiskCheck bool
-
-	// forwards maps a remote loopback address to the local one that
-	// reaches it through the agent.
-	forwards map[string]string
+	remote remoteState
 
 	// openURL opens a URL in the browser, the system opener when nil.
 	openURL func(ctx context.Context, target string) error
@@ -141,30 +133,16 @@ type Editor struct {
 	jobs   []QueuedJob
 	events chan JobResult
 
-	// previews caches the picker previews by path, previewGen drops the
-	// ones loaded for an older picker.
-	previews   map[string]*Preview
-	previewGen int
-
+	preview   previewState
 	lsp       lspState
 	clipboard clipboard.Provider
+	macro     macroState
 
-	// clipboardWrites queues OSC 52 texts for the UI.
-	clipboardWrites []string
-	macro           macroState
+	// ask holds what the editor wants from the UI after this key.
+	ask uiRequests
 
-	// suspend asks the UI to stop the program until resumed.
-	suspend bool
-
-	// redraw asks the UI to clear the screen and draw everything again.
-	redraw bool
-
-	// exec is a program waiting to take over the terminal.
-	exec *ExecRequest
-
-	// ConnectHost opens the hosts of :diff-host, otherHosts keeps them.
+	// ConnectHost opens the hosts of :diff-host.
 	ConnectHost HostConnector
-	otherHosts  map[string]host.Host
 
 	// Workspaces lists where :workspace can go, nil when nowhere.
 	Workspaces WorkspaceSource
@@ -223,29 +201,17 @@ type Editor struct {
 
 	// signatureCancel stops a pending signature help request.
 	signatureCancel context.CancelFunc
-	lastInsert      struct {
-		command string
-		keys    []keymap.Key
-	}
-	lastMotion func(e *Editor)
+	repeat          repeatState
 
 	// width and height are the size of the text area including the
 	// gutter.
 	width  int
 	height int
 
-	quit bool
-
-	// stateDir keeps undo histories and cursor positions between
-	// sessions, empty to keep nothing. positions caches the position file.
-	stateDir  string
-	positions map[string]savedPosition
+	session sessionState
 
 	// linked is the linked editing state of the current insert session.
 	linked linkedState
-
-	// closed lists the files of closed buffers, newest last, for reopen.
-	closed []closedBuffer
 
 	// searchHighlight is the search whose matches are marked on screen,
 	// nil when none are.
@@ -254,6 +220,72 @@ type Editor struct {
 	// gutters and gutterMinWidth cache the parsed gutters option.
 	gutters        []string
 	gutterMinWidth int
+}
+
+// remoteState tracks the hosts besides the local machine.
+type remoteState struct {
+	// down is set while the remote workspace host is unreachable.
+	down bool
+
+	// diskCheck is set while remote files are checked for changes in
+	// the background.
+	diskCheck bool
+
+	// forwards maps a remote loopback address to the local one that
+	// reaches it through the agent.
+	forwards map[string]string
+
+	// others keeps the hosts :diff-host opened, by name.
+	others map[string]host.Host
+}
+
+// previewState caches the picker previews by path, gen drops the ones
+// loaded for an older picker.
+type previewState struct {
+	cache map[string]*Preview
+	gen   int
+}
+
+// uiRequests are what the editor asks the UI to do, each taken once.
+type uiRequests struct {
+	// quit ends the program.
+	quit bool
+
+	// suspend stops the program until resumed.
+	suspend bool
+
+	// redraw clears the screen and draws everything again.
+	redraw bool
+
+	// exec is a program waiting to take over the terminal.
+	exec *ExecRequest
+
+	// clipboardWrites queues OSC 52 texts.
+	clipboardWrites []string
+}
+
+// repeatState is what the repeat commands run again.
+type repeatState struct {
+	// insert is the last insert session: the command that opened it and
+	// the keys typed.
+	insert struct {
+		command string
+		keys    []keymap.Key
+	}
+
+	// motion is the last motion that can be repeated.
+	motion func(e *Editor)
+}
+
+// sessionState is what is kept between sessions and within one.
+type sessionState struct {
+	// dir keeps undo histories and cursor positions between sessions,
+	// empty to keep nothing. positions caches the position file.
+	dir       string
+	positions map[string]savedPosition
+
+	// closed lists the files of closed buffers, newest last, for reopen.
+	closed []closedBuffer
 }
 
 // dirState is the working directory of the session.
@@ -396,7 +428,7 @@ func (e *Editor) Size() (int, int) {
 
 // ShouldQuit reports whether a quit command ran.
 func (e *Editor) ShouldQuit() bool {
-	return e.quit
+	return e.ask.quit
 }
 
 // Status returns the current message.
@@ -560,16 +592,16 @@ func (e *Editor) tabSupersedesMenu(key keymap.Key) bool {
 
 // TakeSuspend reports and clears a pending suspend request.
 func (e *Editor) TakeSuspend() bool {
-	s := e.suspend
-	e.suspend = false
+	s := e.ask.suspend
+	e.ask.suspend = false
 
 	return s
 }
 
 // TakeRedraw reports and clears a pending redraw request.
 func (e *Editor) TakeRedraw() bool {
-	r := e.redraw
-	e.redraw = false
+	r := e.ask.redraw
+	e.ask.redraw = false
 
 	return r
 }
@@ -645,7 +677,7 @@ func (e *Editor) HandleKey(key keymap.Key) {
 	case e.Mode == Insert:
 		e.Info = nil
 		e.insertMode(cx, key)
-		e.lastInsert.keys = append(e.lastInsert.keys, key)
+		e.repeat.insert.keys = append(e.repeat.insert.keys, key)
 		e.afterInsertKey(key)
 		e.afterInsertSignature(key)
 	default:
@@ -690,7 +722,7 @@ func (e *Editor) HandlePaste(text string) {
 }
 
 func (e *Editor) afterCommand() {
-	if e.quit {
+	if e.ask.quit {
 		return
 	}
 
@@ -762,21 +794,21 @@ func (e *Editor) commandMode(cx *Context, key keymap.Key) {
 }
 
 func (e *Editor) repeatLastInsert(cx *Context) {
-	if e.lastInsert.command == "" {
+	if e.repeat.insert.command == "" {
 		return
 	}
 
 	count := max(e.count, 1)
 	e.count = 0
-	keys := slices.Clone(e.lastInsert.keys)
+	keys := slices.Clone(e.repeat.insert.keys)
 	for range count {
-		e.execute(cx, e.lastInsert.command)
+		e.execute(cx, e.repeat.insert.command)
 		for _, k := range keys {
 			e.insertMode(cx, k)
 		}
 	}
 
-	e.lastInsert.keys = keys
+	e.repeat.insert.keys = keys
 }
 
 func (e *Editor) handleKeymapEvent(cx *Context, key keymap.Key) {
@@ -798,8 +830,8 @@ func (e *Editor) executeTracked(cx *Context, name string) {
 	before := e.Mode
 	e.execute(cx, name)
 	if e.Mode != before && e.Mode == Insert {
-		e.lastInsert.command = name
-		e.lastInsert.keys = nil
+		e.repeat.insert.command = name
+		e.repeat.insert.keys = nil
 	}
 }
 

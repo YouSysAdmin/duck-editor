@@ -48,7 +48,7 @@ func TestQuitLastWindowKeepsOtherChanges(t *testing.T) {
 		}
 
 		e.feed(t, keys)
-		if e.quit {
+		if e.ask.quit {
 			t.Fatalf("%s quit with b.txt modified", keys)
 		}
 	}
@@ -82,7 +82,7 @@ func TestReloadDeletedFile(t *testing.T) {
 	}
 
 	e.feed(t, ":q<ret>")
-	if e.quit {
+	if e.ask.quit {
 		t.Fatal("quit dropped the text of a deleted file")
 	}
 }

@@ -53,8 +53,8 @@ func (e *Editor) WatchHost() {
 
 func (e *Editor) hostStatusChanged(s host.Status) {
 	name := e.Host.Name()
-	wasDown := e.hostDown
-	e.hostDown = !s.Connected
+	wasDown := e.remote.down
+	e.remote.down = !s.Connected
 	switch {
 	case !s.Connected && !wasDown:
 		e.logf("%s: connection lost: %s", name, s.Err)
@@ -120,7 +120,7 @@ func (e *Editor) forwardURL(h host.Host, raw string) (string, error) {
 	}
 
 	key := h.Name() + " " + remote
-	local, ok := e.forwards[key]
+	local, ok := e.remote.forwards[key]
 	if !ok {
 		l, err := net.Listen("tcp", "127.0.0.1:0")
 		if err != nil {
@@ -129,12 +129,12 @@ func (e *Editor) forwardURL(h host.Host, raw string) (string, error) {
 
 		go relay(l, d, remote)
 
-		if e.forwards == nil {
-			e.forwards = map[string]string{}
+		if e.remote.forwards == nil {
+			e.remote.forwards = map[string]string{}
 		}
 
 		local = l.Addr().String()
-		e.forwards[key] = local
+		e.remote.forwards[key] = local
 	}
 
 	u.Host = local
