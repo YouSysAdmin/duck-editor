@@ -57,8 +57,8 @@ func parseKube(arg string) (kubeTarget, error) {
 }
 
 // editKube starts a session on the object of t.
-func editKube(t kubeTarget, lang string) error {
+func (l *launcher) editKube(t kubeTarget, lang string) error {
 	start := sessionStart{doc: editor.NewDocument("", ""), lang: lang, kube: &t}
 
-	return session(host.Local{}, "", config.WorkspaceDir(), start)
+	return l.session(host.Local{}, "", config.WorkspaceDir(), start)
 }

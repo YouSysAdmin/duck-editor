@@ -110,7 +110,7 @@ func run(args []string) error {
 
 	// The project workspaces come from where dk starts, they stay in
 	// the list after switching elsewhere.
-	projectDir = config.WorkspaceDir()
+	l := &launcher{projectDir: config.WorkspaceDir()}
 
 	// A session may end for another workspace, which opens next.
 	picker := ""
@@ -121,28 +121,42 @@ func run(args []string) error {
 		picker = "host_picker"
 	}
 
-	err := firstSession(fs.Args(), *lang, picker)
-	for err == nil && switchTo != nil {
-		w := *switchTo
-		switchTo = nil
-		err = openWorkspace(w)
+	err := l.firstSession(fs.Args(), *lang, picker)
+	for err == nil && l.next != nil {
+		w := *l.next
+		l.next = nil
+		err = l.openWorkspace(w)
 	}
 
 	return err
 }
 
-// switchTo is the workspace the last session ended for.
-var switchTo *config.Workspace
+// launcher runs the sessions of one dk process, one after another when a
+// session ends for another workspace.
+type launcher struct {
+	// projectDir is the .duck directory of the project dk started in.
+	projectDir string
+
+	// picker is the picker command the next session starts with.
+	picker string
+
+	// opened is the workspace the next session opens, nil for a place
+	// named on the command line.
+	opened *config.Workspace
+
+	// next is the workspace the last session ended for.
+	next *config.Workspace
+}
 
 // firstSession opens what the command line names.
-func firstSession(args []string, lang, picker string) error {
+func (l *launcher) firstSession(args []string, lang, picker string) error {
 	if len(args) == 1 && strings.HasPrefix(args[0], "@") {
-		w, err := findWorkspace(strings.TrimPrefix(args[0], "@"))
+		w, err := l.findWorkspace(strings.TrimPrefix(args[0], "@"))
 		if err != nil {
 			return err
 		}
 
-		return openWorkspace(w)
+		return l.openWorkspace(w)
 	}
 
 	files := make([]fileArg, 0, len(args))
@@ -157,7 +171,7 @@ func firstSession(args []string, lang, picker string) error {
 				return usageError(usage, "%v", err)
 			}
 
-			return editKube(t, lang)
+			return l.editKube(t, lang)
 		}
 
 		file, target := classifyArg(arg)
@@ -166,31 +180,21 @@ func firstSession(args []string, lang, picker string) error {
 				return usageError(usage, "a remote target opens on its own")
 			}
 
-			return editRemote(*target, lang)
+			return l.editRemote(*target, lang)
 		}
 
 		files = append(files, file)
 	}
 
-	startPicker = picker
+	l.picker = picker
 
-	return edit(files, lang)
+	return l.edit(files, lang)
 }
-
-// startPicker is the picker command the next session starts with.
-var startPicker string
-
-// openedWorkspace is the workspace the next session opens, nil for a
-// place named on the command line.
-var openedWorkspace *config.Workspace
-
-// projectDir is the .duck directory of the project dk started in.
-var projectDir string
 
 // workspaceSource reads the workspaces.yaml of the user and of the
 // project dk started in.
-func workspaceSource() ([]config.Workspace, error) {
-	return config.LoadWorkspaceFiles(config.WorkspacesPath(), projectDir)
+func (l *launcher) workspaceSource() ([]config.Workspace, error) {
+	return config.LoadWorkspaceFiles(config.WorkspacesPath(), l.projectDir)
 }
 
 // sshHosts lists the hosts of ~/.ssh/config.
@@ -204,8 +208,8 @@ func sshHosts() []string {
 }
 
 // findWorkspace looks a name up among the workspaces.
-func findWorkspace(name string) (config.Workspace, error) {
-	ws, err := workspaceSource()
+func (l *launcher) findWorkspace(name string) (config.Workspace, error) {
+	ws, err := l.workspaceSource()
 	if err != nil {
 		return config.Workspace{}, err
 	}
@@ -221,18 +225,18 @@ func findWorkspace(name string) (config.Workspace, error) {
 
 // openWorkspace opens a session in a workspace: over ssh, in a container
 // or a pod, or in a directory here.
-func openWorkspace(w config.Workspace) error {
+func (l *launcher) openWorkspace(w config.Workspace) error {
 	t, local, err := workspaceTarget(w)
 	if err != nil {
 		return err
 	}
 
-	openedWorkspace = &w
+	l.opened = &w
 	if t == nil {
-		return edit([]fileArg{{path: local}}, "")
+		return l.edit([]fileArg{{path: local}}, "")
 	}
 
-	return editRemote(*t, "")
+	return l.editRemote(*t, "")
 }
 
 // connectWorkspace opens the host of a workspace without asking for a
@@ -364,7 +368,7 @@ func agent(args []string) error {
 // reads one from stdin. A single directory becomes the working directory
 // and the file explorer opens in it, before the config loads so a
 // project .duck/ there applies.
-func edit(files []fileArg, lang string) error {
+func (l *launcher) edit(files []fileArg, lang string) error {
 	start := sessionStart{doc: editor.NewDocument("", ""), lang: lang}
 	if len(files) == 1 {
 		if info, err := os.Stat(files[0].path); err == nil && info.IsDir() {
@@ -423,7 +427,7 @@ func edit(files []fileArg, lang string) error {
 		}
 	}
 
-	return session(host.Local{}, "", config.WorkspaceDir(), start)
+	return l.session(host.Local{}, "", config.WorkspaceDir(), start)
 }
 
 // readStdin reads piped input into a scratch buffer and opens the
@@ -478,9 +482,7 @@ type openedDoc struct {
 
 // sessionPlace describes where a session works: the workspace it opened
 // through, the remote target or the local working directory.
-func sessionPlace(h host.Host, start sessionStart) config.Workspace {
-	opened := openedWorkspace
-	openedWorkspace = nil
+func sessionPlace(h host.Host, start sessionStart, opened *config.Workspace) config.Workspace {
 	switch {
 	case start.kube != nil:
 		return config.Workspace{}
@@ -504,11 +506,33 @@ func sessionPlace(h host.Host, start sessionStart) config.Workspace {
 
 // session runs the editor on h as start says. wsDir is the project .duck
 // directory.
-func session(h host.Host, workDir, wsDir string, start sessionStart) error {
+func (l *launcher) session(h host.Host, workDir, wsDir string, start sessionStart) error {
+	ed, model, err := l.newEditor(h, workDir, wsDir, start)
+	if err != nil {
+		return err
+	}
+
+	err = runProgram(model, ed, start.input)
+	ed.SaveSession()
+	ed.StopFollows()
+	ed.StopLanguageServers()
+	ed.CloseHosts()
+	l.next = ed.TakeNextWorkspace()
+	if err == nil && ed.ExitCode != 0 {
+		return exitCode(ed.ExitCode)
+	}
+
+	return err
+}
+
+// newEditor builds the editor of a session with its config, languages
+// and theme, and opens what start names.
+func (l *launcher) newEditor(h host.Host, workDir, wsDir string, start sessionStart) (*editor.Editor, app.Model, error) {
+	var none app.Model
 	doc, explore, line, col := start.doc, start.explore, start.line, start.col
 	cfg, err := config.LoadSources(editor.ConfigFiles(h, wsDir, "config.yaml")...)
 	if err != nil {
-		return err
+		return nil, none, err
 	}
 
 	if err := editor.SetLogFile(config.LogPath()); err != nil {
@@ -521,7 +545,7 @@ func session(h host.Host, workDir, wsDir string, start sessionStart) error {
 	runtimeDirs := config.RuntimeDirs()
 	langs, err := syntax.LoadLanguageFiles(editor.ConfigFiles(h, wsDir, "languages.yaml")...)
 	if err != nil {
-		return err
+		return nil, none, err
 	}
 
 	ed.SetSyntaxLoader(newSyntaxLoader(runtimeDirs, langs))
@@ -558,7 +582,7 @@ func session(h host.Host, workDir, wsDir string, start sessionStart) error {
 
 	if start.lang != "" {
 		if err := ed.SetLanguageOf(doc, start.lang); err != nil {
-			return err
+			return nil, none, err
 		}
 	}
 
@@ -577,11 +601,11 @@ func session(h host.Host, workDir, wsDir string, start sessionStart) error {
 		ed.SetError("%s", strings.Join(start.errs, ", "))
 	}
 
-	ed.Workspaces = workspaceSource
+	ed.Workspaces = l.workspaceSource
 	ed.SSHHosts = sshHosts
 	ed.WorkspacesFile = config.WorkspacesPath()
-	if projectDir != "" {
-		ed.ProjectWorkspacesFile = filepath.Join(projectDir, "workspaces.yaml")
+	if l.projectDir != "" {
+		ed.ProjectWorkspacesFile = filepath.Join(l.projectDir, "workspaces.yaml")
 	}
 
 	if wsDir != "" {
@@ -589,15 +613,16 @@ func session(h host.Host, workDir, wsDir string, start sessionStart) error {
 	}
 
 	ed.ConnectHost = connectWorkspace
-	ed.Place = sessionPlace(h, start)
+	ed.Place = sessionPlace(h, start, l.opened)
+	l.opened = nil
 	if !ed.RestoreFileTree() && ed.Config.Editor.FileTree.ShowOnStart {
 		ed.ShowFileTree()
 	}
 
 	switch {
-	case startPicker != "":
-		ed.Run(startPicker)
-		startPicker = ""
+	case l.picker != "":
+		ed.Run(l.picker)
+		l.picker = ""
 	case explore:
 		ed.Run("file_explorer_in_current_directory")
 	case start.kube != nil:
@@ -606,14 +631,22 @@ func session(h host.Host, workDir, wsDir string, start sessionStart) error {
 
 	ed.WatchFiles()
 	ed.WatchHost()
-	var opts []tea.ProgramOption
-	if start.input != nil {
-		defer func() { _ = start.input.Close() }()
 
-		opts = append(opts, tea.WithInput(start.input))
+	return ed, model, nil
+}
+
+// runProgram runs the UI until it ends, reading keys from input when
+// the standard input held the text. After a panic of the UI the unsaved
+// buffers are kept in the recovery directory.
+func runProgram(model app.Model, ed *editor.Editor, input *os.File) error {
+	var opts []tea.ProgramOption
+	if input != nil {
+		defer func() { _ = input.Close() }()
+
+		opts = append(opts, tea.WithInput(input))
 	}
 
-	_, err = tea.NewProgram(model, opts...).Run()
+	_, err := tea.NewProgram(model, opts...).Run()
 	if errors.Is(err, tea.ErrProgramPanic) {
 		// The terminal is restored, keep what was not saved yet.
 		saved, rerr := ed.SaveRecovery(config.RecoveryDir())
@@ -624,15 +657,6 @@ func session(h host.Host, workDir, wsDir string, start sessionStart) error {
 		if rerr != nil {
 			fmt.Fprintf(os.Stderr, "keeping unsaved buffers: %v\n", rerr)
 		}
-	}
-
-	ed.SaveSession()
-	ed.StopFollows()
-	ed.StopLanguageServers()
-	ed.CloseHosts()
-	switchTo = ed.TakeNextWorkspace()
-	if err == nil && ed.ExitCode != 0 {
-		return exitCode(ed.ExitCode)
 	}
 
 	return err

@@ -223,7 +223,7 @@ func remoteEnvMode() (string, error) {
 // editRemote connects to the machine of target and runs the editor
 // there: files, searches, git, shell commands and language servers live
 // on the remote side, the editor itself and its config stay here.
-func editRemote(target remoteTarget, lang string) error {
+func (l *launcher) editRemote(target remoteTarget, lang string) error {
 	envMode, err := remoteEnvMode()
 	if err != nil {
 		return err
@@ -258,7 +258,7 @@ func editRemote(target remoteTarget, lang string) error {
 	if err == nil && info.IsDir() {
 		start := sessionStart{doc: editor.NewDocument("", ""), explore: true, lang: lang, place: target.workspace(path)}
 
-		return session(r, path, editor.FindWorkspaceConfig(r, path), start)
+		return l.session(r, path, editor.FindWorkspaceConfig(r, path), start)
 	}
 
 	dir := filepath.Dir(path)
@@ -269,7 +269,7 @@ func editRemote(target remoteTarget, lang string) error {
 		start.doc = doc
 	}
 
-	return session(r, dir, editor.FindWorkspaceConfig(r, dir), start)
+	return l.session(r, dir, editor.FindWorkspaceConfig(r, dir), start)
 }
 
 // uploadProgress prints an agent upload on one terminal line.
