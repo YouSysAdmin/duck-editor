@@ -1,6 +1,7 @@
 package editor
 
 import (
+	"cmp"
 	"context"
 	"strings"
 
@@ -131,22 +132,28 @@ func (e *Editor) deleteFile() error {
 			return
 		}
 
-		ctx, cancel := context.WithTimeout(context.Background(), shellTimeout)
-		defer cancel()
-
 		cmd := host.Command{Name: "rm", Args: []string{"-f", "--", path}}
 		if asRoot {
 			cmd = host.Command{Name: sudoCommand, Args: append([]string{"-n", cmd.Name}, cmd.Args...)}
 		}
 
-		if _, stderr, err := h.Run(ctx, cmd); err != nil {
-			cx.Editor.SetError("delete %s: %s", path, strings.TrimSpace(string(stderr)))
+		// The host may be slow or gone, the editor does not wait for it.
+		cx.Editor.queueJob(context.Background(), func(ctx context.Context, emit func(JobResult)) {
+			ctx, cancel := context.WithTimeout(ctx, shellTimeout)
+			defer cancel()
 
-			return
-		}
+			_, stderr, err := h.Run(ctx, cmd)
+			emit(func(e *Editor) {
+				if err != nil {
+					e.SetError("delete %s: %s", path, cmp.Or(strings.TrimSpace(string(stderr)), err.Error()))
 
-		_ = cx.Editor.CloseDocument(docID, true)
-		cx.Editor.SetStatus("deleted %s", path)
+					return
+				}
+
+				_ = e.CloseDocument(docID, true)
+				e.SetStatus("deleted %s", path)
+			})
+		})
 	}
 
 	return nil

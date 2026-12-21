@@ -356,6 +356,11 @@ func TestUniqRetabDeleteFile(t *testing.T) {
 
 	e.runTyped(&Context{Editor: e}, "delete-file")
 	e.feed(t, "y")
+	if e.Docs[doc.ID] == nil {
+		t.Fatal("the buffer closed before the file was deleted")
+	}
+
+	runJobs(e)
 	if _, err := os.Stat(path); !os.IsNotExist(err) || e.Docs[doc.ID] != nil {
 		t.Fatalf("file still there %v, buffer open %v", err, e.Docs[doc.ID] != nil)
 	}
