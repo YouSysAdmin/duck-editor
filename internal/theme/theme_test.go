@@ -249,3 +249,32 @@ func TestEveryBuiltinTheme(t *testing.T) {
 		t.Fatal("the terminal theme should keep the terminal background")
 	}
 }
+
+// TestHighlightedTextVisible checks that no syntax color disappears in a
+// selection, a search match or a highlighted line, and that the cursor does
+// not take its colors from the selection under it.
+func TestHighlightedTextVisible(t *testing.T) {
+	t.Parallel()
+
+	l := NewLoader(nil)
+	for _, name := range BuiltinNames() {
+		th, err := l.Load(name)
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+
+		for _, over := range []string{"ui.selection", "ui.selection.primary", "ui.highlight", "ui.highlight.search"} {
+			for _, scope := range []string{"comment", "punctuation", "keyword", "string", "variable", "ui.virtual.whitespace"} {
+				if s := th.Get(scope).Patch(th.Get(over)); s.Fg == s.Bg {
+					t.Errorf("%s: %s is invisible in %s", name, scope, over)
+				}
+			}
+		}
+
+		for _, scope := range []string{"ui.cursor", "ui.cursor.primary"} {
+			if c := th.Get(scope); c.Fg == nil || c.Bg == nil {
+				t.Errorf("%s: %s takes a color from the text under it", name, scope)
+			}
+		}
+	}
+}

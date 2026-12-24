@@ -8,13 +8,21 @@ inherits: default
 
 # Without shades of the background, cursors, mode names and the focused
 # entry use reversed or plain terminal colors.
-ui.cursor: { modifiers: [reversed] }
-ui.cursor.primary: { modifiers: [reversed] }
+# The cursor names both colors, it would reverse the selection under it
+# otherwise.
+ui.cursor: { fg: default, bg: default, modifiers: [reversed] }
+ui.cursor.primary: { fg: default, bg: default, modifiers: [reversed] }
 ui.statusline.normal: { fg: "0", bg: "5", modifiers: [bold] }
 ui.statusline.insert: { fg: "0", bg: "2", modifiers: [bold] }
 ui.statusline.select: { fg: "0", bg: "4", modifiers: [bold] }
 ui.text.focus: { modifiers: [reversed, bold] }
 ui.menu.selected: { modifiers: [reversed, bold] }
+# Comments and punctuation have the color 8 too, so a background of it sets
+# the text color as well.
+ui.selection: { fg: "15", bg: "8" }
+ui.selection.primary: { fg: "15", bg: "8" }
+ui.highlight: { fg: "15", bg: "8", modifiers: [bold] }
+ui.highlight.search: { fg: "0", bg: "3", modifiers: [bold] }
 ui.virtual.ruler: { bg: "8" }
 ui.virtual.indent-guide: "8"
 ui.cursorline.primary: { modifiers: [underlined] }
