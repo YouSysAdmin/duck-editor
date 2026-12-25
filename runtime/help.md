@@ -124,7 +124,7 @@ reloads by itself, with your own edits in it you get a warning instead.
 ## Remote machines
 
 `dk host:path` or `dk ssh://[user@]host[:port]/path` (or `ssh://[user@]host[:port]:~/path`) edits on another machine, `dk docker://[user@]container/path` in a running container
-such as a dev container, `dk kubectl://pod/path?namespace=ns&container=c&context=ctx` in a pod. The editor, your config and themes stay here,
+such as a dev container, `dk k8s://pod/name:/path?ns=name&container=c&context=ctx` in a pod. The editor, your config and themes stay here,
 files, search, git, shell commands and language servers run there, in a small agent started over ssh, docker exec or kubectl exec. Your
 ssh config, keys and agent apply. The first connection installs the agent into `~/.cache/duck/agent` on the other side. Commands there see
 the PATH of a login shell added to their own. Without a path the session starts where the agent does, the home directory over ssh and the
@@ -162,7 +162,7 @@ or `space H`.
 `:dh host [path]` compares the buffer with the same file on a workspace or ssh host, the diff opens in a split.
 
 `:kedit deploy/api [-n ns]` edits a Kubernetes object, a save shows `kubectl diff` and replaces the object after a `y`. A secret opens
-with its data decoded as `stringData`. `dk k8s://deploy/api?ns=name` starts with one. `:b64e` and `:b64d` encode and decode the selections as base64.
+with its data decoded as `stringData`. `dk k8s://deploy/api?ns=name` starts with one, a `:/path` after the name of a pod opens its files instead. `:b64e` and `:b64d` encode and decode the selections as base64.
 
 ## Checks and secrets
 

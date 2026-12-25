@@ -1,7 +1,6 @@
 package main
 
 import (
-	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -38,6 +37,10 @@ type remoteTarget struct {
 	context   string
 	container string
 
+	// kubeconfig is the kubectl config file on this machine, the default
+	// one when empty.
+	kubeconfig string
+
 	// path is absolute, starts with ~ for the home directory, is
 	// relative to the directory the agent starts in, or is empty for
 	// that directory itself.
@@ -51,7 +54,7 @@ func (t remoteTarget) workspace(path string) config.Workspace {
 	case "docker":
 		w.Docker = t.dest
 	case "kubectl":
-		w.Kubectl = t.dest
+		w.Kubectl, w.Kubeconfig = t.dest, t.kubeconfig
 	default:
 		w.Host = t.dest
 		w.Port, _ = strconv.Atoi(t.port)
@@ -61,11 +64,10 @@ func (t remoteTarget) workspace(path string) config.Workspace {
 }
 
 // parseRemote recognizes ssh://[user@]host[:port]/path,
-// ssh://[user@]host[:port]:path, docker://[user@]container/path,
-// kubectl://pod/path?namespace=ns&container=c&context=ctx and the scp
-// style [user@]host:path. The scp style applies only when no local file
-// is named by the argument or the part before the colon, and that part
-// holds no slash.
+// ssh://[user@]host[:port]:path, docker://[user@]container/path
+// and the scp style [user@]host:path. The scp style applies only when no
+// local file is named by the argument or the part before the colon, and
+// that part holds no slash. The files of a pod are read by parseKube.
 func parseRemote(arg string) (remoteTarget, bool) {
 	if base, path, ok := sshColonPath(arg); ok {
 		t, ok := parseRemoteURL("ssh", base)
@@ -74,7 +76,7 @@ func parseRemote(arg string) (remoteTarget, bool) {
 		return t, ok
 	}
 
-	for _, kind := range []string{"ssh", "docker", "kubectl"} {
+	for _, kind := range []string{"ssh", "docker"} {
 		if strings.HasPrefix(arg, kind+"://") {
 			return parseRemoteURL(kind, arg)
 		}
@@ -162,10 +164,6 @@ func parseRemoteURL(kind, arg string) (remoteTarget, bool) {
 		t.path = "~" + rest
 	}
 
-	q := u.Query()
-	// ns is the short form of namespace, as in a k8s:// URL.
-	t.namespace, t.context, t.container = cmp.Or(q.Get("namespace"), q.Get("ns")), q.Get("context"), q.Get("container")
-
 	return t, true
 }
 
@@ -190,6 +188,7 @@ func (t remoteTarget) connect(envMode string, progress host.ProgressFunc) *host.
 			Namespace:    t.namespace,
 			Context:      t.context,
 			Container:    t.container,
+			Kubeconfig:   t.kubeconfig,
 			AgentOptions: ao,
 		})
 	}

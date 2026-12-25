@@ -33,12 +33,6 @@ func TestParseRemote(t *testing.T) {
 		{"ssh://box:2222", remoteTarget{kind: "ssh", dest: "box", port: "2222"}, true},
 		{"docker://app", remoteTarget{kind: "docker", dest: "app"}, true},
 		{"docker://node@app/workspaces/web", remoteTarget{kind: "docker", dest: "app", user: "node", path: "/workspaces/web"}, true},
-		{
-			"kubectl://api-7f9/srv?namespace=prod&container=app&context=eu",
-			remoteTarget{kind: "kubectl", dest: "api-7f9", path: "/srv", namespace: "prod", container: "app", context: "eu"},
-			true,
-		},
-		{"kubectl://api-7f9/srv?ns=prod", remoteTarget{kind: "kubectl", dest: "api-7f9", path: "/srv", namespace: "prod"}, true},
 		{"main.go", remoteTarget{}, false},
 		{"dir/a:b", remoteTarget{}, false},
 		{":x", remoteTarget{}, false},
@@ -140,7 +134,7 @@ func TestTargetWorkspace(t *testing.T) {
 	for _, want := range []remoteTarget{
 		{kind: "ssh", dest: "10.0.0.1", port: "2222", user: "deploy", identity: "/k", path: "/srv"},
 		{kind: "docker", dest: "app", user: "dev", path: "/srv"},
-		{kind: "kubectl", dest: "api-1", namespace: "prod", context: "c", container: "web", path: "/app"},
+		{kind: "kubectl", dest: "api-1", namespace: "prod", context: "c", container: "web", kubeconfig: "/kc", path: "/app"},
 	} {
 		w := want.workspace(want.path)
 		w.Name = "x"

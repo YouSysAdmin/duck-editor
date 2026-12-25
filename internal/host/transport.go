@@ -162,23 +162,48 @@ type KubectlOptions struct {
 	// Container picks one container of the pod, the default one when
 	// empty.
 	Container string
+
+	// Kubeconfig is the kubectl config file, the default one when empty.
+	Kubeconfig string
 	AgentOptions
 }
 
 // NewKubectl returns a host that is a running pod, reached with kubectl
-// exec. The host is named kubectl://pod.
+// exec. The host is named by PodURL without a path.
 func NewKubectl(pod string, opts KubectlOptions) *Remote {
-	name := "kubectl://"
-	if opts.Namespace != "" {
-		name += opts.Namespace + "/"
+	return newCommandRemote("kubectl "+pod, PodURL(pod, "", opts), kubectlArgv(pod, opts), opts.AgentOptions)
+}
+
+// PodURL names a pod as k8s://pod/name:path, or without the colon when
+// path is empty. The query holds the options that tell the pod and its
+// container apart from others of the same name.
+func PodURL(pod, path string, opts KubectlOptions) string {
+	name := "k8s://pod/" + pod
+	if path != "" {
+		name += ":" + path
 	}
 
-	return newCommandRemote("kubectl "+pod, name+pod, kubectlArgv(pod, opts), opts.AgentOptions)
+	var query []string
+	for _, o := range [][2]string{{"ns", opts.Namespace}, {"context", opts.Context}, {"container", opts.Container}, {"kubeconfig", opts.Kubeconfig}} {
+		if o[1] != "" {
+			query = append(query, o[0]+"="+o[1])
+		}
+	}
+
+	if len(query) > 0 {
+		name += "?" + strings.Join(query, "&")
+	}
+
+	return name
 }
 
 func kubectlArgv(pod string, opts KubectlOptions) argvFunc {
 	return func(mode execMode, script string) []string {
 		args := []string{"kubectl", "exec", execInput(mode)}
+		if opts.Kubeconfig != "" {
+			args = append(args, "--kubeconfig", opts.Kubeconfig)
+		}
+
 		if opts.Context != "" {
 			args = append(args, "--context", opts.Context)
 		}

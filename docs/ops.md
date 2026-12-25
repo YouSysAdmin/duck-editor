@@ -167,7 +167,9 @@ the next start.
 into a YAML buffer, kubectl options such as `-n`, `--context` and
 `--kubeconfig` pass through. From the shell `dk k8s://deploy/api?ns=prod`
 starts the editor on the object right away, `namespace` is the long form
-of `ns`, `context` and `kubeconfig` are the other query keys. `:w` sends the buffer to `kubectl diff`,
+of `ns`, `context` and `kubeconfig` are the other query keys. A colon after the name
+of a pod, `dk k8s://pod/api-7f9c:/srv`, opens its files instead, see
+[Remote editing](remote.md). `:w` sends the buffer to `kubectl diff`,
 shows the diff in a popup and asks `replace deploy/api in the cluster
 with these changes? y/n`. After a `y` the object is replaced with
 `kubectl replace`, then loaded again so the buffer carries the new

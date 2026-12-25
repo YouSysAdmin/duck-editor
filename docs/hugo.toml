@@ -178,7 +178,7 @@ lines = [
   "# a running container",
   "dk docker://web/workspaces/app",
   "# a pod",
-  "dk kubectl://api-7f9c/srv?namespace=prod&container=app",
+  "dk k8s://pod/api-7f9c:/srv?ns=prod&container=app",
 ]
 link = "remote/"
 link_label = "Remote editing"

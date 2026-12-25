@@ -17,13 +17,20 @@ dk ssh://deploy@10.0.0.5:~/proj         # host:path after the scheme too, ~ is t
 dk ssh://deploy@10.0.0.5:2222:~/proj    # the port, then the path
 dk docker://web/workspaces/app          # a running container
 dk docker://node@web                    # as another user, in the container's working directory
-dk kubectl://api-7f9c/srv?namespace=prod&container=app&context=eu
+dk k8s://pod/api-7f9c:/srv?ns=prod&container=app&context=eu
 ```
 
 After `ssh://` the path follows the host either after a slash, as in a URL
 (`/~/proj` for the home directory), or after a colon, scp style, so `~` and
 relative paths need no leading slash. Digits right after the host are the
 port, a colon behind them starts the path.
+
+The path in a pod follows its name after a colon, `k8s://pod/api-7f9c:` starts
+in the working directory of the container. Without the colon
+`k8s://pod/api-7f9c` is the pod object itself as YAML, like any other
+`k8s://kind/name`, see [Ops tools](ops.md#kubernetes-objects). Both forms take
+`ns` (or `namespace`), `context` and `kubeconfig`, `container` picks a container
+of the pod for its files.
 
 A directory opens the file explorer in it, a file opens the file. Without a
 path the session starts where the other side starts: the home directory
@@ -75,7 +82,7 @@ app:
   path: /srv
 api:
   kubectl: api-7d9f
-  namespace: prod
+  namespace: prod # context, container and kubeconfig are the other keys
   path: /app
 ```
 

@@ -33,12 +33,14 @@ type Workspace struct {
 	Identity string `yaml:"identity"`
 
 	// Docker names a running container, Kubectl a pod with the other
-	// fields choosing its namespace, context and container.
-	Docker    string `yaml:"docker"`
-	Kubectl   string `yaml:"kubectl"`
-	Namespace string `yaml:"namespace"`
-	Context   string `yaml:"context"`
-	Container string `yaml:"container"`
+	// fields choosing its namespace, context, container and the kubectl
+	// config file.
+	Docker     string `yaml:"docker"`
+	Kubectl    string `yaml:"kubectl"`
+	Namespace  string `yaml:"namespace"`
+	Context    string `yaml:"context"`
+	Container  string `yaml:"container"`
+	Kubeconfig string `yaml:"kubeconfig"`
 
 	// Path is the working directory, the home directory or the start
 	// directory of the container when empty. A relative local path in a
@@ -58,7 +60,9 @@ func (w Workspace) Where() string {
 	case w.Docker != "":
 		return "docker://" + w.Docker + w.Path
 	case w.Kubectl != "":
-		return "kubectl://" + w.Kubectl + w.Path
+		return host.PodURL(w.Kubectl, w.Path, host.KubectlOptions{
+			Namespace: w.Namespace, Context: w.Context, Container: w.Container, Kubeconfig: w.Kubeconfig,
+		})
 	case w.Host != "":
 		dest := w.Host
 		if w.User != "" {
@@ -188,7 +192,7 @@ func AddWorkspace(path string, w Workspace) error {
 		{"description", w.Description},
 		{"host", w.Host}, {"port", portString(w.Port)}, {"user", w.User}, {"identity", w.Identity},
 		{"docker", w.Docker}, {"kubectl", w.Kubectl},
-		{"namespace", w.Namespace}, {"context", w.Context}, {"container", w.Container},
+		{"namespace", w.Namespace}, {"context", w.Context}, {"container", w.Container}, {"kubeconfig", w.Kubeconfig},
 		{"path", w.Path},
 	} {
 		if f[1] != "" {

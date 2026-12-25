@@ -41,7 +41,7 @@ curl -fsSL https://raw.githubusercontent.com/YouSysAdmin/duck-editor/master/inst
   line.
 
 - **Remote editing.** `dk host:path` edits on another machine over ssh,
-  `dk docker://container/path` inside a container, `dk kubectl://pod/path`
+  `dk docker://container/path` inside a container, `dk k8s://pod/name:/path`
   inside a pod. The editor and your config stay local, files, git and
   language servers run on the other side. Typing never waits for the network
   and a dropped connection comes back by itself.

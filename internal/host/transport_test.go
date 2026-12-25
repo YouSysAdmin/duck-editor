@@ -26,8 +26,8 @@ func TestTransportCommandLines(t *testing.T) {
 		},
 		{
 			"kubectl",
-			kubectlArgv("api", KubectlOptions{Context: "eu", Namespace: "prod", Container: "web"}),
-			[]string{"kubectl", "exec", "-i", "--context", "eu", "-n", "prod", "-c", "web", "api", "--", "sh", "-c", "echo 'hi'"},
+			kubectlArgv("api", KubectlOptions{Context: "eu", Namespace: "prod", Container: "web", Kubeconfig: "/kc"}),
+			[]string{"kubectl", "exec", "-i", "--kubeconfig", "/kc", "--context", "eu", "-n", "prod", "-c", "web", "api", "--", "sh", "-c", "echo 'hi'"},
 		},
 	}
 	for _, tt := range tests {
@@ -56,6 +56,18 @@ func TestStartScriptPassesAgentArgs(t *testing.T) {
 	d := &commandDialer{ids: map[string]fileID{}, agentArgs: []string{"-env", "login"}}
 	if script := d.startScript(); !strings.Contains(script, `exec "$p" agent '-env' 'login'; fi`) {
 		t.Fatalf("start script:\n%s", script)
+	}
+}
+
+func TestPodURL(t *testing.T) {
+	t.Parallel()
+
+	if got := NewKubectl("api", KubectlOptions{Namespace: "prod", Context: "eu"}).Name(); got != "k8s://pod/api?ns=prod&context=eu" {
+		t.Errorf("host name %s", got)
+	}
+
+	if got := PodURL("api", "/srv", KubectlOptions{Container: "web"}); got != "k8s://pod/api:/srv?container=web" {
+		t.Errorf("pod with a path %s", got)
 	}
 }
 

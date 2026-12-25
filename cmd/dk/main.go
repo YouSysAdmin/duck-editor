@@ -73,8 +73,9 @@ const usage = `usage:
   dk -w                     start with the workspace picker
   dk -H                     start with the picker of the hosts of ~/.ssh/config
   dk host:path              edit on another machine over ssh, also ssh://[user@]host[:port]/path
-  dk docker://ctr/path      edit in a running container, kubectl://pod/path for a pod
+  dk docker://ctr/path      edit in a running container
   dk k8s://deploy/api       edit a Kubernetes object as :kedit does, ?ns=name&context=ctx
+  dk k8s://pod/name:/path   edit the files of a pod, also ?container=c
   dk export <what>          copy the built in theme, config, queries or a language entry to edit
   dk grammar <command>      fetch, build or check tree-sitter grammars
   dk update [-check]        install the latest release, or only tell whether there is one
@@ -161,17 +162,21 @@ func (l *launcher) firstSession(args []string, lang, picker string) error {
 
 	files := make([]fileArg, 0, len(args))
 	for _, arg := range args {
-		if strings.HasPrefix(arg, "k8s://") {
+		if strings.HasPrefix(arg, kubeScheme) {
 			if len(args) > 1 {
-				return usageError(usage, "a Kubernetes object opens on its own")
+				return usageError(usage, "a k8s:// target opens on its own")
 			}
 
-			t, err := parseKube(arg)
+			object, files, err := parseKube(arg)
 			if err != nil {
 				return usageError(usage, "%v", err)
 			}
 
-			return l.editKube(t, lang)
+			if files != nil {
+				return l.editRemote(*files, lang)
+			}
+
+			return l.editKube(object, lang)
 		}
 
 		file, target := classifyArg(arg)
@@ -276,7 +281,7 @@ func workspaceTarget(w config.Workspace) (*remoteTarget, string, error) {
 	case w.Docker != "":
 		t.kind, t.dest = "docker", w.Docker
 	case w.Kubectl != "":
-		t.kind, t.dest = "kubectl", w.Kubectl
+		t.kind, t.dest, t.kubeconfig = "kubectl", w.Kubectl, expand(w.Kubeconfig)
 	case w.Host != "":
 		t.kind, t.dest, t.identity = "ssh", w.Host, expand(w.Identity)
 		if w.Port > 0 {
