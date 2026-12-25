@@ -155,9 +155,14 @@
 <text x="32.8" y="497.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 27</text>
 <text x="66.4" y="497.5" fill="#7f849c" textLength="907.2" lengthAdjust="spacingAndGlyphs">└────────────────────────────────────────────────────┘└────────────────────────────────────────────────────┘</text>
 <text x="32.8" y="515.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 28</text>
+<text x="108.4" y="515.5" fill="#fab387" textLength="92.4" lengthAdjust="spacingAndGlyphs">callTimeout</text>
+<text x="209.2" y="515.5" fill="#89dceb" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
+<text x="226.0" y="515.5" fill="#fab387" textLength="16.8" lengthAdjust="spacingAndGlyphs">30</text>
+<text x="251.2" y="515.5" fill="#89dceb" textLength="8.4" lengthAdjust="spacingAndGlyphs">*</text>
+<text x="268.0" y="515.5" fill="#f9e2af" font-style="italic" textLength="33.6" lengthAdjust="spacingAndGlyphs">time</text>
+<text x="301.6" y="515.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
+<text x="310.0" y="515.5" fill="#fab387" textLength="50.4" lengthAdjust="spacingAndGlyphs">Second</text>
 <text x="32.8" y="533.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs"> 29</text>
-<text x="74.8" y="533.5" fill="#cba6f7" textLength="42.0" lengthAdjust="spacingAndGlyphs">const</text>
-<text x="125.2" y="533.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
 <rect x="16.0" y="538.0" width="1008.5" height="18.5" fill="#181825"/>
 <text x="24.4" y="551.5" fill="#bac2de" font-weight="bold" textLength="25.2" lengthAdjust="spacingAndGlyphs">NOR</text>
 <text x="49.6" y="551.5" fill="#bac2de" textLength="974.4" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go                                                                                      1:1 </text>

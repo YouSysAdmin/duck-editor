@@ -4,38 +4,37 @@
 <rect x="16.0" y="16.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="16.0" y="29.5" fill="#b4befe" font-weight="bold" textLength="252.0" lengthAdjust="spacingAndGlyphs"> duck-editor                  </text>
 <text x="268.0" y="29.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="29.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">194</text>
+<text x="293.2" y="29.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">184</text>
 <rect x="16.0" y="34.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="24.4" y="47.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">▸ </text>
 <text x="41.2" y="47.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">docs</text>
-<text x="242.8" y="47.5" fill="#89b4fa" textLength="25.2" lengthAdjust="spacingAndGlyphs"> ~ </text>
 <text x="268.0" y="47.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="47.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">195</text>
+<text x="293.2" y="47.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">185</text>
 <text x="368.8" y="47.5" fill="#cba6f7" textLength="50.4" lengthAdjust="spacingAndGlyphs">return</text>
-<text x="427.6" y="47.5" fill="#fab387" textLength="25.2" lengthAdjust="spacingAndGlyphs">nil</text>
+<text x="427.6" y="47.5" fill="#f38ba8" textLength="25.2" lengthAdjust="spacingAndGlyphs">nil</text>
 <rect x="16.0" y="52.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="24.4" y="65.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">▸ </text>
 <text x="41.2" y="65.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">hack</text>
 <text x="268.0" y="65.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="65.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">196</text>
+<text x="293.2" y="65.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">186</text>
 <text x="335.2" y="65.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
 <rect x="16.0" y="70.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="24.4" y="83.5" fill="#7f849c" textLength="16.8" lengthAdjust="spacingAndGlyphs">▾ </text>
 <text x="41.2" y="83.5" fill="#89b4fa" textLength="67.2" lengthAdjust="spacingAndGlyphs">internal</text>
 <text x="268.0" y="83.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="83.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">197</text>
+<text x="293.2" y="83.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">187</text>
 <rect x="16.0" y="88.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="24.4" y="101.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
 <text x="58.0" y="101.5" fill="#89b4fa" textLength="25.2" lengthAdjust="spacingAndGlyphs">app</text>
 <text x="268.0" y="101.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="101.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">198</text>
+<text x="293.2" y="101.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">188</text>
 <text x="335.2" y="101.5" fill="#9399b2" font-style="italic" textLength="571.2" lengthAdjust="spacingAndGlyphs">// read delivers responses until the connection ends, then drops it.</text>
 <rect x="16.0" y="106.0" width="252.5" height="18.5" fill="#181825"/>
 <rect x="335.2" y="106.0" width="176.9" height="18.5" fill="#45475a"/>
 <text x="24.4" y="119.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
 <text x="58.0" y="119.5" fill="#89b4fa" textLength="84.0" lengthAdjust="spacingAndGlyphs">atomicfile</text>
 <text x="268.0" y="119.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="119.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">199</text>
+<text x="293.2" y="119.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">189</text>
 <text x="335.2" y="119.5" fill="#cba6f7" font-weight="bold" textLength="33.6" lengthAdjust="spacingAndGlyphs">func</text>
 <text x="377.2" y="119.5" fill="#9399b2" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
 <text x="385.6" y="119.5" fill="#eba0ac" font-weight="bold" font-style="italic" textLength="8.4" lengthAdjust="spacingAndGlyphs">r</text>
@@ -59,7 +58,7 @@
 <text x="24.4" y="137.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
 <text x="58.0" y="137.5" fill="#89b4fa" textLength="50.4" lengthAdjust="spacingAndGlyphs">buffer</text>
 <text x="268.0" y="137.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="137.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">200</text>
+<text x="293.2" y="137.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">190</text>
 <text x="368.8" y="137.5" fill="#cba6f7" textLength="25.2" lengthAdjust="spacingAndGlyphs">for</text>
 <text x="402.4" y="137.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
 <rect x="16.0" y="142.0" width="252.5" height="18.5" fill="#181825"/>
@@ -70,7 +69,7 @@
 <text x="24.4" y="155.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
 <text x="58.0" y="155.5" fill="#89b4fa" textLength="75.6" lengthAdjust="spacingAndGlyphs">clipboard</text>
 <text x="268.0" y="155.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="155.5" fill="#b4befe" textLength="25.2" lengthAdjust="spacingAndGlyphs">201</text>
+<text x="293.2" y="155.5" fill="#b4befe" textLength="25.2" lengthAdjust="spacingAndGlyphs">191</text>
 <text x="402.4" y="155.5" fill="#cba6f7" textLength="25.2" lengthAdjust="spacingAndGlyphs">var</text>
 <text x="427.6" y="155.5" fill="#cdd6f4" textLength="33.6" lengthAdjust="spacingAndGlyphs"> res</text>
 <text x="461.2" y="155.5" fill="#1e1e2e" textLength="8.4" lengthAdjust="spacingAndGlyphs">p</text>
@@ -83,11 +82,11 @@
 <text x="24.4" y="173.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
 <text x="58.0" y="173.5" fill="#89b4fa" textLength="58.8" lengthAdjust="spacingAndGlyphs">cmdline</text>
 <text x="268.0" y="173.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="173.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">202</text>
+<text x="293.2" y="173.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">192</text>
 <text x="402.4" y="173.5" fill="#cba6f7" font-style="italic" textLength="16.8" lengthAdjust="spacingAndGlyphs">if</text>
 <text x="419.2" y="173.5" fill="#cdd6f4" textLength="42.0" lengthAdjust="spacingAndGlyphs"> err </text>
 <text x="461.2" y="173.5" fill="#89dceb" textLength="16.8" lengthAdjust="spacingAndGlyphs">:=</text>
-<text x="478.0" y="173.5" fill="#cdd6f4" textLength="33.6" lengthAdjust="spacingAndGlyphs"> dec</text>
+<text x="486.4" y="173.5" fill="#eba0ac" font-style="italic" textLength="25.2" lengthAdjust="spacingAndGlyphs">dec</text>
 <text x="511.6" y="173.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
 <text x="520.0" y="173.5" fill="#89b4fa" textLength="50.4" lengthAdjust="spacingAndGlyphs">Decode</text>
 <text x="570.4" y="173.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
@@ -97,18 +96,18 @@
 <text x="620.8" y="173.5" fill="#9399b2" textLength="16.8" lengthAdjust="spacingAndGlyphs">);</text>
 <text x="637.6" y="173.5" fill="#cdd6f4" textLength="42.0" lengthAdjust="spacingAndGlyphs"> err </text>
 <text x="679.6" y="173.5" fill="#89dceb" textLength="16.8" lengthAdjust="spacingAndGlyphs">!=</text>
-<text x="704.8" y="173.5" fill="#fab387" textLength="25.2" lengthAdjust="spacingAndGlyphs">nil</text>
+<text x="704.8" y="173.5" fill="#f38ba8" textLength="25.2" lengthAdjust="spacingAndGlyphs">nil</text>
 <text x="738.4" y="173.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
 <rect x="16.0" y="178.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="24.4" y="191.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
 <text x="58.0" y="191.5" fill="#89b4fa" textLength="50.4" lengthAdjust="spacingAndGlyphs">config</text>
 <text x="268.0" y="191.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="191.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">203</text>
-<text x="318.4" y="191.5" fill="#cdd6f4" textLength="126.0" lengthAdjust="spacingAndGlyphs">              r</text>
+<text x="293.2" y="191.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">193</text>
+<text x="436.0" y="191.5" fill="#eba0ac" font-style="italic" textLength="8.4" lengthAdjust="spacingAndGlyphs">r</text>
 <text x="444.4" y="191.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
 <text x="452.8" y="191.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">drop</text>
 <text x="486.4" y="191.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
-<text x="494.8" y="191.5" fill="#cdd6f4" textLength="33.6" lengthAdjust="spacingAndGlyphs">conn</text>
+<text x="494.8" y="191.5" fill="#eba0ac" font-style="italic" textLength="33.6" lengthAdjust="spacingAndGlyphs">conn</text>
 <text x="528.4" y="191.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">,</text>
 <text x="536.8" y="191.5" fill="#cdd6f4" textLength="33.6" lengthAdjust="spacingAndGlyphs"> err</text>
 <text x="570.4" y="191.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">)</text>
@@ -116,31 +115,31 @@
 <text x="24.4" y="209.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
 <text x="58.0" y="209.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">edit</text>
 <text x="268.0" y="209.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="209.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">204</text>
+<text x="293.2" y="209.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">194</text>
 <rect x="16.0" y="214.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="24.4" y="227.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
 <text x="58.0" y="227.5" fill="#89b4fa" textLength="50.4" lengthAdjust="spacingAndGlyphs">editor</text>
 <text x="268.0" y="227.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="227.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">205</text>
+<text x="293.2" y="227.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">195</text>
 <text x="436.0" y="227.5" fill="#cba6f7" textLength="50.4" lengthAdjust="spacingAndGlyphs">return</text>
 <rect x="16.0" y="232.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="24.4" y="245.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
 <text x="58.0" y="245.5" fill="#89b4fa" textLength="100.8" lengthAdjust="spacingAndGlyphs">editorconfig</text>
 <text x="268.0" y="245.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="245.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">206</text>
+<text x="293.2" y="245.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">196</text>
 <text x="402.4" y="245.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
 <rect x="16.0" y="250.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="24.4" y="263.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
 <text x="58.0" y="263.5" fill="#89b4fa" textLength="67.2" lengthAdjust="spacingAndGlyphs">fileinfo</text>
 <text x="268.0" y="263.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="263.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">207</text>
+<text x="293.2" y="263.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">197</text>
 <rect x="16.0" y="268.0" width="252.5" height="18.5" fill="#181825"/>
 <rect x="427.6" y="268.0" width="25.7" height="18.5" fill="#45475a"/>
 <rect x="452.8" y="268.0" width="8.9" height="18.5" fill="#b5a6a8"/>
 <text x="24.4" y="281.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
 <text x="58.0" y="281.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">fuzzy</text>
 <text x="268.0" y="281.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="281.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">208</text>
+<text x="293.2" y="281.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">198</text>
 <text x="402.4" y="281.5" fill="#cba6f7" font-style="italic" textLength="16.8" lengthAdjust="spacingAndGlyphs">if</text>
 <text x="419.2" y="281.5" fill="#cdd6f4" textLength="33.6" lengthAdjust="spacingAndGlyphs"> res</text>
 <text x="452.8" y="281.5" fill="#1e1e2e" textLength="8.4" lengthAdjust="spacingAndGlyphs">p</text>
@@ -153,8 +152,8 @@
 <text x="24.4" y="299.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
 <text x="58.0" y="299.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">glob</text>
 <text x="268.0" y="299.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="299.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">209</text>
-<text x="318.4" y="299.5" fill="#cdd6f4" textLength="151.2" lengthAdjust="spacingAndGlyphs">              conn</text>
+<text x="293.2" y="299.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">199</text>
+<text x="436.0" y="299.5" fill="#eba0ac" font-style="italic" textLength="33.6" lengthAdjust="spacingAndGlyphs">conn</text>
 <text x="469.6" y="299.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
 <text x="478.0" y="299.5" fill="#89b4fa" textLength="16.8" lengthAdjust="spacingAndGlyphs">mu</text>
 <text x="494.8" y="299.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
@@ -166,10 +165,10 @@
 <text x="24.4" y="317.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
 <text x="58.0" y="317.5" fill="#89b4fa" textLength="58.8" lengthAdjust="spacingAndGlyphs">grammar</text>
 <text x="268.0" y="317.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="317.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">210</text>
+<text x="293.2" y="317.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">200</text>
 <text x="318.4" y="317.5" fill="#cdd6f4" textLength="134.4" lengthAdjust="spacingAndGlyphs">              p </text>
 <text x="452.8" y="317.5" fill="#89dceb" textLength="16.8" lengthAdjust="spacingAndGlyphs">:=</text>
-<text x="469.6" y="317.5" fill="#cdd6f4" textLength="42.0" lengthAdjust="spacingAndGlyphs"> conn</text>
+<text x="478.0" y="317.5" fill="#eba0ac" font-style="italic" textLength="33.6" lengthAdjust="spacingAndGlyphs">conn</text>
 <text x="511.6" y="317.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
 <text x="520.0" y="317.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">procs</text>
 <text x="562.0" y="317.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">[</text>
@@ -184,7 +183,7 @@
 <text x="24.4" y="335.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▸ </text>
 <text x="58.0" y="335.5" fill="#89b4fa" textLength="92.4" lengthAdjust="spacingAndGlyphs">grammarpack</text>
 <text x="268.0" y="335.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="335.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">211</text>
+<text x="293.2" y="335.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">201</text>
 <text x="436.0" y="335.5" fill="#cba6f7" font-style="italic" textLength="16.8" lengthAdjust="spacingAndGlyphs">if</text>
 <text x="452.8" y="335.5" fill="#cdd6f4" textLength="33.6" lengthAdjust="spacingAndGlyphs"> res</text>
 <text x="486.4" y="335.5" fill="#1e1e2e" textLength="8.4" lengthAdjust="spacingAndGlyphs">p</text>
@@ -197,10 +196,10 @@
 <text x="24.4" y="353.5" fill="#7f849c" textLength="33.6" lengthAdjust="spacingAndGlyphs">  ▾ </text>
 <text x="58.0" y="353.5" fill="#89b4fa" textLength="33.6" lengthAdjust="spacingAndGlyphs">host</text>
 <text x="268.0" y="353.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="353.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">212</text>
+<text x="293.2" y="353.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">202</text>
 <text x="469.6" y="353.5" fill="#fab387" textLength="50.4" lengthAdjust="spacingAndGlyphs">delete</text>
 <text x="520.0" y="353.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
-<text x="528.4" y="353.5" fill="#cdd6f4" textLength="33.6" lengthAdjust="spacingAndGlyphs">conn</text>
+<text x="528.4" y="353.5" fill="#eba0ac" font-style="italic" textLength="33.6" lengthAdjust="spacingAndGlyphs">conn</text>
 <text x="562.0" y="353.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
 <text x="570.4" y="353.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">procs</text>
 <text x="612.4" y="353.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">,</text>
@@ -212,17 +211,17 @@
 <rect x="16.0" y="358.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="74.8" y="371.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">agent.go               </text>
 <text x="268.0" y="371.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="371.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">213</text>
+<text x="293.2" y="371.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">203</text>
 <text x="436.0" y="371.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
 <rect x="16.0" y="376.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="74.8" y="389.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">agentbin.go            </text>
 <text x="268.0" y="389.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="389.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">214</text>
+<text x="293.2" y="389.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">204</text>
 <rect x="16.0" y="394.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="74.8" y="407.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">agentbin_test.go       </text>
 <text x="268.0" y="407.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="407.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">215</text>
-<text x="318.4" y="407.5" fill="#cdd6f4" textLength="151.2" lengthAdjust="spacingAndGlyphs">              conn</text>
+<text x="293.2" y="407.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">205</text>
+<text x="436.0" y="407.5" fill="#eba0ac" font-style="italic" textLength="33.6" lengthAdjust="spacingAndGlyphs">conn</text>
 <text x="469.6" y="407.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
 <text x="478.0" y="407.5" fill="#89b4fa" textLength="16.8" lengthAdjust="spacingAndGlyphs">mu</text>
 <text x="494.8" y="407.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
@@ -231,22 +230,22 @@
 <rect x="16.0" y="412.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="74.8" y="425.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">agentprune.go          </text>
 <text x="268.0" y="425.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="425.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">216</text>
+<text x="293.2" y="425.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">206</text>
 <rect x="16.0" y="430.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="74.8" y="443.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">agentprune_test.go     </text>
 <text x="268.0" y="443.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="443.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">217</text>
+<text x="293.2" y="443.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">207</text>
 <text x="436.0" y="443.5" fill="#cba6f7" font-style="italic" textLength="16.8" lengthAdjust="spacingAndGlyphs">if</text>
 <text x="452.8" y="443.5" fill="#cdd6f4" textLength="25.2" lengthAdjust="spacingAndGlyphs"> p </text>
 <text x="478.0" y="443.5" fill="#89dceb" textLength="16.8" lengthAdjust="spacingAndGlyphs">!=</text>
-<text x="503.2" y="443.5" fill="#fab387" textLength="25.2" lengthAdjust="spacingAndGlyphs">nil</text>
+<text x="503.2" y="443.5" fill="#f38ba8" textLength="25.2" lengthAdjust="spacingAndGlyphs">nil</text>
 <text x="536.8" y="443.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
 <rect x="16.0" y="448.0" width="252.5" height="18.5" fill="#181825"/>
 <rect x="553.6" y="448.0" width="25.7" height="18.5" fill="#45475a"/>
 <rect x="578.8" y="448.0" width="8.9" height="18.5" fill="#b5a6a8"/>
 <text x="74.8" y="461.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">env.go                 </text>
 <text x="268.0" y="461.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="461.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">218</text>
+<text x="293.2" y="461.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">208</text>
 <text x="318.4" y="461.5" fill="#cdd6f4" textLength="159.6" lengthAdjust="spacingAndGlyphs">                  p</text>
 <text x="478.0" y="461.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
 <text x="486.4" y="461.5" fill="#89b4fa" textLength="58.8" lengthAdjust="spacingAndGlyphs">deliver</text>
@@ -257,31 +256,31 @@
 <rect x="16.0" y="466.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="74.8" y="479.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">env_test.go            </text>
 <text x="268.0" y="479.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="479.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">219</text>
+<text x="293.2" y="479.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">209</text>
 <text x="436.0" y="479.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
 <rect x="16.0" y="484.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="74.8" y="497.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">group_other.go         </text>
 <text x="268.0" y="497.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="497.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">220</text>
+<text x="293.2" y="497.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">210</text>
 <rect x="16.0" y="502.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="74.8" y="515.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">group_unix.go          </text>
 <text x="268.0" y="515.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="515.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">221</text>
+<text x="293.2" y="515.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">211</text>
 <text x="436.0" y="515.5" fill="#cba6f7" textLength="67.2" lengthAdjust="spacingAndGlyphs">continue</text>
 <rect x="16.0" y="520.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="74.8" y="533.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">home.go                </text>
 <text x="268.0" y="533.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="533.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">222</text>
+<text x="293.2" y="533.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">212</text>
 <text x="402.4" y="533.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
 <rect x="16.0" y="538.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="74.8" y="551.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">home_test.go           </text>
 <text x="268.0" y="551.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="551.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">223</text>
+<text x="293.2" y="551.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">213</text>
 <rect x="16.0" y="556.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="74.8" y="569.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">host.go                </text>
 <text x="268.0" y="569.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="569.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">224</text>
-<text x="318.4" y="569.5" fill="#cdd6f4" textLength="117.6" lengthAdjust="spacingAndGlyphs">          conn</text>
+<text x="293.2" y="569.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">214</text>
+<text x="402.4" y="569.5" fill="#eba0ac" font-style="italic" textLength="33.6" lengthAdjust="spacingAndGlyphs">conn</text>
 <text x="436.0" y="569.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
 <text x="444.4" y="569.5" fill="#89b4fa" textLength="16.8" lengthAdjust="spacingAndGlyphs">mu</text>
 <text x="461.2" y="569.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
@@ -290,10 +289,10 @@
 <rect x="16.0" y="574.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="74.8" y="587.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">local.go               </text>
 <text x="268.0" y="587.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="587.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">225</text>
+<text x="293.2" y="587.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">215</text>
 <text x="318.4" y="587.5" fill="#cdd6f4" textLength="100.8" lengthAdjust="spacingAndGlyphs">          c </text>
 <text x="419.2" y="587.5" fill="#89dceb" textLength="16.8" lengthAdjust="spacingAndGlyphs">:=</text>
-<text x="436.0" y="587.5" fill="#cdd6f4" textLength="42.0" lengthAdjust="spacingAndGlyphs"> conn</text>
+<text x="444.4" y="587.5" fill="#eba0ac" font-style="italic" textLength="33.6" lengthAdjust="spacingAndGlyphs">conn</text>
 <text x="478.0" y="587.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
 <text x="486.4" y="587.5" fill="#89b4fa" textLength="42.0" lengthAdjust="spacingAndGlyphs">calls</text>
 <text x="528.4" y="587.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">[</text>
@@ -304,8 +303,8 @@
 <rect x="16.0" y="592.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="74.8" y="605.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">local_test.go          </text>
 <text x="268.0" y="605.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="605.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">226</text>
-<text x="318.4" y="605.5" fill="#cdd6f4" textLength="117.6" lengthAdjust="spacingAndGlyphs">          conn</text>
+<text x="293.2" y="605.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">216</text>
+<text x="402.4" y="605.5" fill="#eba0ac" font-style="italic" textLength="33.6" lengthAdjust="spacingAndGlyphs">conn</text>
 <text x="436.0" y="605.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
 <text x="444.4" y="605.5" fill="#89b4fa" textLength="16.8" lengthAdjust="spacingAndGlyphs">mu</text>
 <text x="461.2" y="605.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
@@ -314,21 +313,21 @@
 <rect x="16.0" y="610.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="74.8" y="623.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">pipe.go                </text>
 <text x="268.0" y="623.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="623.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">227</text>
+<text x="293.2" y="623.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">217</text>
 <text x="402.4" y="623.5" fill="#cba6f7" font-style="italic" textLength="16.8" lengthAdjust="spacingAndGlyphs">if</text>
 <text x="419.2" y="623.5" fill="#cdd6f4" textLength="25.2" lengthAdjust="spacingAndGlyphs"> c </text>
 <text x="444.4" y="623.5" fill="#89dceb" textLength="16.8" lengthAdjust="spacingAndGlyphs">==</text>
-<text x="469.6" y="623.5" fill="#fab387" textLength="25.2" lengthAdjust="spacingAndGlyphs">nil</text>
+<text x="469.6" y="623.5" fill="#f38ba8" textLength="25.2" lengthAdjust="spacingAndGlyphs">nil</text>
 <text x="503.2" y="623.5" fill="#9399b2" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
 <rect x="16.0" y="628.0" width="252.5" height="18.5" fill="#181825"/>
 <text x="74.8" y="641.5" fill="#bac2de" textLength="193.2" lengthAdjust="spacingAndGlyphs">protocol.go            </text>
 <text x="268.0" y="641.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
-<text x="293.2" y="641.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">228</text>
+<text x="293.2" y="641.5" fill="#45475a" textLength="25.2" lengthAdjust="spacingAndGlyphs">218</text>
 <text x="436.0" y="641.5" fill="#cba6f7" textLength="67.2" lengthAdjust="spacingAndGlyphs">continue</text>
 <rect x="16.0" y="646.0" width="252.5" height="18.5" fill="#313244"/>
 <rect x="276.4" y="646.0" width="916.1" height="18.5" fill="#181825"/>
 <text x="74.8" y="659.5" fill="#bac2de" font-weight="bold" text-decoration="underline" textLength="75.6" lengthAdjust="spacingAndGlyphs">remote.go</text>
 <text x="268.0" y="659.5" fill="#11111b" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
 <text x="284.8" y="659.5" fill="#bac2de" font-weight="bold" textLength="25.2" lengthAdjust="spacingAndGlyphs">NOR</text>
-<text x="310.0" y="659.5" fill="#bac2de" textLength="882.0" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go                                                                 8 sels 201:10 </text>
+<text x="310.0" y="659.5" fill="#bac2de" textLength="882.0" lengthAdjust="spacingAndGlyphs">   internal/host/remote.go                                                                 8 sels 191:10 </text>
 </svg>
